@@ -2,20 +2,20 @@
 // Todas las posiciones están en píxeles de la imagen del mapa (assets exportados a escala x2).
 // La posición de personajes y objetos es la de su base (los pies).
 
-import { CELDA } from './colision.js?v=20261110015204';
-import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261110015204';
-import { Controles } from './controles.js?v=20261110015204';
-import { Dialogo } from './dialogo.js?v=20261110015204';
-import { Interfaz } from './interfaz.js?v=20261110015204';
-import { Estado } from './estado.js?v=20261110015204';
-import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261110015204';
-import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, profundidad } from './mundo-vista.js?v=20261110015204';
-import { claveTextura, registrarLienzos } from './texturas.js?v=20261110015204';
-import { Trafico } from './trafico.js?v=20261110015204';
-import { Desafio, precargarDesafio } from './desafio.js?v=20261110015204';
-import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261110015204';
-import { PingPong, precargarPingPong } from './ping-pong.js?v=20261110015204';
-import { Poses } from './poses.js?v=20261110015204';
+import { CELDA } from './colision.js?v=20261130143117';
+import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261130143117';
+import { Controles } from './controles.js?v=20261130143117';
+import { Dialogo } from './dialogo.js?v=20261130143117';
+import { Interfaz } from './interfaz.js?v=20261130143117';
+import { Estado } from './estado.js?v=20261130143117';
+import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261130143117';
+import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, profundidad } from './mundo-vista.js?v=20261130143117';
+import { claveTextura, registrarLienzos } from './texturas.js?v=20261130143117';
+import { Trafico } from './trafico.js?v=20261130143117';
+import { Desafio, precargarDesafio } from './desafio.js?v=20261130143117';
+import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261130143117';
+import { PingPong, precargarPingPong } from './ping-pong.js?v=20261130143117';
+import { Poses } from './poses.js?v=20261130143117';
 
 const PIES = { ancho: 56, alto: 24 }; // caja de colisión en los pies de cada personaje
 const ALTO_BASE_SOLIDA = 40;          // alto de la parte que choca en los objetos sólidos
@@ -328,18 +328,30 @@ export class EscenaMundo extends Phaser.Scene {
     }
     let clave;
     // Qué tan rápido pasan los cuadros, para que los pies acompañen la velocidad (menos = más rápido).
-    const porCuadro = deCostado ? 1.25 : 1.2;
+    // "paso" avanza 14 por segundo caminando a fondo; de costado se puede elegir en imágenes por segundo
+    // (mundo.json → jugador.fpsCostado, se ajusta en editor/caminata.html).
+    const porCuadro = deCostado ? 14 / (this.mundo.jugador.fpsCostado || 11.2) : 1.2;
     if (moviendo && ciclo) clave = ciclo[Math.floor(this.paso / porCuadro) % ciclo.length];
     else clave = deCostado ? t.lado : t[this.direccion];
-    // Sonido de pasos: de frente y de espalda, dos por ciclo (uno por pie); de costado, uno por ciclo.
+    // Sonido de pasos: suena al llegar a ciertas imágenes del ciclo. De frente y de espalda, en la primera
+    // y en la del medio (uno por pie). De costado, en las que se marcaron en editor/caminata.html
+    // (mundo.json → jugador.pasosCostado, posiciones desde 0); si no hay, en la primera y la del medio.
     // Sin cuadros, uno por saltito.
-    if (moviendo) {
-      const cuadrosPorPisada = ciclo && (deCostado ? ciclo.length : ciclo.length / 2);
-      const pisada = ciclo ? Math.floor(this.paso / porCuadro / cuadrosPorPisada) : Math.floor(this.paso / Math.PI);
+    if (moviendo && ciclo) {
+      const cuadro = Math.floor(this.paso / porCuadro) % ciclo.length;
+      const marcados = deCostado ? this.mundo.jugador.pasosCostado : null;
+      const marcas = marcados?.length ? marcados : [0, Math.floor(ciclo.length / 2)];
+      if (cuadro !== this.ultimoCuadroPaso && marcas.includes(cuadro)) this.sonarPaso();
+      this.ultimoCuadroPaso = cuadro;
+      this.ultimaPisada = null;
+    } else if (moviendo) {
+      const pisada = Math.floor(this.paso / Math.PI);
       if (pisada !== this.ultimaPisada) this.sonarPaso();
       this.ultimaPisada = pisada;
+      this.ultimoCuadroPaso = null;
     } else {
       this.ultimaPisada = null;
+      this.ultimoCuadroPaso = null;
     }
     if (this.jugador.texture.key !== clave) this.jugador.setTexture(clave);
     this.jugador.setFlipX(this.direccion === 'izquierda');
@@ -463,7 +475,25 @@ export class EscenaMundo extends Phaser.Scene {
     this.controles.cancelar();
     this.mirarHacia(entidad, this.pos.x, this.pos.y);
     const datos = idDialogo ? { ...entidad.datos, dialogos: [{ id: idDialogo }] } : entidad.datos;
-    this.dialogo.abrir(datos, () => this.alTerminarDialogo(entidad, !idDialogo));
+    this.dialogo.abrir(datos, (p, abandonado) => {
+      if (abandonado) this.alAbandonarDialogo(entidad);
+      else this.alTerminarDialogo(entidad, !idDialogo);
+    });
+  }
+
+  // Se salió con la cruz sin terminar: no suma el contacto ni sigue con lo que venía después
+  // (un desafío, alguien que se va corriendo…). La próxima vez la charla empieza de nuevo.
+  alAbandonarDialogo(entidad) {
+    this.ultimoCierre = performance.now();
+    this.desafioPendiente = null;
+    this.dialogoPendiente = null;
+    this.finalPendiente = false;
+    this.huidasPendientes = [];
+    if (entidad.texturas) this.time.delayedCall(1200, () => {
+      if (!(this.dialogo.abierto && this.dialogo.personaje?.id === entidad.datos.id)) this.mirarAlFrente(entidad);
+    });
+    this.actualizarVisibilidad();
+    this.interfaz.actualizar();
   }
 
   alTerminarDialogo(entidad, sumaContacto = true) {
@@ -527,11 +557,13 @@ export class EscenaMundo extends Phaser.Scene {
     const volumen = this.mundo.musica.volumen ?? 0.15;
     if (this.musica) this.fundirMusica(volumen, 0, 400, () => this.musica.pause());
     const desafio = new Desafio(config);
+    // null: salió con la cruz antes de terminar (no gana ni pierde; la próxima vez se repite).
     const gano = await desafio.correr();
     const completosAntes = this.estado.desafiosCompletos();
     // Ganar siempre deja "desafio-<id>-ganado" (es lo que cuenta el objetivo).
     if (gano) this.estado.activarFlag(`desafio-${id}-ganado`);
-    for (const efecto of (gano ? config.alGanar : config.alPerder) || []) this.aplicarEfecto(efecto, { id });
+    const efectos = gano === null ? [] : (gano ? config.alGanar : config.alPerder) || [];
+    for (const efecto of efectos) this.aplicarEfecto(efecto, { id });
     await desafio.cerrar();
     if (this.musica) {
       this.musica.resume();
@@ -557,7 +589,12 @@ export class EscenaMundo extends Phaser.Scene {
     // Antes, un diálogo (por ejemplo, "¡Apurate o perdés!"); mientras tanto terminan de bajar las frutas.
     precargarFruitNinja(config);
     if (config.dialogoAntes && this.dialogo.dialogos[config.dialogoAntes]) {
-      await new Promise(r => this.dialogo.abrir({ id: 'fruit-ninja', dialogos: [{ id: config.dialogoAntes }] }, r));
+      const abandonado = await new Promise(r => this.dialogo.abrir({ id: 'fruit-ninja', salirCancela: true, dialogos: [{ id: config.dialogoAntes }] }, (p, a) => r(a)));
+      // Salir con la cruz antes de terminar el aviso = no jugar.
+      if (abandonado) {
+        this.ultimoCierre = performance.now();
+        return;
+      }
     }
     const r = await this.jugarMinijuego(new FruitNinja(config));
     if (!r.abandonado) this.premioDeMinijuego(r.gano ? config.premioGanar : config.premioPerder, origen);
@@ -574,7 +611,7 @@ export class EscenaMundo extends Phaser.Scene {
     precargarPingPong(config);
     if (config.dialogoAntes && this.dialogo.dialogos[config.dialogoAntes]) {
       if (config.flagJugar) this.estado.activarFlag(config.flagJugar, false);
-      await new Promise(r => this.dialogo.abrir({ id: 'ping-pong', dialogos: [{ id: config.dialogoAntes }] }, r));
+      await new Promise(r => this.dialogo.abrir({ id: 'ping-pong', salirCancela: true, dialogos: [{ id: config.dialogoAntes }] }, r));
       if (config.flagJugar) {
         const quiere = this.estado.flags[config.flagJugar];
         this.estado.activarFlag(config.flagJugar, false);

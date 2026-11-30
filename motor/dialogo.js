@@ -16,6 +16,7 @@ export class Dialogo {
     this.el.innerHTML = `
       <img class="dialogo-retrato" alt="">
       <div class="dialogo-caja">
+        <button class="dialogo-salir" title="Salir de la conversación (Esc)" aria-label="Salir de la conversación">✕</button>
         <div class="dialogo-nombre"></div>
         <div class="dialogo-texto"></div>
         <div class="dialogo-opciones"></div>
@@ -29,6 +30,10 @@ export class Dialogo {
     // Tocar el texto mientras se escribe lo completa de una.
     this.el.querySelector('.dialogo-caja').addEventListener('click', e => {
       if (!e.target.closest('button')) this.completarTexto();
+    });
+    this.el.querySelector('.dialogo-salir').addEventListener('click', e => {
+      e.stopPropagation();
+      this.salir();
     });
     document.addEventListener('keydown', e => this.alPresionarTecla(e));
   }
@@ -45,6 +50,8 @@ export class Dialogo {
     this.dialogo = dialogo;
     this.alCerrar = alCerrar;
     this.abierto = true;
+    // Cómo estaba la partida al empezar: si se sale con la cruz sin terminar, se vuelve a esto.
+    this.foto = JSON.stringify({ contactos: this.estado.contactos, flags: this.estado.flags });
 
     this.el.classList.remove('oculto');
     this.mostrarNodo(dialogo.inicio);
@@ -131,18 +138,51 @@ export class Dialogo {
     else this.cerrar();
   }
 
-  cerrar() {
+  // abandonado: se salió con la cruz sin terminar. Todo vuelve a como estaba al empezar la charla
+  // (la próxima vez empieza de nuevo) y quien la abrió se entera para no seguir con lo de después.
+  cerrar(abandonado = false) {
     clearInterval(this.intervalo);
     this.alTerminarTexto = null;
     this.abierto = false;
     this.el.classList.add('oculto');
+    if (abandonado && this.foto) {
+      Object.assign(this.estado, JSON.parse(this.foto));
+      this.estado.guardar();
+    }
+    this.foto = null;
     const fn = this.alCerrar;
     this.alCerrar = null;
-    fn?.(this.personaje);
+    fn?.(this.personaje, abandonado);
+  }
+
+  // La cruz. En la última parte de la charla (no queda nada después) cuenta como terminada:
+  // si hay una sola respuesta posible se elige (con sus efectos, por ejemplo un regalo); si hay
+  // varias (como "¿Quisieras desafiar…? Sí / No"), se cierra sin elegir. Antes de eso, la charla
+  // se abandona y la próxima vez empieza de nuevo.
+  salir() {
+    if (!this.abierto) return;
+    // Avisos antes de un minijuego: la cruz siempre es "no jugar".
+    if (this.personaje?.salirCancela) return this.cerrar(true);
+    const nodo = this.nodo;
+    const posibles = (nodo.opciones || []).filter(o => this.estado.cumple(o.si, this.personajes));
+    const ultima = !nodo.siguiente && posibles.every(o => !o.ir);
+    if (!ultima) return this.cerrar(true);
+    if (posibles.length === 1) {
+      this.completarTexto();
+      this.elegir(posibles[0]);
+      return;
+    }
+    // Con varias respuestas se aplica solo lo que tienen en común todas (por ejemplo, la marca de
+    // "ya te saludó" que llevan tanto el Sí como el No), pero no lo propio de una (empezar el desafío).
+    const claves = op => (op.efectos || []).map(ef => JSON.stringify(ef));
+    const comunes = posibles.length ? claves(posibles[0]).filter(k => posibles.every(op => claves(op).includes(k))) : [];
+    for (const k of comunes) this.aplicarEfecto(JSON.parse(k), this.personaje);
+    if (this.abierto) this.cerrar();
   }
 
   alPresionarTecla(e) {
     if (!this.abierto) return;
+    if (e.key === 'Escape') { e.preventDefault(); this.salir(); return; }
     e.preventDefault(); // evita que Enter/Espacio también "clickeen" el botón con foco
     if (this.alTerminarTexto) {
       if (e.key === 'Enter' || e.key === ' ') this.completarTexto();

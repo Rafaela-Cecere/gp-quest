@@ -157,8 +157,10 @@
       "Insumos/Personaje-Principal/MC-Walking-01.png",
       "Insumos/Personaje-Principal/MC-Walking-02.png",
       "Insumos/Personaje-Principal/MC-Walking-03.png",
+      "Insumos/Personaje-Principal/MC-Walking-05.png",
       "Insumos/Personaje-Principal/MC-Walking-04.png",
-      "Insumos/Personaje-Principal/MC-Walking-05.png"
+      "Insumos/Personaje-Principal/MC-Walking-03.png",
+      "Insumos/Personaje-Principal/MC-Walking-02.png"
     ],
     "caminandoFrente": [
       "Insumos/Personaje-Principal/MC-Front-Left.png",
@@ -181,13 +183,14 @@
       "Insumos/Personaje-Principal/MC-Back.png"
     ],
     "inicio": {
-      "x": 6975,
-      "y": 9585
+      "x": 6684,
+      "y": 8011
     },
     "mirandoAlInicio": "espalda",
     "sonidoPasos": "Insumos/Sonidos/Step.wav",
     "volumenPasos": 0.4,
-    "velocidad": 420
+    "velocidad": 420,
+    "fpsCostado": 12.5
   },
   "objetivo": {
     "titulo": "¡Desafiá a todos los del equipo de 3D para conocer a un invitado especial!",
@@ -600,7 +603,7 @@
   ],
   "musica": {
     "archivo": "Insumos/Sonidos/Background-Music.mp3",
-    "volumen": 0.0375
+    "volumen": 0.15
   },
   "desafios": {
     "arturo": {
@@ -1018,6 +1021,338 @@
         {
           "tipo": "flag",
           "nombre": "desafio-bruno-ganado"
+        }
+      ]
+    },
+    "rodrigo": {
+      "titulo": "¡A ver si sabés tanto como Claudia!",
+      "musica": "Insumos/Sonidos/Desafio.mp3",
+      "volumen": 0.15,
+      "sonidos": {
+        "correcta": "Insumos/Sonidos/Right.mp3",
+        "incorrecta": "Insumos/Sonidos/Wrong.mp3",
+        "victoria": "Insumos/Sonidos/Victory.mp3"
+      },
+      "volumenSonidos": 0.5,
+      "duracionEntrada": 4000,
+      "erroresParaPerder": 2,
+      "rival": {
+        "nombre": "Rodrigo",
+        "splash": {
+          "desafiante": "Insumos/Splash-Personajes/3D/Rodrigo-Figueredo-Desafiante.png",
+          "pregunta": "Insumos/Splash-Personajes/3D/Rodrigo-Figueredo-Arrogante.png",
+          "correcta": "Insumos/Splash-Personajes/3D/Rodrigo-Figueredo.png",
+          "incorrecta": "Insumos/Splash-Personajes/3D/Rodrigo-Figueredo-Desepcionado.png",
+          "gana": "Insumos/Splash-Personajes/3D/Rodrigo-Figueredo-Desafiante.png",
+          "pierde": "Insumos/Splash-Personajes/3D/Rodrigo-Figueredo-Desepcionado.png"
+        }
+      },
+      "jugador": {
+        "splash": {
+          "neutral": "Insumos/Personaje-Principal/Splash-Desafio-de-opiniones/PP-Neutral.png",
+          "festejo": "Insumos/Personaje-Principal/Splash-Desafio-de-opiniones/PP-Festejo.png",
+          "derrotado": "Insumos/Personaje-Principal/Splash-Desafio-de-opiniones/PP-Derrotado.png"
+        }
+      },
+      "preguntas": [
+        {
+          "texto": "¿Cuál es el nombre con el que llamo a una de las IA que usamos?",
+          "respuestas": [
+            {
+              "texto": "Claudia.",
+              "correcta": true,
+              "reaccion": "Bien ahí. La IA funciona mucho mejor cuando es Claudia, y no Claudio."
+            },
+            {
+              "texto": "Claudio.",
+              "reaccion": "No, Claudio anda mucho peor que Claudia, está demostrado."
+            }
+          ]
+        },
+        {
+          "texto": "Además de Rodrigo, tengo otro nombre. ¿Cuál es?",
+          "respuestas": [
+            {
+              "texto": "Gastón.",
+              "correcta": true,
+              "reaccion": "¡Sí! Tengo amigos y familia que incluso me dicen Gastón."
+            },
+            {
+              "texto": "Eduardo.",
+              "reaccion": "Emm... no... ¿Algo tan básico no sabés de mí?"
+            }
+          ]
+        },
+        {
+          "texto": "Por último, los chicos siempre me joden por un dato sobre mí... ¿Cuál?",
+          "respuestas": [
+            {
+              "texto": "Soy propietario.",
+              "correcta": true,
+              "reaccion": "Sí, ¡parece que me conocés más de lo que pensaba!"
+            },
+            {
+              "texto": "No me gusta la rúcula.",
+              "reaccion": "No, ese es el Juan..."
+            }
+          ]
+        }
+      ],
+      "textoPerder": "Vas a tener que investigar mejor... ¿Por qué no le preguntás a Claudio?",
+      "textoGanar": "Parece que ya me conocés lo suficiente. ¡Bienvenido al equipo!",
+      "alGanar": [
+        {
+          "tipo": "flag",
+          "nombre": "desafio-rodrigo-ganado"
+        }
+      ]
+    },
+    "pablo-martinez": {
+      "titulo": "¡A ver si estás en forma!",
+      "musica": "Insumos/Sonidos/Desafio.mp3",
+      "volumen": 0.15,
+      "sonidos": {
+        "correcta": "Insumos/Sonidos/Right.mp3",
+        "incorrecta": "Insumos/Sonidos/Wrong.mp3",
+        "victoria": "Insumos/Sonidos/Victory.mp3"
+      },
+      "volumenSonidos": 0.5,
+      "duracionEntrada": 4000,
+      "erroresParaPerder": 2,
+      "rival": {
+        "nombre": "Pablo",
+        "splash": {
+          "desafiante": "Insumos/Splash-Personajes/3D/Pablo-Martinez-Desafiante.png",
+          "pregunta": "Insumos/Splash-Personajes/3D/Pablo-Martinez-Arrogante.png",
+          "correcta": "Insumos/Splash-Personajes/3D/Pablo-Martinez.png",
+          "incorrecta": "Insumos/Splash-Personajes/3D/Pablo-Martinez-Desepcionado.png",
+          "gana": "Insumos/Splash-Personajes/3D/Pablo-Martinez-Desafiante.png",
+          "pierde": "Insumos/Splash-Personajes/3D/Pablo-Martinez-Desepcionado.png"
+        }
+      },
+      "jugador": {
+        "splash": {
+          "neutral": "Insumos/Personaje-Principal/Splash-Desafio-de-opiniones/PP-Neutral.png",
+          "festejo": "Insumos/Personaje-Principal/Splash-Desafio-de-opiniones/PP-Festejo.png",
+          "derrotado": "Insumos/Personaje-Principal/Splash-Desafio-de-opiniones/PP-Derrotado.png"
+        }
+      },
+      "preguntas": [
+        {
+          "texto": "¿De qué raza es mi perro?",
+          "respuestas": [
+            {
+              "texto": "Boyero de Berna.",
+              "correcta": true,
+              "reaccion": "¡Muy bien! Se llama Polo, y es muy peludo."
+            },
+            {
+              "texto": "Border Collie.",
+              "reaccion": "No... Es un Boyero de Berna..."
+            }
+          ]
+        },
+        {
+          "texto": "¿Cuál es uno de mis hobbies?",
+          "respuestas": [
+            {
+              "texto": "La fotografía.",
+              "correcta": true,
+              "reaccion": "¡Sí! ¡Incluso tengo un Instagram con mis fotos favoritas!"
+            },
+            {
+              "texto": "Cocinar.",
+              "reaccion": "Emm, no. Sí cocino, pero mi pasatiempo es la fotografía."
+            }
+          ]
+        },
+        {
+          "texto": "¿Qué deporte me gusta hacer?",
+          "respuestas": [
+            {
+              "texto": "Fútbol.",
+              "correcta": true,
+              "reaccion": "¡Sí! Qué bueno, ¡ya conocés mucho sobre mí!"
+            },
+            {
+              "texto": "Rugby.",
+              "reaccion": "Jaja, no. A mí me gusta jugar al fútbol."
+            }
+          ]
+        }
+      ],
+      "textoPerder": "Obviamente te falta aprender un par de cosas sobre mí...",
+      "textoGanar": "¡Perfecto! Me conocés bastante. ¡Vas a encajar muy bien en 3D!",
+      "alGanar": [
+        {
+          "tipo": "flag",
+          "nombre": "desafio-pablo-martinez-ganado"
+        }
+      ]
+    },
+    "roby": {
+      "titulo": "¡¡EEEEY!! ¡A ver qué sabés de mí, loco!",
+      "musica": "Insumos/Sonidos/Desafio.mp3",
+      "volumen": 0.15,
+      "sonidos": {
+        "correcta": "Insumos/Sonidos/Right.mp3",
+        "incorrecta": "Insumos/Sonidos/Wrong.mp3",
+        "victoria": "Insumos/Sonidos/Victory.mp3"
+      },
+      "volumenSonidos": 0.5,
+      "duracionEntrada": 4000,
+      "erroresParaPerder": 2,
+      "rival": {
+        "nombre": "Roby",
+        "splash": {
+          "desafiante": "Insumos/Splash-Personajes/3D/Martin-Robaina-Desafiante.png",
+          "pregunta": "Insumos/Splash-Personajes/3D/Martin-Robaina-Arrogante.png",
+          "correcta": "Insumos/Splash-Personajes/3D/Martin-Robaina.png",
+          "incorrecta": "Insumos/Splash-Personajes/3D/Martin-Robaina-Desepcionado.png",
+          "gana": "Insumos/Splash-Personajes/3D/Martin-Robaina-Desafiante.png",
+          "pierde": "Insumos/Splash-Personajes/3D/Martin-Robaina-Desepcionado.png"
+        }
+      },
+      "jugador": {
+        "splash": {
+          "neutral": "Insumos/Personaje-Principal/Splash-Desafio-de-opiniones/PP-Neutral.png",
+          "festejo": "Insumos/Personaje-Principal/Splash-Desafio-de-opiniones/PP-Festejo.png",
+          "derrotado": "Insumos/Personaje-Principal/Splash-Desafio-de-opiniones/PP-Derrotado.png"
+        }
+      },
+      "preguntas": [
+        {
+          "texto": "Todo el mundo me llama Roby... ¿Cuál es mi primer nombre?",
+          "respuestas": [
+            {
+              "texto": "Martín.",
+              "correcta": true,
+              "reaccion": "¡Sí! Como Martín GP, ¡somos tocayos!"
+            },
+            {
+              "texto": "Matías.",
+              "reaccion": "No, mi nombre es Martín... ¿Algo tan básico no sabés?"
+            }
+          ]
+        },
+        {
+          "texto": "Los chicos suelen descansarme por una frase que suelo decir. ¿Cuál es?",
+          "respuestas": [
+            {
+              "texto": "\"Me voy que tengo que ir a buscar a la enana.\"",
+              "correcta": true,
+              "reaccion": "¡Bien ahí, loco!"
+            },
+            {
+              "texto": "\"Tas loco.\"",
+              "reaccion": "No... ¿Sos medio nutria vos, no?"
+            }
+          ]
+        },
+        {
+          "texto": "¿Cómo se llama mi hija?",
+          "respuestas": [
+            {
+              "texto": "Isabella.",
+              "correcta": true,
+              "reaccion": "¡Bueeenaa! Me conocés una banda, eh."
+            },
+            {
+              "texto": "Natalia.",
+              "reaccion": "No... si no sabés algo tan básico..."
+            }
+          ]
+        }
+      ],
+      "textoPerder": "Intentá de nuevo, porque dio pena...",
+      "textoGanar": "¡Bueno, ya estás ahí para entrar a 3D, eh!",
+      "alGanar": [
+        {
+          "tipo": "flag",
+          "nombre": "desafio-roby-ganado"
+        }
+      ]
+    },
+    "gabriel": {
+      "titulo": "¡A ver si sabés de dónde vengo!",
+      "musica": "Insumos/Sonidos/Desafio.mp3",
+      "volumen": 0.15,
+      "sonidos": {
+        "correcta": "Insumos/Sonidos/Right.mp3",
+        "incorrecta": "Insumos/Sonidos/Wrong.mp3",
+        "victoria": "Insumos/Sonidos/Victory.mp3"
+      },
+      "volumenSonidos": 0.5,
+      "duracionEntrada": 4000,
+      "erroresParaPerder": 2,
+      "rival": {
+        "nombre": "Gabriel",
+        "splash": {
+          "desafiante": "Insumos/Splash-Personajes/3D/Gabriel-Cabrera-Desafiante.png",
+          "pregunta": "Insumos/Splash-Personajes/3D/Gabriel-Cabrera-Arrogante.png",
+          "correcta": "Insumos/Splash-Personajes/3D/Gabriel-Cabrera.png",
+          "incorrecta": "Insumos/Splash-Personajes/3D/Gabriel-Cabrera-Desepcionado.png",
+          "gana": "Insumos/Splash-Personajes/3D/Gabriel-Cabrera-Desafiante.png",
+          "pierde": "Insumos/Splash-Personajes/3D/Gabriel-Cabrera-Desepcionado.png"
+        }
+      },
+      "jugador": {
+        "splash": {
+          "neutral": "Insumos/Personaje-Principal/Splash-Desafio-de-opiniones/PP-Neutral.png",
+          "festejo": "Insumos/Personaje-Principal/Splash-Desafio-de-opiniones/PP-Festejo.png",
+          "derrotado": "Insumos/Personaje-Principal/Splash-Desafio-de-opiniones/PP-Derrotado.png"
+        }
+      },
+      "preguntas": [
+        {
+          "texto": "¿De qué departamento soy?",
+          "respuestas": [
+            {
+              "texto": "Florida.",
+              "correcta": true,
+              "reaccion": "¡Sí! ¡Bien ahí!"
+            },
+            {
+              "texto": "Flores.",
+              "reaccion": "No, parece que sos de esos que confunden Florida con Flores..."
+            }
+          ]
+        },
+        {
+          "texto": "¿Es verdad que tengo un animal de granja?",
+          "respuestas": [
+            {
+              "texto": "Verdadero.",
+              "correcta": true,
+              "reaccion": "¡Es cierto! ¡Tengo una vaca!"
+            },
+            {
+              "texto": "Falso.",
+              "reaccion": "No. Si bien no tengo una oveja, ¡sí es cierto que tengo una vaca!"
+            }
+          ]
+        },
+        {
+          "texto": "¿Qué curiosidad es verdad sobre mí?",
+          "respuestas": [
+            {
+              "texto": "Yo solía trabajar antes en GP.",
+              "correcta": true,
+              "reaccion": "¡Sí! Yo ya trabajé antes en GP, ¡bien ahí!"
+            },
+            {
+              "texto": "Yo traje a Rodri a trabajar a la empresa.",
+              "reaccion": "No, ¡yo traje al Pablo pa' GP!"
+            }
+          ]
+        }
+      ],
+      "textoPerder": "Vas a tener que trabajar mejor en esa trivia. ¡Más suerte la próxima!",
+      "textoGanar": "¡Bueno, muy bien, ya me conocés bastante! ¡Bienvenido!",
+      "alGanar": [
+        {
+          "tipo": "flag",
+          "nombre": "desafio-gabriel-ganado"
         }
       ]
     }

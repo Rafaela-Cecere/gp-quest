@@ -65,9 +65,18 @@ export class Desafio {
         <div class="dialogo-opciones"></div>
       </div>
       <div class="desafio-resultado"></div>
-      <div class="desafio-destello"></div>`;
+      <div class="desafio-destello"></div>
+      <button class="desafio-salir" title="Salir del desafío (Esc)" aria-label="Salir del desafío">✕</button>`;
     document.body.appendChild(this.el);
     const $ = s => this.el.querySelector(s);
+    // La cruz: si el desafío ya estaba decidido cuenta el resultado; si no, se abandona (sin ganar
+    // ni perder) y la próxima vez el personaje vuelve a preguntar si querés desafiarlo.
+    this.abandono = new Promise(r => { this.alAbandonar = r; });
+    $('.desafio-salir').addEventListener('click', e => {
+      e.stopPropagation();
+      this.abandonado = true;
+      this.alAbandonar(this.resultado ?? null);
+    });
     this.elJugador = $('.desafio-jugador');
     this.elRival = $('.desafio-rival');
     this.elTitulo = $('.desafio-titulo');
@@ -81,6 +90,7 @@ export class Desafio {
     // Tocar el cuadro mientras se escribe completa el texto; las teclas 1, 2… eligen.
     this.elCaja.addEventListener('click', e => { if (!e.target.closest('button')) this.completarTexto(); });
     this.teclas = e => {
+      if (e.key === 'Escape') { e.preventDefault(); this.el.querySelector('.desafio-salir').click(); return; }
       if (this.alTerminarTexto && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); this.completarTexto(); return; }
       const botones = [...this.elOpciones.querySelectorAll('button')];
       const n = parseInt(e.key, 10);
@@ -103,7 +113,7 @@ export class Desafio {
   // Un sonido propio (respuesta.sonido, sonidoGanar, sonidoPerder). Con "demora", después de los
   // sonidos de correcta/incorrecta, para que no se pisen.
   sonarArchivo(ruta, demora = 0) {
-    if (!ruta) return;
+    if (!ruta || this.abandonado) return;
     if (demora) {
       setTimeout(() => this.sonarArchivo(ruta), demora);
       return;
@@ -182,7 +192,7 @@ export class Desafio {
     const dy = innerHeight * 0.67 - (r.top + r.height / 2);
     this.elRival.style.setProperty('--al-centro', `translate(${dx}px, ${dy}px)`);
 
-    if (this.musica) {
+    if (this.musica && !this.abandonado) {
       this.musica.currentTime = 0;
       this.musica.volume = this.c.volumen ?? 0.15;
       this.musica.play().catch(() => {});
@@ -199,8 +209,12 @@ export class Desafio {
     this.el.classList.add('peleando');
   }
 
-  // Devuelve true si el jugador ganó.
-  async correr() {
+  // Devuelve true si el jugador ganó, false si perdió, y null si salió con la cruz antes de terminar.
+  correr() {
+    return Promise.race([this.jugar(), this.abandono]);
+  }
+
+  async jugar() {
     requestAnimationFrame(() => this.el.classList.add('visible'));
     await pausa(50);
     const preguntas = this.c.preguntas || [];
@@ -229,6 +243,8 @@ export class Desafio {
     }
 
     const gano = errores < maxErrores;
+    this.resultado = gano; // desde acá, salir con la cruz cuenta como terminado
+    if (this.abandonado) return gano;
     this.splash(gano ? 'festejo' : 'derrotado', gano ? 'gana' : 'pierde');
     if (gano) {
       // La música del desafío se corta: suena solo la de victoria, y después silencio hasta salir.

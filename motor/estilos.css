@@ -127,6 +127,37 @@ button {
   line-height: 1.35;
 }
 
+/* Cruz para salir de la conversación (o del desafío) sin terminarla. */
+.dialogo-salir, .desafio-salir {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid var(--crema);
+  background: var(--caja);
+  color: var(--crema);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px var(--caja);
+}
+.dialogo-salir:hover, .desafio-salir:hover { background: var(--acento); }
+.dialogo-salir {
+  position: absolute;
+  top: -19px;
+  right: 18px;
+  z-index: 1;
+}
+.desafio-salir {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 5;
+}
+
 .dialogo-nombre {
   position: absolute;
   top: -20px;

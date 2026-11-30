@@ -8,8 +8,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/3D/Rafaela-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/3D/Rafaela-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Rafaela-Cecere.png",
-    "x": 7021,
-    "y": 3976,
+    "x": 6759,
+    "y": 5937,
     "frase": "Qué bárbaro...",
     "dialogos": [
       {
@@ -38,8 +38,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/3D/Bruno-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/3D/Bruno-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Bruno-Matus.png",
-    "x": 8425,
-    "y": 3348,
+    "x": 8816,
+    "y": 3630,
     "frase": "*ruidos de pato de hule*",
     "dialogos": [
       {
@@ -68,8 +68,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/3D/Pelado-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/3D/Pelado-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Pablo-Ivaldi.png",
-    "x": 7756,
-    "y": 3481,
+    "x": 7523,
+    "y": 3561,
     "frase": "Qué te iba a decir...",
     "dialogos": [
       {
@@ -100,8 +100,8 @@
     "alto": 100,
     "noCuenta": true,
     "retrato": "Insumos/Splash-Personajes/Animales/Polo.png",
-    "x": 6951,
-    "y": 3485,
+    "x": 6812,
+    "y": 3462,
     "frase": "¡Guau!",
     "dialogos": [
       {
@@ -124,8 +124,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/3D/Juan-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/3D/Juan-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Juan-Delgado.png",
-    "x": 6794,
-    "y": 5911,
+    "x": 7067,
+    "y": 3970,
     "frase": "¡Ora ora ora!",
     "dialogos": [
       {
@@ -154,10 +154,16 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/3D/Rodrigo-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/3D/Rodrigo-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Rodrigo-Figueredo.png",
-    "x": 7059,
-    "y": 5282,
+    "x": 6881,
+    "y": 3969,
     "frase": "Recomendado.",
     "dialogos": [
+      {
+        "si": {
+          "flag": "desafio-rodrigo-ganado"
+        },
+        "id": "rodrigo-ganado"
+      },
       {
         "si": {
           "conoce": "rodrigo"
@@ -178,10 +184,16 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/3D/Roby-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/3D/Roby-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Martin-Robaina.png",
-    "x": 8013,
-    "y": 3287,
+    "x": 7868,
+    "y": 3368,
     "frase": "Tengo que ir a buscar a la enana.",
     "dialogos": [
+      {
+        "si": {
+          "flag": "desafio-roby-ganado"
+        },
+        "id": "roby-ganado"
+      },
       {
         "id": "roby-intro"
       }
@@ -202,6 +214,12 @@
     "dialogos": [
       {
         "si": {
+          "flag": "desafio-gabriel-ganado"
+        },
+        "id": "gabriel-ganado"
+      },
+      {
+        "si": {
           "conoce": "gabriel"
         },
         "id": "gabriel-otra-vez"
@@ -220,10 +238,16 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/3D/Pablo-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/3D/Pablo-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Pablo-Martinez.png",
-    "x": 6824,
-    "y": 3494,
+    "x": 6669,
+    "y": 3461,
     "frase": "Ay, la espalda...",
     "dialogos": [
+      {
+        "si": {
+          "flag": "desafio-pablo-martinez-ganado"
+        },
+        "id": "pablo-martinez-ganado"
+      },
       {
         "si": {
           "conoce": "pablo-martinez"
@@ -261,8 +285,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Otros/Jeny-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Otros/Jeny-Side.png",
     "retrato": "Insumos/Splash-Personajes/Otros/Jeny.png",
-    "x": 6851,
-    "y": 3976,
+    "x": 6927,
+    "y": 5938,
     "frase": "¿Ya viste Guerreras K-Pop?",
     "dialogos": [
       {
@@ -340,8 +364,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/Gestion-de-Talento/Franco-Paladino-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/Gestion-de-Talento/Franco-Paladino-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Talento/Franco-Paladino.png",
-    "x": 6541,
-    "y": 7026,
+    "x": 6548,
+    "y": 6883,
     "frase": "Hoy no llueve. Seguro.",
     "dialogos": [
       {
@@ -363,8 +387,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Talento/Analia-Dibot-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Talento/Analia-Dibot-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Talento/Analía-Dibot.png",
-    "x": 7152,
-    "y": 8087,
+    "x": 7504,
+    "y": 5529,
     "frase": "El pescado no va al microondas.",
     "dialogos": [
       {
@@ -472,8 +496,8 @@
         "id": "diego-miguez-intro"
       }
     ],
-    "x": 7586,
-    "y": 3481
+    "x": 6168,
+    "y": 3717
   },
   {
     "id": "facundo-calvo",
@@ -495,8 +519,8 @@
         "id": "facundo-calvo-intro"
       }
     ],
-    "x": 2646,
-    "y": 3181
+    "x": 3434,
+    "y": 4469
   },
   {
     "id": "facundo-irazusta",
@@ -541,8 +565,8 @@
         "id": "fede-intro"
       }
     ],
-    "x": 3939,
-    "y": 3587
+    "x": 3980,
+    "y": 5569
   },
   {
     "id": "felipe-sorrondegui",
@@ -564,12 +588,12 @@
         "id": "felipe-intro"
       }
     ],
-    "x": 2472,
-    "y": 3175
+    "x": 3245,
+    "y": 4465
   },
   {
     "id": "francisco-nunez",
-    "nombre": "Francisco \"Pancho\" Nuñez",
+    "nombre": "Francisco Nuñez",
     "puesto": "Jefe de Anteproyecto",
     "frase": "A donde voy yo, va Seba.",
     "dialogos": [
@@ -587,8 +611,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/Anteproyecto/Francisco-Nuñez-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/Anteproyecto/Francisco-Nuñez-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Francisco-Nuñez.png",
-    "x": 4394,
-    "y": 5594
+    "x": 6385,
+    "y": 6347
   },
   {
     "id": "gabriel-fernandez",
@@ -702,8 +726,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/Anteproyecto/Nicolás-Newton-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/Anteproyecto/Nicolás-Newton-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Nicolás-Newton.png",
-    "x": 6438,
-    "y": 5515
+    "x": 3967,
+    "y": 5196
   },
   {
     "id": "pablo-miguez",
@@ -725,8 +749,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/Anteproyecto/Pablo-Míguez-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/Anteproyecto/Pablo-Míguez-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Pablo-Míguez.png",
-    "x": 6853,
-    "y": 4486
+    "x": 6316,
+    "y": 3721
   },
   {
     "id": "pablo-rios",
@@ -776,7 +800,7 @@
   },
   {
     "id": "sebastian-ramirez",
-    "nombre": "Sebastián \"Seba\" Ramírez",
+    "nombre": "Sebastián Ramírez",
     "puesto": "Jefe de Anteproyecto",
     "frase": "Soy medio callado, pero acá estoy.",
     "dialogos": [
@@ -794,8 +818,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/Anteproyecto/Sebastián-Ramírez-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/Anteproyecto/Sebastián-Ramírez-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Sebastián-Ramírez.png",
-    "x": 3982,
-    "y": 5803
+    "x": 6197,
+    "y": 6348
   },
   {
     "id": "francisco-tapia",
@@ -998,8 +1022,8 @@
         "id": "alejandro-intro"
       }
     ],
-    "x": 6497,
-    "y": 4729
+    "x": 6476,
+    "y": 4651
   },
   {
     "id": "gonzalo-perez",
@@ -1217,8 +1241,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Anteproyecto/Stephanie-Pereyra-Side-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Anteproyecto/Stephanie-Pereyra-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Stephanie-Pereyra.png",
-    "x": 4828,
-    "y": 3573
+    "x": 4320,
+    "y": 5838
   },
   {
     "id": "trilce-lado",
@@ -1314,8 +1338,8 @@
         "id": "bruna-intro"
       }
     ],
-    "x": 3593,
-    "y": 3590
+    "x": 3964,
+    "y": 6221
   },
   {
     "id": "marina-atella",
@@ -1338,7 +1362,7 @@
     "spriteLado": "Insumos/NPC/MUJERES/Direccion-de-obra/Marina-Atella-Side.png",
     "retrato": "Insumos/Splash-Personajes/Dirección de Obra/Marina-Atella.png",
     "x": 8256,
-    "y": 4079
+    "y": 4069
   },
   {
     "id": "rosalia-lopez",
@@ -1383,8 +1407,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Direccion-de-obra/Rossana-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Direccion-de-obra/Rossana-Rivero-Side.png",
     "retrato": "Insumos/Splash-Personajes/Dirección de Obra/Rossana-Rivero.png",
-    "x": 7460,
-    "y": 4313
+    "x": 7457,
+    "y": 4312
   },
   {
     "id": "cecilia-pelegrinetti",
@@ -1406,7 +1430,7 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Direccion-de-obra/Cecilia-Pelegrinetti-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Direccion-de-obra/Cecilia-Pelegrinetti-Side.png",
     "retrato": "Insumos/Splash-Personajes/Dirección de Obra/Cecilia-Pelegrinetti.png",
-    "x": 8191,
+    "x": 8242,
     "y": 5190
   },
   {
@@ -1429,8 +1453,8 @@
         "id": "cecilia-igorra-intro"
       }
     ],
-    "x": 7224,
-    "y": 8964
+    "x": 6886,
+    "y": 7630
   },
   {
     "id": "cecilia-arraigada",
@@ -1475,5 +1499,166 @@
     "retrato": "Insumos/Splash-Personajes/Secretaria/Virginia-Bariani.png",
     "x": 5738,
     "y": 7227
+  },
+  {
+    "id": "marianela-siqueira",
+    "nombre": "Marianela Siqueira",
+    "puesto": "Costos y licitaciones",
+    "frase": "Tengo una fofoca...",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "marianela-siqueira"
+        },
+        "id": "marianela-siqueira-otra-vez"
+      },
+      {
+        "id": "marianela-siqueira-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Marianela-Siqueira-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Marianela-Siqueira-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Marianela-Siqueira-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Costos y licitaciones/Marianela-Siqueira.png",
+    "x": 4033,
+    "y": 3791
+  },
+  {
+    "id": "jimena-rodriguez",
+    "nombre": "Jimena Rodríguez",
+    "puesto": "Costos y licitaciones",
+    "frase": "¿Necesitás algo de la tienda?",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "jimena-rodriguez"
+        },
+        "id": "jimena-rodriguez-otra-vez"
+      },
+      {
+        "id": "jimena-rodriguez-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Jimena-Rodríguez-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Jimena-Rodríguez-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Jimena-Rodríguez-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Costos y licitaciones/Jimena-Rodríguez.png",
+    "x": 4775,
+    "y": 3578
+  },
+  {
+    "id": "fedra-parodi",
+    "nombre": "Fedra Parodi",
+    "puesto": "Costos y licitaciones",
+    "frase": "¡Perini! ¡Solucioname el internet!",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "fedra-parodi"
+        },
+        "id": "fedra-parodi-otra-vez"
+      },
+      {
+        "id": "fedra-parodi-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Fedra-Parodi-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Fedra-Parodi-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Fedra-Parodi-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Costos y licitaciones/Fedra-Parodi.png",
+    "x": 4864,
+    "y": 3861
+  },
+  {
+    "id": "natalia-bellinzona",
+    "nombre": "Natalia Bellinzona",
+    "puesto": "Costos y licitaciones",
+    "frase": "Hay gente que \"da un trabajo\"...",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "natalia-bellinzona"
+        },
+        "id": "natalia-bellinzona-otra-vez"
+      },
+      {
+        "id": "natalia-bellinzona-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Natalia-Bellinzona-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Natalia-Bellinzona-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Natalia-Bellinzona-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Costos y licitaciones/Natalia-Bellinzona.png",
+    "x": 4331,
+    "y": 3569
+  },
+  {
+    "id": "lucia-matteo",
+    "nombre": "Lucía Matteo",
+    "puesto": "Costos y licitaciones",
+    "frase": "Necesito detalles de cómo fue todo.",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "lucia-matteo"
+        },
+        "id": "lucia-matteo-otra-vez"
+      },
+      {
+        "id": "lucia-matteo-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Lucia-Matteo-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Lucia-Matteo-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Lucia-Matteo-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Costos y licitaciones/Lucía-Matteo.png",
+    "x": 3905,
+    "y": 3598
+  },
+  {
+    "id": "victoria-grana",
+    "nombre": "Victoria Graña",
+    "puesto": "Costos y licitaciones",
+    "frase": "¡Vino la fruta, ataquen!",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "victoria-grana"
+        },
+        "id": "victoria-grana-otra-vez"
+      },
+      {
+        "id": "victoria-grana-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Victoria-Graña-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Victoria-Graña-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Costos-y-Licitaciones/Victoria-Graña-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Costos y licitaciones/Victoria-Graña.png",
+    "x": 4457,
+    "y": 3775
+  },
+  {
+    "id": "sebastian-barreiro",
+    "nombre": "Sebastián Barreiro",
+    "puesto": "Gerente de Gerenciamiento, Costos y licitaciones",
+    "frase": "¡Mucha suerte!",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "sebastian-barreiro"
+        },
+        "id": "sebastian-barreiro-otra-vez"
+      },
+      {
+        "id": "sebastian-barreiro-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/HOMBRES/Costos-y-Licitaciones/Sebastian-Barreiro-Front.png",
+    "spriteEspalda": "Insumos/NPC/HOMBRES/Costos-y-Licitaciones/Sebastian-Barreiro-Back.png",
+    "spriteLado": "Insumos/NPC/HOMBRES/Costos-y-Licitaciones/Sebastian-Barreiro-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Costos y licitaciones/Sebastián-Barreiro.png",
+    "x": 3761,
+    "y": 4383
   }
 ]

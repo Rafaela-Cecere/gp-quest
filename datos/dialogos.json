@@ -504,7 +504,34 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "Si tenés alguna duda, feliz de ayudar. Y si no, podés preguntarle a Claudia."
+        "texto": "Si tenés alguna duda, feliz de ayudar. Y si no, podés preguntarle a Claudia.",
+        "siguiente": "desafio"
+      },
+      "desafio": {
+        "narrador": true,
+        "texto": "¿Quisieras desafiar a Rodrigo para ver qué tan bien lo conocés?",
+        "opciones": [
+          {
+            "texto": "Sí",
+            "efectos": [
+              {
+                "tipo": "desafio",
+                "id": "rodrigo"
+              }
+            ]
+          },
+          {
+            "texto": "No"
+          }
+        ]
+      }
+    }
+  },
+  "rodrigo-ganado": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "Ah, sos vos. Le conté a Claudia que me ganaste... Dice que tuviste suerte. Claudio dice que no, pero bueno, es Claudio."
       }
     }
   },
@@ -525,10 +552,30 @@
         ]
       },
       "pregunta": {
-        "texto": "La IA que vino para hacer más fácil nuestra vida... o a matarnos a todos. Soy Rodrigo, bienvenido."
+        "texto": "La IA que vino para hacer más fácil nuestra vida... o a matarnos a todos. Soy Rodrigo, bienvenido.",
+        "siguiente": "desafio"
       },
       "fundador": {
-        "texto": "Le pregunté por que en los renders sigue apareciendo la misma rubia... estoy seguro que es culpa de Rulo, pero no tengo pruebas...."
+        "texto": "Le pregunté por que en los renders sigue apareciendo la misma rubia... estoy seguro que es culpa de Rulo, pero no tengo pruebas....",
+        "siguiente": "desafio"
+      },
+      "desafio": {
+        "narrador": true,
+        "texto": "¿Quisieras desafiar a Rodrigo para ver qué tan bien lo conocés?",
+        "opciones": [
+          {
+            "texto": "Sí",
+            "efectos": [
+              {
+                "tipo": "desafio",
+                "id": "rodrigo"
+              }
+            ]
+          },
+          {
+            "texto": "No"
+          }
+        ]
       }
     }
   },
@@ -549,10 +596,38 @@
         ]
       },
       "felicitaciones": {
-        "texto": "Obvio, hay una en el tacho de basura, pero las comadrejas son re bien, no como algun nutria que hay aca en el estudio. ¡Bienvenido!"
+        "texto": "Obvio, hay una en el tacho de basura, pero las comadrejas son re bien, no como algun nutria que hay aca en el estudio. ¡Bienvenido!",
+        "siguiente": "desafio"
       },
       "bajo": {
-        "texto": "Soy el más alto de 3D, y probablemente del estudio. Pero Rulo nos gana a todos en largo. En fin, Bienvenido, disfruta la fiesta."
+        "texto": "Soy el más alto de 3D, y probablemente del estudio. Pero Rulo nos gana a todos en largo. En fin, Bienvenido, disfruta la fiesta.",
+        "siguiente": "desafio"
+      },
+      "desafio": {
+        "narrador": true,
+        "texto": "¿Quisieras desafiar a Roby para ver qué tan bien lo conocés?",
+        "opciones": [
+          {
+            "texto": "Sí",
+            "efectos": [
+              {
+                "tipo": "desafio",
+                "id": "roby"
+              }
+            ]
+          },
+          {
+            "texto": "No"
+          }
+        ]
+      }
+    }
+  },
+  "roby-ganado": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡¡EEEEY!! ¡Mirá quién vino, el que sabe todo de mí! Bueno, me voy que tengo que ir a buscar a la enana."
       }
     }
   },
@@ -560,7 +635,34 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "Te juro que no es mi oveja..."
+        "texto": "Te juro que no es mi oveja...",
+        "siguiente": "desafio"
+      },
+      "desafio": {
+        "narrador": true,
+        "texto": "¿Quisieras desafiar a Gabriel para ver qué tan bien lo conocés?",
+        "opciones": [
+          {
+            "texto": "Sí",
+            "efectos": [
+              {
+                "tipo": "desafio",
+                "id": "gabriel"
+              }
+            ]
+          },
+          {
+            "texto": "No"
+          }
+        ]
+      }
+    }
+  },
+  "gabriel-ganado": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Ey! Vos sabés la verdad: vaca sí, oveja no. Que no te digan lo contrario."
       }
     }
   },
@@ -581,10 +683,30 @@
         ]
       },
       "seguro": {
-        "texto": "¡Es una casualidad! Soy del interior, no crío ovejas. Bueno... no muchas... ¡pero definitivamente no esta!"
+        "texto": "¡Es una casualidad! Soy del interior, no crío ovejas. Bueno... no muchas... ¡pero definitivamente no esta!",
+        "siguiente": "desafio"
       },
       "interior": {
-        "texto": "Si, soy nuevo pero trabajo remoto desde el interior, y por eso te van a decir que crío ovejas. ¡Es mentira! ... Esa vino sola."
+        "texto": "Si, soy nuevo pero trabajo remoto desde el interior, y por eso te van a decir que crío ovejas. ¡Es mentira! ... Esa vino sola.",
+        "siguiente": "desafio"
+      },
+      "desafio": {
+        "narrador": true,
+        "texto": "¿Quisieras desafiar a Gabriel para ver qué tan bien lo conocés?",
+        "opciones": [
+          {
+            "texto": "Sí",
+            "efectos": [
+              {
+                "tipo": "desafio",
+                "id": "gabriel"
+              }
+            ]
+          },
+          {
+            "texto": "No"
+          }
+        ]
       }
     }
   },
@@ -606,7 +728,34 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "Cuando quieras podemos jugar un partidito de fútbol, o de básquet. ¡Tenemos un tablero en el estudio!"
+        "texto": "Cuando quieras podemos jugar un partidito de fútbol, o de básquet. ¡Tenemos un tablero en el estudio!",
+        "siguiente": "desafio"
+      },
+      "desafio": {
+        "narrador": true,
+        "texto": "¿Quisieras desafiar a Pablo para ver qué tan bien lo conocés?",
+        "opciones": [
+          {
+            "texto": "Sí",
+            "efectos": [
+              {
+                "tipo": "desafio",
+                "id": "pablo-martinez"
+              }
+            ]
+          },
+          {
+            "texto": "No"
+          }
+        ]
+      }
+    }
+  },
+  "pablo-martinez-ganado": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Eh, crack! Cuando quieras, un partidito de fútbol... si me deja la espalda. Y si no, te muestro mi Instagram de fotos."
       }
     }
   },
@@ -627,10 +776,30 @@
         ]
       },
       "polo": {
-        "texto": "Sí, es Polo. Si lo levanto a upa después no me puedo enderezar en una semana, pero vos sos libre de intentar. ¡Bienvenido a GP!"
+        "texto": "Sí, es Polo. Si lo levanto a upa después no me puedo enderezar en una semana, pero vos sos libre de intentar. ¡Bienvenido a GP!",
+        "siguiente": "desafio"
       },
       "cuantos": {
-        "texto": "Si, somos 8 en 3D. Y quienes digan que siempre hacemos relajo, miente. En todo caso Rafaela es la peor, aunque no lo admita..."
+        "texto": "Si, somos 8 en 3D. Y quienes digan que siempre hacemos relajo, miente. En todo caso Rafaela es la peor, aunque no lo admita...",
+        "siguiente": "desafio"
+      },
+      "desafio": {
+        "narrador": true,
+        "texto": "¿Quisieras desafiar a Pablo para ver qué tan bien lo conocés?",
+        "opciones": [
+          {
+            "texto": "Sí",
+            "efectos": [
+              {
+                "tipo": "desafio",
+                "id": "pablo-martinez"
+              }
+            ]
+          },
+          {
+            "texto": "No"
+          }
+        ]
       }
     }
   },
@@ -3037,6 +3206,353 @@
     "nodos": {
       "hola": {
         "texto": "¡Hola! ¿Quién tiene el parlante? ¡Que pongan a Luana! ...Y que Rodri no ponga a Jaime."
+      }
+    }
+  },
+  "marianela-siqueira-intro": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! Soy Marianela, de Costos y licitaciones. ¿Cómo te está yendo en tu primer día?",
+        "opciones": [
+          {
+            "texto": "¡Muy bien!",
+            "ir": "bien"
+          },
+          {
+            "texto": "Con un poco de nervios...",
+            "ir": "nervios"
+          }
+        ]
+      },
+      "bien": {
+        "texto": "¡Me alegro mucho!",
+        "siguiente": "chocolate"
+      },
+      "nervios": {
+        "texto": "¡Es normal! Ya vas a ver que acá son todos re buena onda.",
+        "siguiente": "chocolate"
+      },
+      "chocolate": {
+        "texto": "¿Querés un chocolate? No te preocupes, que es de menta, así que no engorda.",
+        "opciones": [
+          {
+            "texto": "¡Dale, gracias!",
+            "ir": "fofoca"
+          },
+          {
+            "texto": "No, gracias.",
+            "ir": "fofoca"
+          }
+        ]
+      },
+      "fofoca": {
+        "texto": "Ay, ¡tengo una fofoca! ...Pero te la cuento después."
+      }
+    }
+  },
+  "marianela-siqueira-otra-vez": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! ¿Otro chocolatito de menta? ...La fofoca te la cuento después, que hay mucha gente."
+      }
+    }
+  },
+  "jimena-rodriguez-intro": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! Soy Jimena, de Costos y licitaciones.",
+        "siguiente": "tienda"
+      },
+      "tienda": {
+        "texto": "Ya casi es la hora del almuerzo, así que voy a la tienda a comprar comida. ¿Necesitás algo de la tienda?",
+        "opciones": [
+          {
+            "texto": "¡Traeme algo rico!",
+            "ir": "rico"
+          },
+          {
+            "texto": "No, gracias.",
+            "ir": "no"
+          }
+        ]
+      },
+      "rico": {
+        "texto": "¡Dale! Te traigo algo rico, confiá en mí."
+      },
+      "no": {
+        "texto": "¡Bueno! Si te arrepentís, avisame antes de que salga."
+      }
+    }
+  },
+  "jimena-rodriguez-otra-vez": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! Voy a la tienda... ¿Necesitás algo?"
+      }
+    }
+  },
+  "fedra-parodi-intro": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! Fedra, de Costos y licitaciones. ¿Y? ¿Te está gustando trabajar acá?",
+        "opciones": [
+          {
+            "texto": "¡Sí, mucho!",
+            "ir": "si"
+          },
+          {
+            "texto": "Todavía no sé...",
+            "ir": "nose"
+          }
+        ]
+      },
+      "si": {
+        "texto": "¡Bien! Igual, por las dudas, siempre tené un plan de reemplazo. Si no resulta, te buscás otra cosa.",
+        "siguiente": "fin"
+      },
+      "nose": {
+        "texto": "Y bueno, si no resulta, tenés que buscarte un plan de reemplazo.",
+        "siguiente": "fin"
+      },
+      "fin": {
+        "texto": "Bueno, me tengo que ir a hacer una cosa... ¡Perini! ¡Solucioname el internet!"
+      }
+    }
+  },
+  "fedra-parodi-otra-vez": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! ¿No viste a Perini? Sigo sin internet..."
+      }
+    }
+  },
+  "natalia-bellinzona-intro": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! Soy Natalia, de Costos y licitaciones.",
+        "opciones": [
+          {
+            "texto": "¿Qué tal tu equipo?",
+            "ir": "equipo"
+          },
+          {
+            "texto": "¡Un gusto, Natalia!",
+            "ir": "fin"
+          }
+        ]
+      },
+      "equipo": {
+        "texto": "¡La gente de mi equipo es genial! Ahora, en el resto del estudio... a veces hay algunos que \"dan un trabajo\".",
+        "opciones": [
+          {
+            "texto": "¿Cómo que \"dan un trabajo\"?",
+            "ir": "trabajo"
+          },
+          {
+            "texto": "¡Ja! Me imagino...",
+            "ir": "fin"
+          }
+        ]
+      },
+      "trabajo": {
+        "texto": "Y... que te piden todo para ayer, ¿viste? Pero vos tranqui, que seguro no sos de esos.",
+        "siguiente": "fin"
+      },
+      "fin": {
+        "texto": "¡Bueno, un gusto! Cualquier cosa, acá estamos."
+      }
+    }
+  },
+  "natalia-bellinzona-otra-vez": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola de nuevo! ¿Ya te cruzaste con alguno que \"da un trabajo\"?"
+      }
+    }
+  },
+  "lucia-matteo-intro": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! Soy Lucía, de Costos y licitaciones. ¿Ya conociste a todos los de Costos y licitaciones?",
+        "opciones": [
+          {
+            "texto": "¡Sí, a todos!",
+            "si": {
+              "conoceTodos": [
+                "marianela-siqueira",
+                "jimena-rodriguez",
+                "fedra-parodi",
+                "natalia-bellinzona",
+                "victoria-grana",
+                "sebastian-barreiro"
+              ]
+            },
+            "ir": "detalles"
+          },
+          {
+            "texto": "Todavía no...",
+            "si": {
+              "faltaConocer": [
+                "marianela-siqueira",
+                "jimena-rodriguez",
+                "fedra-parodi",
+                "natalia-bellinzona",
+                "victoria-grana",
+                "sebastian-barreiro"
+              ]
+            },
+            "ir": "todavia"
+          }
+        ]
+      },
+      "detalles": {
+        "texto": "¡Bien! Necesito detalles de cómo fue todo. ¿Qué te parecieron?",
+        "opciones": [
+          {
+            "texto": "¡Son geniales!",
+            "ir": "geniales"
+          },
+          {
+            "texto": "Muy buena onda todos.",
+            "ir": "geniales"
+          }
+        ]
+      },
+      "geniales": {
+        "texto": "¿Viste? ¡Somos lo más!",
+        "siguiente": "pausa"
+      },
+      "todavia": {
+        "texto": "¡Andá a conocerlos! Y después me contás qué te parecieron, que necesito detalles de cómo fue todo.",
+        "siguiente": "pausa"
+      },
+      "pausa": {
+        "texto": "Ah, y acordate: siempre es importante hacer una pausa activa."
+      }
+    }
+  },
+  "lucia-matteo-otra-vez": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola de nuevo! ¿Y? ¿Ya los conociste a todos?",
+        "opciones": [
+          {
+            "texto": "¡Sí, a todos!",
+            "si": {
+              "conoceTodos": [
+                "marianela-siqueira",
+                "jimena-rodriguez",
+                "fedra-parodi",
+                "natalia-bellinzona",
+                "victoria-grana",
+                "sebastian-barreiro"
+              ]
+            },
+            "ir": "detalles"
+          },
+          {
+            "texto": "Todavía no...",
+            "si": {
+              "faltaConocer": [
+                "marianela-siqueira",
+                "jimena-rodriguez",
+                "fedra-parodi",
+                "natalia-bellinzona",
+                "victoria-grana",
+                "sebastian-barreiro"
+              ]
+            },
+            "ir": "todavia"
+          }
+        ]
+      },
+      "detalles": {
+        "texto": "¡Bien! Necesito detalles de cómo fue todo. ¿Qué te parecieron?",
+        "opciones": [
+          {
+            "texto": "¡Son geniales!",
+            "ir": "geniales"
+          },
+          {
+            "texto": "Muy buena onda todos.",
+            "ir": "geniales"
+          }
+        ]
+      },
+      "geniales": {
+        "texto": "¿Viste? ¡Somos lo más!",
+        "siguiente": "pausa"
+      },
+      "todavia": {
+        "texto": "¡Andá a conocerlos! Y después me contás qué te parecieron, que necesito detalles de cómo fue todo.",
+        "siguiente": "pausa"
+      },
+      "pausa": {
+        "texto": "Ah, y acordate: siempre es importante hacer una pausa activa."
+      }
+    }
+  },
+  "victoria-grana-intro": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! Soy Victoria, de Costos y licitaciones. ¡Qué bueno conocerte!",
+        "opciones": [
+          {
+            "texto": "¡Igualmente!",
+            "ir": "charla"
+          }
+        ]
+      },
+      "charla": {
+        "texto": "¿Cómo va el primer día? Cualquier cosa que necesites, preguntame, eh.",
+        "siguiente": "fruta"
+      },
+      "fruta": {
+        "texto": "¡Ay, me tengo que ir! Vino la fruta... ¡ataquen!"
+      }
+    }
+  },
+  "victoria-grana-otra-vez": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! ¿Llegaste a agarrar fruta? Hay que ser rápido, eh."
+      }
+    }
+  },
+  "sebastian-barreiro-intro": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! Soy Sebastián, gerente de Gerenciamiento, Costos y licitaciones. ¡Felicitaciones por entrar a la empresa!",
+        "opciones": [
+          {
+            "texto": "¡Muchas gracias!",
+            "ir": "suerte"
+          }
+        ]
+      },
+      "suerte": {
+        "texto": "¡Te deseo mucha suerte en esta nueva etapa!"
+      }
+    }
+  },
+  "sebastian-barreiro-otra-vez": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola de nuevo! ¿Cómo va todo? Mucha suerte, eh."
       }
     }
   },

@@ -60,6 +60,9 @@ export class Estado {
     if (cond.sinFlag && this.flags[cond.sinFlag]) return false;
     if (cond.conoce && !this.conoce(cond.conoce)) return false;
     if (cond.noConoce && this.conoce(cond.noConoce)) return false;
+    // Listas de personajes: ya conoce a todos / le falta conocer a alguno.
+    if (cond.conoceTodos?.length && !cond.conoceTodos.every(id => this.conoce(id))) return false;
+    if (cond.faltaConocer?.length && cond.faltaConocer.every(id => this.conoce(id))) return false;
     if (cond.contactosMinimos != null && this.cantidadContactos(personajes) < cond.contactosMinimos) return false;
     if (cond.desafiosCompletos && !this.desafiosCompletos()) return false;
     // "azar": probabilidad en % de que se cumpla (se sortea cada vez que se abre el diálogo).

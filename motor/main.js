@@ -1,13 +1,13 @@
 // Punto de entrada: carga los datos del juego y arranca Phaser.
 // Si es la primera vez, muestra la intro mientras el juego carga por detrás.
 
-import { EscenaMundo } from './escena-mundo.js?v=20261110015204';
-import { cargarDatos, texturasUsadas } from './datos.js?v=20261110015204';
-import { cargarColision } from './colision.js?v=20261110015204';
-import { prepararLienzos } from './texturas.js?v=20261110015204';
-import { Estado } from './estado.js?v=20261110015204';
-import { Intro } from './intro.js?v=20261110015204';
-import { AvisoGirar, hayQueAvisarGirar } from './aviso-girar.js?v=20261110015204';
+import { EscenaMundo } from './escena-mundo.js?v=20261130143117';
+import { cargarDatos, texturasUsadas } from './datos.js?v=20261130143117';
+import { cargarColision } from './colision.js?v=20261130143117';
+import { prepararLienzos } from './texturas.js?v=20261130143117';
+import { Estado } from './estado.js?v=20261130143117';
+import { Intro } from './intro.js?v=20261130143117';
+import { AvisoGirar, hayQueAvisarGirar } from './aviso-girar.js?v=20261130143117';
 
 function mostrarError(mensaje) {
   const el = document.createElement('div');
