@@ -2,7 +2,7 @@
 // Los PNG originales son grandes (por ejemplo 400×850): se recortan los bordes transparentes
 // y se achican con buena calidad, así en pantalla quedan nítidos y ocupan poca memoria.
 
-import { cargarImagen } from './colision.js?v=20261130143117';
+import { cargarImagen } from './colision.js?v=20261206184441';
 
 // alto: alto final en píxeles del mundo (0 = tamaño original, sin recortar).
 export function claveTextura(ruta, alto) {
@@ -118,19 +118,25 @@ async function prepararGrupo(pedidos) {
 
 // Prepara muchas de una, de a algunas por vez para no saturar la memoria.
 // Devuelve un Map clave → lienzo, para registrarlas después en la escena.
-export async function prepararLienzos(pedidos, deAPedazos = 6) {
+// alAvanzar(fraccion): para la barra de la pantalla de carga.
+export async function prepararLienzos(pedidos, deAPedazos = 6, alAvanzar) {
   const grupos = new Map();
   for (const p of pedidos) if (p.grupo && p.ruta) (grupos.get(p.grupo) ?? grupos.set(p.grupo, []).get(p.grupo)).push(p);
+  const unicos = [...new Map(pedidos.filter(p => p.ruta).map(p => [claveTextura(p.ruta, p.alto), p])).values()];
+  let hechas = 0;
+  const total = unicos.length + grupos.size * 4; // cada grupo pesa como unas cuantas imágenes
+  const avanzar = n => { hechas += n; alAvanzar?.(Math.min(1, hechas / total)); };
   for (const lista of grupos.values()) {
     const unicosGrupo = [...new Map(lista.map(p => [claveTextura(p.ruta, p.alto), p])).values()];
     await prepararGrupo(unicosGrupo);
+    avanzar(4);
   }
-  const unicos = [...new Map(pedidos.filter(p => p.ruta).map(p => [claveTextura(p.ruta, p.alto), p])).values()];
   const lienzos = new Map();
   for (let i = 0; i < unicos.length; i += deAPedazos) {
     await Promise.all(unicos.slice(i, i + deAPedazos).map(p => prepararImagen(p.ruta, p.alto)
       .then(l => lienzos.set(claveTextura(p.ruta, p.alto), l))
-      .catch(e => console.warn(e.message))));
+      .catch(e => console.warn(e.message))
+      .finally(() => avanzar(1))));
   }
   return lienzos;
 }

@@ -857,6 +857,76 @@ button {
 }
 .intro-saltar:hover { opacity: 1; }
 
+/* Mientras la intro deja ver la pantalla de carga que tiene debajo. */
+.intro.dejando-ver-carga { opacity: 0; pointer-events: none; transition: opacity 0.7s ease; }
+
+/* ---------- Pantalla de carga (pantalla-carga.js) ----------
+   Debajo de la intro (200) y del aviso de girar (210). */
+.carga {
+  position: fixed;
+  inset: 0;
+  z-index: 195;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8vh;
+  padding: 24px;
+  box-sizing: border-box;
+  transition: opacity 0.6s ease;
+}
+.carga.saliendo { opacity: 0; pointer-events: none; }
+
+.carga-animacion {
+  width: min(820px, 100%);
+  display: flex;
+  justify-content: center;
+}
+.carga-animacion img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 40vh;
+  image-rendering: pixelated;
+}
+
+.carga-pie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(440px, 80vw);
+}
+.carga-texto {
+  font-size: clamp(18px, 3vw, 24px);
+  color: var(--crema);
+  letter-spacing: 0.06em;
+  animation: latido 1.2s ease-in-out infinite;
+}
+.carga-barra {
+  width: 100%;
+  height: 22px;
+  padding: 3px;
+  box-sizing: border-box;
+  border: 3px solid var(--crema);
+  border-radius: var(--pildora);
+  background: var(--caja);
+  overflow: hidden;
+}
+.carga-relleno {
+  width: 0;
+  height: 100%;
+  border-radius: var(--pildora);
+  background: repeating-linear-gradient(90deg, var(--acento) 0 10px, #b8503a 10px 20px);
+}
+
+/* Celular acostado: hay poco alto. */
+@media (max-height: 500px) {
+  .carga { gap: 4vh; }
+  .carga-animacion img { max-height: 45vh; }
+}
+
 .cargando {
   position: fixed;
   top: 50%;

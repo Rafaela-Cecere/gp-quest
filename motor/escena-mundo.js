@@ -2,20 +2,20 @@
 // Todas las posiciones están en píxeles de la imagen del mapa (assets exportados a escala x2).
 // La posición de personajes y objetos es la de su base (los pies).
 
-import { CELDA } from './colision.js?v=20261130143117';
-import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261130143117';
-import { Controles } from './controles.js?v=20261130143117';
-import { Dialogo } from './dialogo.js?v=20261130143117';
-import { Interfaz } from './interfaz.js?v=20261130143117';
-import { Estado } from './estado.js?v=20261130143117';
-import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261130143117';
-import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, profundidad } from './mundo-vista.js?v=20261130143117';
-import { claveTextura, registrarLienzos } from './texturas.js?v=20261130143117';
-import { Trafico } from './trafico.js?v=20261130143117';
-import { Desafio, precargarDesafio } from './desafio.js?v=20261130143117';
-import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261130143117';
-import { PingPong, precargarPingPong } from './ping-pong.js?v=20261130143117';
-import { Poses } from './poses.js?v=20261130143117';
+import { CELDA } from './colision.js?v=20261206184441';
+import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261206184441';
+import { Controles } from './controles.js?v=20261206184441';
+import { Dialogo } from './dialogo.js?v=20261206184441';
+import { Interfaz } from './interfaz.js?v=20261206184441';
+import { Estado } from './estado.js?v=20261206184441';
+import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261206184441';
+import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, profundidad } from './mundo-vista.js?v=20261206184441';
+import { claveTextura, registrarLienzos } from './texturas.js?v=20261206184441';
+import { Trafico } from './trafico.js?v=20261206184441';
+import { Desafio, precargarDesafio } from './desafio.js?v=20261206184441';
+import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261206184441';
+import { PingPong, precargarPingPong } from './ping-pong.js?v=20261206184441';
+import { Poses } from './poses.js?v=20261206184441';
 
 const PIES = { ancho: 56, alto: 24 }; // caja de colisión en los pies de cada personaje
 const ALTO_BASE_SOLIDA = 40;          // alto de la parte que choca en los objetos sólidos
@@ -39,6 +39,8 @@ export class EscenaMundo extends Phaser.Scene {
 
   preload() {
     this.load.on('loaderror', archivo => console.error(`No se pudo cargar: ${archivo.src}`));
+    // Para la barra de la pantalla de carga (ver main.js y pantalla-carga.js).
+    this.load.on('progress', v => this.datos.alCargarEscena?.(v));
 
     const j = this.mundo.jugador;
     const desde = new URLSearchParams(location.search).get('desde')?.split(',').map(Number);
@@ -150,6 +152,8 @@ export class EscenaMundo extends Phaser.Scene {
       Promise.resolve(this.datos.intro?.terminada).then(() =>
         this.time.delayedCall(700, () => this.interfaz.mostrarAviso(`Objetivo: ${this.mundo.objetivo.titulo}`, 4.6)));
     }
+    // Ya está todo armado: se puede sacar la pantalla de carga.
+    this.datos.alEscenaLista?.();
   }
 
   // Claves de textura de cada dirección de un personaje (frente, espalda, lado, caminando).

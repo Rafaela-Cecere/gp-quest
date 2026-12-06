@@ -1,7 +1,7 @@
 // Colisión del mundo: una grilla de celdas chicas (8 px) que dice dónde no se puede caminar.
 // Se arma leyendo las imágenes de colisión de cada pieza del mapa: lo rojo bloquea.
 
-import { medidasMapa, piezasConPosicion } from './mapa.js?v=20261130143117';
+import { medidasMapa, piezasConPosicion } from './mapa.js?v=20261206184441';
 
 export const CELDA = 8;
 
@@ -16,16 +16,18 @@ export function cargarImagen(ruta) {
 
 // Arma la colisión de todo el mapa leyendo la imagen de colisión de cada pieza, de a una
 // (sin pasar por la placa de video, para no gastar memoria).
-export async function cargarColision(mapa) {
+// alAvanzar(fraccion): para la barra de la pantalla de carga.
+export async function cargarColision(mapa, alAvanzar) {
   const { ancho, alto } = medidasMapa(mapa);
   const colision = new MapaColision(ancho, alto);
-  for (const p of piezasConPosicion(mapa)) {
-    if (!p.colision) continue;
+  const piezas = piezasConPosicion(mapa).filter(p => p.colision);
+  for (const [i, p] of piezas.entries()) {
     try {
       colision.pegar(muestrear(await cargarImagen(p.colision)), p.x, p.y);
     } catch (e) {
       console.warn(e.message);
     }
+    alAvanzar?.((i + 1) / piezas.length);
   }
   return colision;
 }

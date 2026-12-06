@@ -48,8 +48,7 @@ export class AvisoGirar {
     this.tocado = new Promise(resolver => {
       this.el.addEventListener('click', () => {
         pantallaCompleta();
-        // Si el juego todavía no terminó de cargar, que se note que el toque funcionó.
-        this.el.querySelector('.intro-girar-ayuda').textContent = 'Cargando…';
+        // El aviso se va enseguida (ver main.js): si el juego sigue cargando, abajo está el bondi con la barra.
         resolver();
       }, { once: true });
     });

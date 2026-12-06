@@ -3,7 +3,7 @@
 // Tocar la pantalla (o una tecla) adelanta al siguiente texto. "Saltar" la termina.
 // Se configura en datos/mundo.json → "intro".
 
-import { esVideo } from './datos.js?v=20261130143117';
+import { esVideo } from './datos.js?v=20261206184441';
 
 const MS_POR_LETRA = 47;   // cuánto tiempo queda cada texto según su largo
 const MS_MINIMO = 2310;
@@ -80,7 +80,9 @@ export class Intro {
   }
 
   // Muestra los textos y el contador. Termina cuando ya se puede pasar al juego.
-  async correr() {
+  // carga (PantallaCarga, opcional): si al terminar los textos el juego sigue cargando, la intro
+  // se hace transparente y deja ver la pantalla de carga (que está debajo) hasta que termine.
+  async correr(carga) {
     requestAnimationFrame(() => this.elEscena.classList.add('visible'));
     for (const [i, linea] of (this.config.lineas || []).entries()) {
       if (this.saltada) break;
@@ -92,9 +94,18 @@ export class Intro {
       this.elTexto.classList.remove('visible');
       if (!this.saltada) await pausa(FUNDIDO);
     }
+    if (!this.saltada) {
+      this.elEscena.classList.remove('visible');
+      await pausa(FUNDIDO);
+    }
+    if (carga && !carga.terminada) {
+      this.el.classList.add('dejando-ver-carga');
+      await carga.listo;
+      if (this.saltada) return; // salteada: directo al juego, sin volver a la intro
+      this.el.classList.remove('dejando-ver-carga');
+      await pausa(FUNDIDO);
+    }
     if (this.saltada) return;
-    this.elEscena.classList.remove('visible');
-    await pausa(FUNDIDO);
     const plantilla = this.config.contador || 'PERSONAS CONOCIDAS: {conocidas}/{total}';
     this.elContador.textContent = plantilla.replace('{conocidas}', this.conocidas).replace('{total}', this.total)
       .replace('{desafiados}', this.desafiados).replace('{equipo}', this.equipo);

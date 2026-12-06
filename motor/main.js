@@ -1,13 +1,14 @@
 // Punto de entrada: carga los datos del juego y arranca Phaser.
 // Si es la primera vez, muestra la intro mientras el juego carga por detrás.
 
-import { EscenaMundo } from './escena-mundo.js?v=20261130143117';
-import { cargarDatos, texturasUsadas } from './datos.js?v=20261130143117';
-import { cargarColision } from './colision.js?v=20261130143117';
-import { prepararLienzos } from './texturas.js?v=20261130143117';
-import { Estado } from './estado.js?v=20261130143117';
-import { Intro } from './intro.js?v=20261130143117';
-import { AvisoGirar, hayQueAvisarGirar } from './aviso-girar.js?v=20261130143117';
+import { EscenaMundo } from './escena-mundo.js?v=20261206184441';
+import { cargarDatos, texturasUsadas } from './datos.js?v=20261206184441';
+import { cargarColision } from './colision.js?v=20261206184441';
+import { prepararLienzos } from './texturas.js?v=20261206184441';
+import { Estado } from './estado.js?v=20261206184441';
+import { Intro } from './intro.js?v=20261206184441';
+import { AvisoGirar, hayQueAvisarGirar } from './aviso-girar.js?v=20261206184441';
+import { PantallaCarga } from './pantalla-carga.js?v=20261206184441';
 
 function mostrarError(mensaje) {
   const el = document.createElement('div');
@@ -39,12 +40,17 @@ async function iniciar() {
   cargando.className = 'cargando';
   cargando.textContent = 'Cargando…';
   document.body.appendChild(cargando);
+  let carga = null;
   try {
     const datos = await cargarDatos();
     // Un solo estado de la partida, compartido con la escena del juego.
     datos.estado = new Estado();
     datos.estado.mundo = datos.mundo;
     datos.estado.personajes = datos.personajes;
+    // Pantalla de carga con el bondi y una barra. Queda debajo del aviso y de la intro:
+    // se ve cuando ellos terminan y el juego todavía no está listo.
+    cargando.remove();
+    carga = new PantallaCarga(datos.mundo.intro);
     // En el celular, siempre primero el aviso de girar (su toque pone pantalla completa);
     // después la intro, si corresponde. Mientras tanto el juego carga por detrás.
     const aviso = hayQueAvisarGirar(datos.mundo.intro) ? new AvisoGirar(datos.mundo.intro) : null;
@@ -55,17 +61,18 @@ async function iniciar() {
       let avisar;
       datos.intro = { activa: true, terminada: new Promise(r => { avisar = r; }), avisar };
       introLista = (async () => {
-        if (aviso) await aviso.tocado;
-        if (intro) {
-          aviso?.ocultar();
-          await intro.correr();
+        if (aviso) {
+          await aviso.tocado;
+          // Al tocar, el aviso se va enseguida: si el juego sigue cargando se ve el bondi con la barra.
+          aviso.ocultar();
         }
+        if (intro) await intro.correr(carga);
       })();
     }
 
     const [colision, lienzos] = await Promise.all([
-      cargarColision(datos.mundo.mapa),
-      prepararLienzos(texturasUsadas(datos)),
+      cargarColision(datos.mundo.mapa, f => carga.avance('colision', f)),
+      prepararLienzos(texturasUsadas(datos), 6, f => carga.avance('imagenes', f)),
     ]);
     datos.colision = colision;
     datos.lienzos = lienzos;
@@ -92,12 +99,15 @@ async function iniciar() {
     addEventListener('resize', remedir);
     screen.orientation?.addEventListener('change', remedir);
     document.addEventListener('fullscreenchange', remedir);
-    const listo = new Promise(r => juego.events.once('ready', r));
+    // Listo de verdad cuando la escena terminó de cargar sus cosas y de armarse.
+    datos.alCargarEscena = f => carga.avance('juego', f * 0.9);
+    const listo = new Promise(r => { datos.alEscenaLista = r; });
     juego.scene.add('mundo', EscenaMundo, true, datos);
     window.juego = juego; // acceso desde la consola del navegador, para revisar problemas
 
     await listo;
-    cargando.remove();
+    carga.avance('juego', 1);
+    const sacarCarga = carga.terminar();
     if (aviso || intro) {
       // Cuando terminan el aviso y la intro y el juego ya está listo, fundido al juego.
       await introLista;
@@ -106,15 +116,15 @@ async function iniciar() {
         datos.estado.introVista = true;
         datos.estado.guardar();
         await intro.ocultar();
-      } else {
-        await aviso.ocultar();
       }
+      await sacarCarga;
       datos.intro.activa = false;
       datos.intro.avisar();
     }
   } catch (e) {
     console.error(e);
     cargando.remove();
+    carga?.el.remove();
     mostrarError(e.message);
   }
 }
