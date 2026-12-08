@@ -38,8 +38,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/3D/Bruno-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/3D/Bruno-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Bruno-Matus.png",
-    "x": 8816,
-    "y": 3630,
+    "x": 8430,
+    "y": 3399,
     "frase": "*ruidos de pato de hule*",
     "dialogos": [
       {
@@ -184,8 +184,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/3D/Roby-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/3D/Roby-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Martin-Robaina.png",
-    "x": 7868,
-    "y": 3368,
+    "x": 7848,
+    "y": 3399,
     "frase": "Tengo que ir a buscar a la enana.",
     "dialogos": [
       {
@@ -285,8 +285,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Otros/Jeny-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Otros/Jeny-Side.png",
     "retrato": "Insumos/Splash-Personajes/Otros/Jeny.png",
-    "x": 6927,
-    "y": 5938,
+    "x": 7749,
+    "y": 4689,
     "frase": "¿Ya viste Guerreras K-Pop?",
     "dialogos": [
       {
@@ -565,8 +565,8 @@
         "id": "fede-intro"
       }
     ],
-    "x": 3980,
-    "y": 5569
+    "x": 3970,
+    "y": 5801
   },
   {
     "id": "felipe-sorrondegui",
@@ -611,8 +611,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/Anteproyecto/Francisco-Nuñez-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/Anteproyecto/Francisco-Nuñez-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Francisco-Nuñez.png",
-    "x": 6385,
-    "y": 6347
+    "x": 4519,
+    "y": 5838
   },
   {
     "id": "gabriel-fernandez",
@@ -818,8 +818,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/Anteproyecto/Sebastián-Ramírez-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/Anteproyecto/Sebastián-Ramírez-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Sebastián-Ramírez.png",
-    "x": 6197,
-    "y": 6348
+    "x": 4328,
+    "y": 5838
   },
   {
     "id": "francisco-tapia",
@@ -841,8 +841,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/Direccion-de-obra/Francisco-Tapia-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/Direccion-de-obra/Francisco-Tapia-Side.png",
     "retrato": "Insumos/Splash-Personajes/Dirección de Obra/Francisco-Tapia.png",
-    "x": 8163,
-    "y": 3288
+    "x": 7955,
+    "y": 3397
   },
   {
     "id": "jose-diaz",
@@ -956,8 +956,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/Direccion-de-obra/Santiago-Figueroa-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/Direccion-de-obra/Santiago-Figueroa-Side.png",
     "retrato": "Insumos/Splash-Personajes/Dirección de Obra/Santiago-Figueroa.png",
-    "x": 8834,
-    "y": 4037
+    "x": 8689,
+    "y": 3873
   },
   {
     "id": "gustavo-lagomarsino",
@@ -986,8 +986,8 @@
       ]
     },
     "retrato": "Insumos/Splash-Personajes/Secretaria/Gustavo-Lagomarsino.png",
-    "x": 7663,
-    "y": 2446
+    "x": 7520,
+    "y": 2354
   },
   {
     "id": "alejandro-perini",
@@ -1126,8 +1126,8 @@
         "id": "angela-intro"
       }
     ],
-    "x": 2099,
-    "y": 2449
+    "x": 2310,
+    "y": 2494
   },
   {
     "id": "daniela-pellegrino",
@@ -1149,8 +1149,8 @@
         "id": "daniela-intro"
       }
     ],
-    "x": 3261,
-    "y": 2825
+    "x": 3083,
+    "y": 2850
   },
   {
     "id": "ema-nunez",
@@ -1172,8 +1172,8 @@
         "id": "ema-intro"
       }
     ],
-    "x": 3426,
-    "y": 2827
+    "x": 3242,
+    "y": 2854
   },
   {
     "id": "katia-sei-fong",
@@ -1195,8 +1195,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Anteproyecto/Katia-Sei-Fong-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Anteproyecto/Katia-Sei-Fong-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Katia-Sei-Fong.png",
-    "x": 3664,
-    "y": 5312
+    "x": 3890,
+    "y": 6354
   },
   {
     "id": "paula-bueno",
@@ -1218,8 +1218,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Anteproyecto/Paula-Bueno-Side-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Anteproyecto/Paula-Bueno-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Paula-Bueno.png",
-    "x": 2268,
-    "y": 2461
+    "x": 2461,
+    "y": 2493
   },
   {
     "id": "stephanie-pereyra",
@@ -1241,8 +1241,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Anteproyecto/Stephanie-Pereyra-Side-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Anteproyecto/Stephanie-Pereyra-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Stephanie-Pereyra.png",
-    "x": 4320,
-    "y": 5838
+    "x": 4343,
+    "y": 6362
   },
   {
     "id": "trilce-lado",
@@ -1338,8 +1338,8 @@
         "id": "bruna-intro"
       }
     ],
-    "x": 3964,
-    "y": 6221
+    "x": 3978,
+    "y": 5535
   },
   {
     "id": "marina-atella",
@@ -1497,8 +1497,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Secretaria/Virginia-Bariani-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Secretaria/Virginia-Bariani-Side.png",
     "retrato": "Insumos/Splash-Personajes/Secretaria/Virginia-Bariani.png",
-    "x": 5738,
-    "y": 7227
+    "x": 6540,
+    "y": 6289
   },
   {
     "id": "marianela-siqueira",

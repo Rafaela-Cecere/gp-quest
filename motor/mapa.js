@@ -99,6 +99,28 @@ export class MapaEnPiezas {
     p.estado = 'libre';
   }
 
+  // Baja por detrás todas las piezas al cache del navegador (sin mostrarlas ni ocupar memoria del juego),
+  // siempre la más cercana a donde() primero. Después, cuando hace falta mostrar una, sale del cache al toque.
+  async bajarTodas(donde, simultaneas = 2) {
+    const faltan = this.piezas.filter(p => p.imagen && p.estado !== 'lista');
+    const siguiente = () => {
+      const { x, y } = donde();
+      let mejor = -1, menor = Infinity;
+      faltan.forEach((p, i) => {
+        const d = Math.hypot(p.x + p.ancho / 2 - x, p.y + p.alto / 2 - y);
+        if (d < menor) { menor = d; mejor = i; }
+      });
+      return mejor < 0 ? null : faltan.splice(mejor, 1)[0];
+    };
+    const trabajar = async () => {
+      for (let p; (p = siguiente());) {
+        if (p.estado === 'lista') continue;
+        try { await (await fetch(p.imagen)).blob(); } catch { /* sin internet: ya se cargará al caminar */ }
+      }
+    };
+    await Promise.all(Array.from({ length: simultaneas }, trabajar));
+  }
+
   // Para reemplazar las imágenes de una pieza (por ejemplo, si se cambió el archivo).
   liberarTodas() {
     for (const p of this.piezas) if (p.estado === 'lista' || p.estado === 'cargando') this.liberar(p);

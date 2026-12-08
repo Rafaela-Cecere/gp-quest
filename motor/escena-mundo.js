@@ -2,20 +2,20 @@
 // Todas las posiciones están en píxeles de la imagen del mapa (assets exportados a escala x2).
 // La posición de personajes y objetos es la de su base (los pies).
 
-import { CELDA } from './colision.js?v=20261208002158';
-import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261208002158';
-import { Controles } from './controles.js?v=20261208002158';
-import { Dialogo } from './dialogo.js?v=20261208002158';
-import { Interfaz } from './interfaz.js?v=20261208002158';
-import { Estado } from './estado.js?v=20261208002158';
-import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261208002158';
-import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, profundidad } from './mundo-vista.js?v=20261208002158';
-import { claveTextura, registrarLienzos, prepararLienzos } from './texturas.js?v=20261208002158';
-import { Trafico } from './trafico.js?v=20261208002158';
-import { Desafio, precargarDesafio } from './desafio.js?v=20261208002158';
-import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261208002158';
-import { PingPong, precargarPingPong } from './ping-pong.js?v=20261208002158';
-import { Poses } from './poses.js?v=20261208002158';
+import { CELDA } from './colision.js?v=20261208005932';
+import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261208005932';
+import { Controles } from './controles.js?v=20261208005932';
+import { Dialogo } from './dialogo.js?v=20261208005932';
+import { Interfaz } from './interfaz.js?v=20261208005932';
+import { Estado } from './estado.js?v=20261208005932';
+import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261208005932';
+import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, profundidad } from './mundo-vista.js?v=20261208005932';
+import { claveTextura, registrarLienzos, prepararImagen } from './texturas.js?v=20261208005932';
+import { Trafico } from './trafico.js?v=20261208005932';
+import { Desafio, precargarDesafio } from './desafio.js?v=20261208005932';
+import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261208005932';
+import { PingPong, precargarPingPong } from './ping-pong.js?v=20261208005932';
+import { Poses } from './poses.js?v=20261208005932';
 
 const PIES = { ancho: 56, alto: 24 }; // caja de colisión en los pies de cada personaje
 const ALTO_BASE_SOLIDA = 40;          // alto de la parte que choca en los objetos sólidos
@@ -49,11 +49,14 @@ export class EscenaMundo extends Phaser.Scene {
     this.inicio = desde?.length === 2 ? { x: desde[0], y: desde[1] } : { x: j.inicio.x, y: j.inicio.y };
 
     // Mapa en piezas: antes de empezar se cargan solo las que se ven alrededor del inicio
-    // (un área del tamaño de una pieza, más grande que cualquier pantalla); el resto, ya jugando.
+    // (un área de 1,2 piezas, bastante más grande que cualquier pantalla); el resto, ya jugando
+    // (y por detrás se van bajando todas, ver cargarRestoDeImagenes).
     this.mapa = new MapaEnPiezas(this, this.mundo.mapa);
     const { anchoPieza, altoPieza } = this.mundo.mapa;
+    const AREA_INICIAL = 1.2;
     this.mapa.precargar(new Phaser.Geom.Rectangle(
-      this.inicio.x - anchoPieza / 2, this.inicio.y - altoPieza / 2, anchoPieza, altoPieza));
+      this.inicio.x - anchoPieza * AREA_INICIAL / 2, this.inicio.y - altoPieza * AREA_INICIAL / 2,
+      anchoPieza * AREA_INICIAL, altoPieza * AREA_INICIAL));
 
     // Cada audio usa su ruta como nombre. Las imágenes de personajes y objetos ya vienen
     // preparadas a su tamaño (ver main.js y texturas.js).
@@ -176,10 +179,32 @@ export class EscenaMundo extends Phaser.Scene {
     }
   }
 
-  // Baja por detrás el resto de las imágenes, de las más cercanas al inicio a las más lejanas.
+  // Ya jugando (también mientras hablás o jugás un desafío), baja por detrás lo que falta:
+  // - las imágenes de los personajes que quedaron lejos, siempre la más cercana a donde estás ahora;
+  // - todas las piezas del mapa, también de la más cercana a la más lejana. Así, al caminar
+  //   hacia una zona nueva, la pieza ya está bajada y aparece enseguida.
   cargarRestoDeImagenes() {
-    if (!this.pendientes?.length) return;
-    prepararLienzos(this.pendientes, 4, null, (clave, lienzo) => this.reemplazarTextura(clave, lienzo));
+    const faltan = [...(this.pendientes || [])];
+    const distancia = p => (p.x == null ? Infinity : Math.hypot(p.x - this.pos.x, p.y - this.pos.y));
+    const siguiente = () => {
+      let mejor = -1;
+      faltan.forEach((p, i) => { if (mejor < 0 || distancia(p) < distancia(faltan[mejor])) mejor = i; });
+      return mejor < 0 ? null : faltan.splice(mejor, 1)[0];
+    };
+    const trabajar = async () => {
+      for (let p; (p = siguiente());) {
+        try {
+          this.reemplazarTextura(claveTextura(p.ruta, p.alto), await prepararImagen(p.ruta, p.alto));
+        } catch (e) {
+          console.warn(e.message);
+        }
+      }
+    };
+    for (let i = 0; i < 3; i++) trabajar();
+    // En esta PC el servidor no deja guardar nada en el cache (para ver siempre los cambios), así que ahí no sirve.
+    // Con ?bajarMapa se fuerza (para probarlo con Abrir-Juego en modo visitante).
+    const enEstaPC = ['localhost', '127.0.0.1'].includes(location.hostname);
+    if (!enEstaPC || new URLSearchParams(location.search).has('bajarMapa')) this.mapa.bajarTodas(() => this.pos, 2);
   }
 
   reemplazarTextura(clave, lienzo) {

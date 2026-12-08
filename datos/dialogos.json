@@ -116,23 +116,23 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Vos sos el nuevo, ¿no? Yo soy Rafaela, parte del equipo de 3D ¡Y la única mujer!",
+        "texto": "¡Hola! Vos sos el nuevo, ¿no? Yo soy Rafaela, parte del equipo de 3D ¡Y por ahora la única mujer!",
         "opciones": [
           {
             "texto": "¡Hola! ¿El equipo de 3D? ¿Qué tal es trabajar ahí?",
             "ir": "equipo"
           },
           {
-            "texto": "Me gustaría ser parte del equipo, pero me parece que escucho llanto en la oficina de 3D...",
+            "texto": "¡Un gusto! ¿Sos la única mujer?",
             "ir": "consejo"
           }
         ]
       },
       "equipo": {
-        "texto": "A veces son un poco ruidosos, ¡pero creo que somos el equipo con más resiliencia y buena onda! Eso sí, no somos los más puntuales...",
+        "texto": "A veces son un poco ruidosos, ¡pero creo que somos el equipo con más resiliencia y buena onda! Eso sí, a veces no somos los más puntuales...",
         "opciones": [
           {
-            "texto": "¿Y ese llanto que se escucha de la oficina de 3D?",
+            "texto": "¿Dónde es la oficina de 3D?",
             "ir": "consejo"
           },
           {
@@ -152,7 +152,7 @@
         "siguiente": "desafio"
       },
       "consejo": {
-        "texto": "Ah, sí... Bruno. Probablemente los chicos le dijeron que lo iban a despedir si no terminaba la entrega... ¡Pero te juro que somos normales!",
+        "texto": "¡Ah, sí! Estamos en ese sucuchito, pasando dirección de obra... pero te juro que no estamos apartados por nada en especial...",
         "opciones": [
           {
             "texto": "Ah... sí... claro...",
@@ -190,7 +190,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "Si tenés tiempo, podés desafiar a algún jefe de proyecto para ver qué tan bien lo conocés. ¡Rulo siempre habla de su tío!",
+        "texto": "Si tenés tiempo, ¡podés desafiar a algún integrante de 3D a ver que tan bien lo conoces!",
         "siguiente": "desafio"
       },
       "desafio": {
@@ -225,7 +225,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Gracias por la buena onda! ¿Sabías que ya casi sale el GTA VI? Creo que me voy a tomar el día para jugarlo...",
+        "texto": "¿Sabías que ya salió el GTA VI? Me tomé una semana para jugarlo...",
         "siguiente": "desafio"
       },
       "desafio": {
@@ -252,7 +252,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Eh, rival! ¿Una de GeoGuessr? ...Bueno, cuando salga el GTA VI ya no voy a tener tiempo. *patito de hule*"
+        "texto": "¡Eh, el nuevo! ¿Una de GeoGuesser? Bueno, ahora que salió el GTA VI ya no voy a tener tiempo...."
       }
     }
   },
@@ -260,10 +260,10 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "*snif* Perdón... es que Rulo me tapa de laburo. ¡Hoy es la fiesta y yo con tres entregas!",
+        "texto": "*queja* Perdón... es que Rulo me tapa de laburo. ¡Hoy es la fiesta y yo con tres entregas!",
         "opciones": [
           {
-            "texto": "¿Querés que te ayude?",
+            "texto": "¿Rulo? Vos sos parte de 3D entonces...",
             "ir": "ayuda"
           },
           {
@@ -273,11 +273,11 @@
         ]
       },
       "ayuda": {
-        "texto": "¿En serio? Gracias, pero no es necesario... ya puse las balas, ahora es solo apretar el gatillo. Soy Bruno, un gusto.",
+        "texto": "¡Sí! Bruno, un gusto. Vos debes ser el nuevo, ¡bienvenido al equipo!",
         "siguiente": "desafio"
       },
       "tranqui": {
-        "texto": "¿Será?. *snif* Ahora que lo decis, puede que tengas razón... Soy Bruno, encantado.",
+        "texto": "¿Será? Ahora que lo decis, puede que tengas razón... Soy Bruno, encantado y bienvenido al equipo.",
         "siguiente": "desafio"
       },
       "desafio": {
@@ -425,7 +425,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¿Ya desafiaste al jefe de 3D? Siempre anda hablando de física cuántica...",
+        "texto": "¿Y como va tu primer día? Luego jugamos un ping pong para entrar en calor, ¿dale?",
         "siguiente": "desafio"
       },
       "desafio": {
@@ -460,24 +460,24 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Bienvenido! Sos el nuevo, ¿No? ¿De casualidad no viste una oveja por acá?",
+        "texto": "¡Bienvenido! Sos el nuevo, ¿No? Soy Juan, parte de 3D, un gusto.",
         "opciones": [
           {
-            "texto": "¡Si, soy el nuevo! ¿Una oveja?",
+            "texto": "¡Si, soy el nuevo! Estaba buscando a los integrantes de 3D para presentarme.",
             "ir": "asi"
           },
           {
-            "texto": "Ah si, está con su dueño, Gabriel, sos del equipo de 3D entonces?",
+            "texto": "Un gusto Juan, tengo un poco de nervios por la fiesta.",
             "ir": "tranquilo"
           }
         ]
       },
       "asi": {
-        "texto": "Si, siguió a Gabriel desde su casa hasta la fiesta, tas loco. Soy Juan, un gusto.",
+        "texto": "¿Ya conociste a alguien? Somos re buena onda, y cuando quieras, podemos jugar alguna partidita de algo. Pero no luego de las 23... Rodri se duerme.",
         "siguiente": "desafio"
       },
       "tranquilo": {
-        "texto": "Si, soy integrante  de 3D, me llamo Juan. Cualquier duda, preguntame. O al Rodri, que sabe todo. O más bien le pregunta a Claudia...",
+        "texto": "Tranquilo, cualquier duda, preguntame. O al Rodri, que sabe todo. O más bien le pregunta a Claudia...",
         "siguiente": "desafio"
       },
       "desafio": {
@@ -552,7 +552,7 @@
         ]
       },
       "pregunta": {
-        "texto": "La IA que vino para hacer más fácil nuestra vida... o a matarnos a todos. Soy Rodrigo, bienvenido.",
+        "texto": "La IA a la que le pregunto de todo. Soy Rodrigo, bienvenido.",
         "siguiente": "desafio"
       },
       "fundador": {
@@ -2873,8 +2873,14 @@
       "hola": {
         "texto": "¡Hola! Soy Rosalía, jefa de Administración de obra. ¡Qué bueno conocerte!",
         "opciones": [
-          { "texto": "¿Qué hacen en Administración de obra?", "ir": "admin" },
-          { "texto": "¡Un gusto, Rosalía!", "ir": "cafe" }
+          {
+            "texto": "¿Qué hacen en Administración de obra?",
+            "ir": "admin"
+          },
+          {
+            "texto": "¡Un gusto, Rosalía!",
+            "ir": "cafe"
+          }
         ]
       },
       "admin": {
@@ -2884,8 +2890,14 @@
       "cafe": {
         "texto": "Bueno, yo me voy a hacer un cafecito. ¿Querés uno?",
         "opciones": [
-          { "texto": "¡Dale!", "ir": "si" },
-          { "texto": "No, gracias.", "ir": "no" }
+          {
+            "texto": "¡Dale!",
+            "ir": "si"
+          },
+          {
+            "texto": "No, gracias.",
+            "ir": "no"
+          }
         ]
       },
       "si": {
@@ -2910,8 +2922,20 @@
       "hola": {
         "texto": "¡Hola! Soy Rossana, de Dirección de obra. Che, ¿no viste a José por ahí?",
         "opciones": [
-          { "texto": "¡Sí, lo vi recién!", "si": { "conoce": "jose-diaz" }, "ir": "visto" },
-          { "texto": "¿José?", "si": { "noConoce": "jose-diaz" }, "ir": "quien" }
+          {
+            "texto": "¡Sí, lo vi recién!",
+            "si": {
+              "conoce": "jose-diaz"
+            },
+            "ir": "visto"
+          },
+          {
+            "texto": "¿José?",
+            "si": {
+              "noConoce": "jose-diaz"
+            },
+            "ir": "quien"
+          }
         ]
       },
       "visto": {
@@ -2941,8 +2965,14 @@
       "hola": {
         "texto": "...Que lo escriba...",
         "opciones": [
-          { "texto": "¿Perdón?", "ir": "mail" },
-          { "texto": "¿Que escriba qué?", "ir": "mail" }
+          {
+            "texto": "¿Perdón?",
+            "ir": "mail"
+          },
+          {
+            "texto": "¿Que escriba qué?",
+            "ir": "mail"
+          }
         ]
       },
       "mail": {
@@ -2952,7 +2982,10 @@
       "nuevo": {
         "texto": "Soy Cecilia, de Dirección de obra. ¿Vos sos quien entró hoy?",
         "opciones": [
-          { "texto": "¡Sí! Hoy es mi primer día.", "ir": "consejo" }
+          {
+            "texto": "¡Sí! Hoy es mi primer día.",
+            "ir": "consejo"
+          }
         ]
       },
       "consejo": {
@@ -2974,15 +3007,27 @@
       "hola": {
         "texto": "¡Hola! Soy Marina, de Dirección de obra. Che, ¿sabés a quién le toca el viernes?",
         "opciones": [
-          { "texto": "¿El viernes?", "ir": "explica" },
-          { "texto": "No sé, ¡recién llego!", "ir": "explica" }
+          {
+            "texto": "¿El viernes?",
+            "ir": "explica"
+          },
+          {
+            "texto": "No sé, ¡recién llego!",
+            "ir": "explica"
+          }
         ]
       },
       "explica": {
         "texto": "¡El viernes dulce! En Dirección de obra, cada viernes a alguien le toca traer algo rico para compartir. Nos vamos rotando.",
         "opciones": [
-          { "texto": "¿Y a quién le toca?", "ir": "nose" },
-          { "texto": "¡Me encanta la idea!", "ir": "idea" }
+          {
+            "texto": "¿Y a quién le toca?",
+            "ir": "nose"
+          },
+          {
+            "texto": "¡Me encanta la idea!",
+            "ir": "idea"
+          }
         ]
       },
       "nose": {
@@ -3007,9 +3052,21 @@
       "hola": {
         "texto": "¡Hola! Soy José, director de Dirección de obra. ¡Qué bueno tenerte en el estudio!",
         "opciones": [
-          { "texto": "¡Rossana te está buscando!", "si": { "conoce": "rossana-rivero" }, "ir": "rossana" },
-          { "texto": "Estoy con un poco de nervios...", "ir": "nervios" },
-          { "texto": "¡Gracias, José!", "ir": "fin" }
+          {
+            "texto": "¡Rossana te está buscando!",
+            "si": {
+              "conoce": "rossana-rivero"
+            },
+            "ir": "rossana"
+          },
+          {
+            "texto": "Estoy con un poco de nervios...",
+            "ir": "nervios"
+          },
+          {
+            "texto": "¡Gracias, José!",
+            "ir": "fin"
+          }
         ]
       },
       "rossana": {
@@ -3039,9 +3096,18 @@
       "hola": {
         "texto": "¡Buenas buenas! Octavio, de Dirección de obra.",
         "opciones": [
-          { "texto": "Tengo miedo de no encajar en el equipo...", "ir": "encajar" },
-          { "texto": "¿Será difícil aprender todo?", "ir": "aprender" },
-          { "texto": "¡Un gusto, Octavio!", "ir": "fin" }
+          {
+            "texto": "Tengo miedo de no encajar en el equipo...",
+            "ir": "encajar"
+          },
+          {
+            "texto": "¿Será difícil aprender todo?",
+            "ir": "aprender"
+          },
+          {
+            "texto": "¡Un gusto, Octavio!",
+            "ir": "fin"
+          }
         ]
       },
       "encajar": {
@@ -3071,22 +3137,46 @@
       "hola": {
         "texto": "¡Hola! Soy Rodrigo, de Dirección de obra. ¿Te gusta escuchar música mientras trabajás?",
         "opciones": [
-          { "texto": "¡Sí, me encanta!", "ir": "si" },
-          { "texto": "Prefiero el silencio...", "ir": "no" }
+          {
+            "texto": "¡Sí, me encanta!",
+            "ir": "si"
+          },
+          {
+            "texto": "Prefiero el silencio...",
+            "ir": "no"
+          }
         ]
       },
       "si": {
         "texto": "¡Bien! Entonces nos vamos a llevar bárbaro. Eso sí: acá yo siempre pido que pongan a Jaime.",
         "opciones": [
-          { "texto": "Victoria dice que pongan a Luana...", "si": { "conoce": "victoria-cocina" }, "ir": "luana" },
-          { "texto": "¡Anotado: Jaime!", "ir": "fin" }
+          {
+            "texto": "Victoria dice que pongan a Luana...",
+            "si": {
+              "conoce": "victoria-cocina"
+            },
+            "ir": "luana"
+          },
+          {
+            "texto": "¡Anotado: Jaime!",
+            "ir": "fin"
+          }
         ]
       },
       "no": {
         "texto": "¿Silencio? Mmm... ¿Y si ponemos a Jaime? Con Jaime cambia todo.",
         "opciones": [
-          { "texto": "Victoria dice que pongan a Luana...", "si": { "conoce": "victoria-cocina" }, "ir": "luana" },
-          { "texto": "¡Anotado: Jaime!", "ir": "fin" }
+          {
+            "texto": "Victoria dice que pongan a Luana...",
+            "si": {
+              "conoce": "victoria-cocina"
+            },
+            "ir": "luana"
+          },
+          {
+            "texto": "¡Anotado: Jaime!",
+            "ir": "fin"
+          }
         ]
       },
       "luana": {
@@ -3112,8 +3202,14 @@
       "hola": {
         "texto": "¡Hola! Santiago, de Dirección de obra. Perdón la cara, pero... ¿nadie prende el aire acá? ¡Hace un calor!",
         "opciones": [
-          { "texto": "¿Querés que lo prenda yo?", "ir": "prender" },
-          { "texto": "A mí me parece que está bien...", "ir": "bien" }
+          {
+            "texto": "¿Querés que lo prenda yo?",
+            "ir": "prender"
+          },
+          {
+            "texto": "A mí me parece que está bien...",
+            "ir": "bien"
+          }
         ]
       },
       "prender": {
@@ -3143,8 +3239,14 @@
       "hola": {
         "texto": "¡Holaaa! Soy Francisco, pero todos me dicen Paco. ¡Un gusto!",
         "opciones": [
-          { "texto": "¿De qué área sos, Paco?", "ir": "area" },
-          { "texto": "¡Un gusto, Paco!", "ir": "area" }
+          {
+            "texto": "¿De qué área sos, Paco?",
+            "ir": "area"
+          },
+          {
+            "texto": "¡Un gusto, Paco!",
+            "ir": "area"
+          }
         ]
       },
       "area": {
@@ -3174,22 +3276,46 @@
       "hola": {
         "texto": "¡Hola! Soy Victoria, de Dirección de obra. ¿Te gusta escuchar música mientras trabajás?",
         "opciones": [
-          { "texto": "¡Sí, me encanta!", "ir": "si" },
-          { "texto": "Prefiero el silencio...", "ir": "no" }
+          {
+            "texto": "¡Sí, me encanta!",
+            "ir": "si"
+          },
+          {
+            "texto": "Prefiero el silencio...",
+            "ir": "no"
+          }
         ]
       },
       "si": {
         "texto": "¡Bien! Yo siempre pido que pongan a Luana.",
         "opciones": [
-          { "texto": "Rodrigo me dijo que pongan a Jaime...", "si": { "conoce": "rodrigo-melgar" }, "ir": "jaime" },
-          { "texto": "¡Anotado: Luana!", "ir": "fin" }
+          {
+            "texto": "Rodrigo me dijo que pongan a Jaime...",
+            "si": {
+              "conoce": "rodrigo-melgar"
+            },
+            "ir": "jaime"
+          },
+          {
+            "texto": "¡Anotado: Luana!",
+            "ir": "fin"
+          }
         ]
       },
       "no": {
         "texto": "¿Silencio? ¡No! Con un poco de Luana se trabaja mucho mejor.",
         "opciones": [
-          { "texto": "Rodrigo me dijo que pongan a Jaime...", "si": { "conoce": "rodrigo-melgar" }, "ir": "jaime" },
-          { "texto": "¡Anotado: Luana!", "ir": "fin" }
+          {
+            "texto": "Rodrigo me dijo que pongan a Jaime...",
+            "si": {
+              "conoce": "rodrigo-melgar"
+            },
+            "ir": "jaime"
+          },
+          {
+            "texto": "¡Anotado: Luana!",
+            "ir": "fin"
+          }
         ]
       },
       "jaime": {
