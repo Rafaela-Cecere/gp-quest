@@ -2,7 +2,7 @@
 // Los PNG originales son grandes (por ejemplo 400×850): se recortan los bordes transparentes
 // y se achican con buena calidad, así en pantalla quedan nítidos y ocupan poca memoria.
 
-import { cargarImagen } from './colision.js?v=20261206184441';
+import { cargarImagen } from './colision.js?v=20261208002158';
 
 // alto: alto final en píxeles del mundo (0 = tamaño original, sin recortar).
 export function claveTextura(ruta, alto) {
@@ -116,10 +116,10 @@ async function prepararGrupo(pedidos) {
   });
 }
 
-// Prepara muchas de una, de a algunas por vez para no saturar la memoria.
-// Devuelve un Map clave → lienzo, para registrarlas después en la escena.
-// alAvanzar(fraccion): para la barra de la pantalla de carga.
-export async function prepararLienzos(pedidos, deAPedazos = 6, alAvanzar) {
+// Prepara muchas de una, de a algunas por vez para no saturar la memoria (apenas termina una
+// empieza la siguiente). Devuelve un Map clave → lienzo, para registrarlas después en la escena.
+// alAvanzar(fraccion): para la barra de la pantalla de carga. alListo(clave, lienzo): cada una que termina.
+export async function prepararLienzos(pedidos, deAPedazos = 6, alAvanzar, alListo) {
   const grupos = new Map();
   for (const p of pedidos) if (p.grupo && p.ruta) (grupos.get(p.grupo) ?? grupos.set(p.grupo, []).get(p.grupo)).push(p);
   const unicos = [...new Map(pedidos.filter(p => p.ruta).map(p => [claveTextura(p.ruta, p.alto), p])).values()];
@@ -132,12 +132,22 @@ export async function prepararLienzos(pedidos, deAPedazos = 6, alAvanzar) {
     avanzar(4);
   }
   const lienzos = new Map();
-  for (let i = 0; i < unicos.length; i += deAPedazos) {
-    await Promise.all(unicos.slice(i, i + deAPedazos).map(p => prepararImagen(p.ruta, p.alto)
-      .then(l => lienzos.set(claveTextura(p.ruta, p.alto), l))
-      .catch(e => console.warn(e.message))
-      .finally(() => avanzar(1))));
-  }
+  let siguiente = 0;
+  const trabajar = async () => {
+    while (siguiente < unicos.length) {
+      const p = unicos[siguiente++];
+      const clave = claveTextura(p.ruta, p.alto);
+      try {
+        const l = await prepararImagen(p.ruta, p.alto);
+        lienzos.set(clave, l);
+        alListo?.(clave, l);
+      } catch (e) {
+        console.warn(e.message);
+      }
+      avanzar(1);
+    }
+  };
+  await Promise.all(Array.from({ length: deAPedazos }, trabajar));
   return lienzos;
 }
 

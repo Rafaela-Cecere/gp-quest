@@ -2,20 +2,20 @@
 // Todas las posiciones están en píxeles de la imagen del mapa (assets exportados a escala x2).
 // La posición de personajes y objetos es la de su base (los pies).
 
-import { CELDA } from './colision.js?v=20261206184441';
-import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261206184441';
-import { Controles } from './controles.js?v=20261206184441';
-import { Dialogo } from './dialogo.js?v=20261206184441';
-import { Interfaz } from './interfaz.js?v=20261206184441';
-import { Estado } from './estado.js?v=20261206184441';
-import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261206184441';
-import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, profundidad } from './mundo-vista.js?v=20261206184441';
-import { claveTextura, registrarLienzos } from './texturas.js?v=20261206184441';
-import { Trafico } from './trafico.js?v=20261206184441';
-import { Desafio, precargarDesafio } from './desafio.js?v=20261206184441';
-import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261206184441';
-import { PingPong, precargarPingPong } from './ping-pong.js?v=20261206184441';
-import { Poses } from './poses.js?v=20261206184441';
+import { CELDA } from './colision.js?v=20261208002158';
+import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261208002158';
+import { Controles } from './controles.js?v=20261208002158';
+import { Dialogo } from './dialogo.js?v=20261208002158';
+import { Interfaz } from './interfaz.js?v=20261208002158';
+import { Estado } from './estado.js?v=20261208002158';
+import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261208002158';
+import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, profundidad } from './mundo-vista.js?v=20261208002158';
+import { claveTextura, registrarLienzos, prepararLienzos } from './texturas.js?v=20261208002158';
+import { Trafico } from './trafico.js?v=20261208002158';
+import { Desafio, precargarDesafio } from './desafio.js?v=20261208002158';
+import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261208002158';
+import { PingPong, precargarPingPong } from './ping-pong.js?v=20261208002158';
+import { Poses } from './poses.js?v=20261208002158';
 
 const PIES = { ancho: 56, alto: 24 }; // caja de colisión en los pies de cada personaje
 const ALTO_BASE_SOLIDA = 40;          // alto de la parte que choca en los objetos sólidos
@@ -24,6 +24,8 @@ const ESPERA_TRAS_DIALOGO = 300;      // ms, evita reabrir el diálogo con la mi
 const MARGEN_EJE = 1.2;               // cerca de la diagonal, el otro eje tiene que ganar por este factor
 const ESPERA_GIRO = 80;               // ms que tiene que durar un giro de 90° para que el jugador gire
 const OPUESTA = { izquierda: 'derecha', derecha: 'izquierda', frente: 'espalda', espalda: 'frente' };
+const CINTURA = 0.55;                 // dónde se parte el personaje para respirar (desde arriba; personaje.cintura lo cambia)
+const RESPIRO = 1.03;                 // cuánto se estira el torso al respirar
 
 export class EscenaMundo extends Phaser.Scene {
   constructor() {
@@ -46,11 +48,12 @@ export class EscenaMundo extends Phaser.Scene {
     const desde = new URLSearchParams(location.search).get('desde')?.split(',').map(Number);
     this.inicio = desde?.length === 2 ? { x: desde[0], y: desde[1] } : { x: j.inicio.x, y: j.inicio.y };
 
-    // Mapa en piezas: se precargan las que rodean al inicio; el resto se carga al caminar.
+    // Mapa en piezas: antes de empezar se cargan solo las que se ven alrededor del inicio
+    // (un área del tamaño de una pieza, más grande que cualquier pantalla); el resto, ya jugando.
     this.mapa = new MapaEnPiezas(this, this.mundo.mapa);
     const { anchoPieza, altoPieza } = this.mundo.mapa;
     this.mapa.precargar(new Phaser.Geom.Rectangle(
-      this.inicio.x - anchoPieza, this.inicio.y - altoPieza, anchoPieza * 2, altoPieza * 2));
+      this.inicio.x - anchoPieza / 2, this.inicio.y - altoPieza / 2, anchoPieza, altoPieza));
 
     // Cada audio usa su ruta como nombre. Las imágenes de personajes y objetos ya vienen
     // preparadas a su tamaño (ver main.js y texturas.js).
@@ -63,6 +66,7 @@ export class EscenaMundo extends Phaser.Scene {
     this.estado.personajes ??= this.personajes;
     crearTexturasBase(this);
     registrarLienzos(this, this.datos.lienzos);
+    this.ponerImagenesProvisorias();
 
     const medidas = medidasMapa(this.mundo.mapa);
     this.anchoMapa = medidas.ancho;
@@ -154,6 +158,42 @@ export class EscenaMundo extends Phaser.Scene {
     }
     // Ya está todo armado: se puede sacar la pantalla de carga.
     this.datos.alEscenaLista?.();
+    this.cargarRestoDeImagenes();
+  }
+
+  // Las imágenes que no se cargaron antes de empezar (personajes lejos del inicio y premios, ver main.js)
+  // arrancan con una imagen transparente del mismo nombre, así todo se arma igual. Cuando llega la
+  // de verdad, la reemplaza (ver cargarRestoDeImagenes).
+  ponerImagenesProvisorias() {
+    this.pendientes = (this.datos.lienzosPendientes || []).filter(p => p.alto);
+    for (const p of this.pendientes) {
+      const clave = claveTextura(p.ruta, p.alto);
+      if (this.textures.exists(clave)) continue;
+      const lienzo = document.createElement('canvas');
+      lienzo.height = Math.round(p.alto);
+      lienzo.width = Math.max(1, Math.round(p.alto * 0.4));
+      this.textures.addCanvas(clave, lienzo);
+    }
+  }
+
+  // Baja por detrás el resto de las imágenes, de las más cercanas al inicio a las más lejanas.
+  cargarRestoDeImagenes() {
+    if (!this.pendientes?.length) return;
+    prepararLienzos(this.pendientes, 4, null, (clave, lienzo) => this.reemplazarTextura(clave, lienzo));
+  }
+
+  reemplazarTextura(clave, lienzo) {
+    if (!this.sys.isActive() && !this.sys.isPaused()) return;
+    const usan = this.children.list.filter(o => o.texture?.key === clave);
+    if (this.textures.exists(clave)) this.textures.remove(clave);
+    if (lienzo instanceof HTMLCanvasElement) this.textures.addCanvas(clave, lienzo);
+    else this.textures.addImage(clave, lienzo);
+    for (const o of usan) o.setTexture(clave);
+    for (const e of this.entidades) {
+      if (e.sprite.texture.key !== clave) continue;
+      delete e.altoEtiqueta;
+      if (e.anclar) this.poses.poner(e, clave, e.sprite.flipX); // recalcula el ancla con el recorte real
+    }
   }
 
   // Claves de textura de cada dirección de un personaje (frente, espalda, lado, caminando).
@@ -177,12 +217,38 @@ export class EscenaMundo extends Phaser.Scene {
     const texturas = this.texturasDe(datos);
     const sprite = crearSpritePersonaje(this, datos, texturas.frente);
     if (datos.alto && datos.alto < this.mundo.altoPersonaje) sombra.setScale(datos.alto / this.mundo.altoPersonaje + 0.3);
-    // Respiración sutil para que no parezcan estatuas.
+    // Respiración sutil para que no parezcan estatuas. El personaje va partido en dos a la altura
+    // de la cintura: las piernas (el sprite, recortado) quedan quietas y el torso (otra imagen
+    // encima) se estira un poquito desde la cintura. Así los pies no suben y bajan. Ver sincronizarTorso.
+    const torso = this.add.image(datos.x, datos.y, texturas.frente);
+    if (datos.tinte) torso.setTint(sprite.tintTopLeft);
+    const respiro = { k: 1 };
     this.tweens.add({
-      targets: sprite, scaleY: 1.025, duration: 900 + Math.random() * 400,
+      targets: respiro, k: RESPIRO, duration: 900 + Math.random() * 400,
       yoyo: true, repeat: -1, ease: 'Sine.easeInOut', delay: Math.random() * 800,
     });
-    return { tipo: 'personaje', datos, sprite, sombra, texturas };
+    const entidad = { tipo: 'personaje', datos, sprite, sombra, texturas, torso, respiro };
+    this.sincronizarTorso(entidad);
+    return entidad;
+  }
+
+  // El torso copia todo lo del sprite (imagen, espejado, posición, transparencia, visibilidad…)
+  // y solo agrega el estirón de la respiración. El sprite muestra solo las piernas.
+  sincronizarTorso(e) {
+    const s = e.sprite, t = e.torso;
+    if (!t) return;
+    t.setVisible(s.visible);
+    if (!s.visible) return;
+    const f = s.frame, alto = f.height;
+    const corte = Math.round(alto * (e.datos.cintura ?? CINTURA)); // px desde arriba
+    if (t.frame !== f) t.setTexture(s.texture.key, f.name);
+    s.setCrop(0, corte, f.width, alto - corte);
+    t.setCrop(0, 0, f.width, corte + 1); // un pixel de más, para que nunca se vea una rayita en la unión
+    t.setOrigin(s.originX, corte / alto);
+    // El sprite está apoyado en los pies (origen abajo): la cintura queda (alto - corte) más arriba.
+    t.setPosition(s.x, s.y - (alto - corte) * s.scaleY);
+    t.setScale(s.scaleX, s.scaleY * e.respiro.k);
+    t.setFlipX(s.flipX).setAlpha(s.alpha).setAngle(s.angle).setDepth(s.depth + 0.01);
   }
 
   // Un personaje mira hacia un punto (y deja de cambiar de pose solo hasta mirarAlFrente). Ver poses.js.
@@ -267,6 +333,7 @@ export class EscenaMundo extends Phaser.Scene {
     this.mapa.actualizar(this.cameras.main.worldView);
     this.trafico.update(dt);
     this.poses.actualizar(dt);
+    for (const e of this.entidades) if (e.torso) this.sincronizarTorso(e);
     this.actualizarCercano(time);
     if (!bloqueado) this.revisarEventos();
     this.actualizarVolumenes();
@@ -414,7 +481,9 @@ export class EscenaMundo extends Phaser.Scene {
     this.etiqueta.setVisible(visible && !!mejor.datos.nombre);
     this.burbuja.setVisible(visible);
     if (!visible) return;
-    const cabeza = mejor.datos.y - mejor.sprite.displayHeight;
+    // Altura fija (la primera que se mide): así el nombre no sube y baja con la respiración ni con las poses.
+    mejor.altoEtiqueta ??= mejor.sprite.displayHeight;
+    const cabeza = mejor.datos.y - mejor.altoEtiqueta;
     this.etiqueta.setText(mejor.datos.nombre || '').setPosition(mejor.datos.x, cabeza - 8);
     const alturaEtiqueta = mejor.datos.nombre ? 42 : 0;
     this.burbuja.setPosition(mejor.datos.x, cabeza - 8 - alturaEtiqueta + Math.sin(time / 200) * 4);

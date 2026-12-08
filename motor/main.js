@@ -1,14 +1,17 @@
 // Punto de entrada: carga los datos del juego y arranca Phaser.
 // Si es la primera vez, muestra la intro mientras el juego carga por detrás.
 
-import { EscenaMundo } from './escena-mundo.js?v=20261206184441';
-import { cargarDatos, texturasUsadas } from './datos.js?v=20261206184441';
-import { cargarColision } from './colision.js?v=20261206184441';
-import { prepararLienzos } from './texturas.js?v=20261206184441';
-import { Estado } from './estado.js?v=20261206184441';
-import { Intro } from './intro.js?v=20261206184441';
-import { AvisoGirar, hayQueAvisarGirar } from './aviso-girar.js?v=20261206184441';
-import { PantallaCarga } from './pantalla-carga.js?v=20261206184441';
+import { EscenaMundo } from './escena-mundo.js?v=20261208002158';
+import { cargarDatos, texturasUsadas, repartirTexturas } from './datos.js?v=20261208002158';
+import { cargarColision } from './colision.js?v=20261208002158';
+import { prepararLienzos } from './texturas.js?v=20261208002158';
+import { Estado } from './estado.js?v=20261208002158';
+import { Intro } from './intro.js?v=20261208002158';
+import { AvisoGirar, hayQueAvisarGirar } from './aviso-girar.js?v=20261208002158';
+import { PantallaCarga } from './pantalla-carga.js?v=20261208002158';
+
+// Los personajes a menos de esta distancia del inicio (en píxeles del mapa) se cargan antes de empezar.
+const RADIO_CARGA_INICIAL = 2600;
 
 function mostrarError(mensaje) {
   const el = document.createElement('div');
@@ -70,12 +73,18 @@ async function iniciar() {
       })();
     }
 
+    // Para empezar solo hacen falta las imágenes de lo que está cerca del inicio; los personajes
+    // lejanos y los premios bajan por detrás ya jugando (ver EscenaMundo.cargarRestoDeImagenes).
+    const desde = new URLSearchParams(location.search).get('desde')?.split(',').map(Number);
+    const inicio = desde?.length === 2 ? { x: desde[0], y: desde[1] } : datos.mundo.jugador.inicio;
+    const { ahora, despues } = repartirTexturas(texturasUsadas(datos), inicio, RADIO_CARGA_INICIAL);
     const [colision, lienzos] = await Promise.all([
       cargarColision(datos.mundo.mapa, f => carga.avance('colision', f)),
-      prepararLienzos(texturasUsadas(datos), 6, f => carga.avance('imagenes', f)),
+      prepararLienzos(ahora, 8, f => carga.avance('imagenes', f)),
     ]);
     datos.colision = colision;
     datos.lienzos = lienzos;
+    datos.lienzosPendientes = despues;
     // Espera la tipografía pixel (sin bloquear si no hay internet).
     await Promise.race([
       Promise.all([

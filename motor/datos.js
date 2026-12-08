@@ -57,6 +57,8 @@ export function spritesDe(p) {
 }
 
 // Qué imágenes hay que preparar y a qué tamaño: [{ ruta, alto }].
+// Las de los personajes llevan también dónde está (x, y), y los premios "tarde": main.js los usa para
+// cargar al principio solo lo que se ve cerca del inicio, y el resto por detrás ya jugando.
 export function texturasUsadas({ mundo, personajes, dialogos }) {
   const pedidos = [];
   const agregarPersonaje = (p, grupo) => {
@@ -65,28 +67,46 @@ export function texturasUsadas({ mundo, personajes, dialogos }) {
       ...(p.caminando || []), ...(p.caminandoFrente || []), ...(p.caminandoEspalda || []),
       ...Object.values(p.quieto || {}), ...(p.animacion?.cuadros || [])];
     for (const ruta of todas) {
-      if (ruta) pedidos.push({ ruta, alto, grupo });
+      if (ruta) pedidos.push(grupo ? { ruta, alto, grupo } : { ruta, alto, x: p.x, y: p.y });
     }
   };
   // Los cuadros del jugador se recortan todos con el mismo marco (ver prepararLienzos):
   // así no cambia de tamaño ni se corre al pasar de una imagen a otra.
   agregarPersonaje(mundo.jugador, 'jugador');
-  personajes.forEach(agregarPersonaje);
+  personajes.forEach(p => agregarPersonaje(p));
   for (const o of mundo.objetos) {
     pedidos.push({ ruta: o.imagen, alto: o.alto || 0 });
     if (o.copa) pedidos.push({ ruta: o.copa, alto: o.alto || 0 });
   }
   for (const t of mundo.trafico) for (const ruta of t.imagenes || []) pedidos.push({ ruta, alto: t.largo || 0 });
-  if (mundo.arboles?.premio) pedidos.push({ ruta: mundo.arboles.premio, alto: mundo.arboles.altoPremio || 110 });
+  const premio = (ruta, alto) => pedidos.push({ ruta, alto, tarde: true });
+  if (mundo.arboles?.premio) premio(mundo.arboles.premio, mundo.arboles.altoPremio || 110);
   for (const p of premiosDeMinijuegos(mundo)) {
-    if (p?.imagen) pedidos.push({ ruta: p.imagen, alto: p.alto || 110 });
+    if (p?.imagen) premio(p.imagen, p.alto || 110);
   }
   if (dialogos) {
     for (const ef of todosLosEfectos({ mundo, dialogos })) {
-      if (ef.tipo === 'premio' && ef.imagen) pedidos.push({ ruta: ef.imagen, alto: ef.alto || 110 });
+      if (ef.tipo === 'premio' && ef.imagen) premio(ef.imagen, ef.alto || 110);
     }
   }
   return pedidos;
+}
+
+// Reparte las imágenes en las que hacen falta para empezar (el jugador, los objetos y los personajes
+// a menos de "radio" del inicio) y las que pueden bajar después, ordenadas de la más cercana a la más lejana.
+export function repartirTexturas(pedidos, inicio, radio) {
+  const distancia = p => (p.x == null ? 0 : Math.hypot(p.x - inicio.x, p.y - inicio.y));
+  const ahora = new Map(), despues = new Map();
+  for (const p of pedidos) {
+    if (!p.ruta) continue;
+    const clave = `${p.ruta}#${Math.round(p.alto || 0)}`;
+    if (p.tarde || distancia(p) > radio) {
+      const d = p.tarde ? Infinity : distancia(p);
+      if (!despues.has(clave) || despues.get(clave).d > d) despues.set(clave, { ...p, d });
+    } else ahora.set(clave, p);
+  }
+  for (const clave of ahora.keys()) despues.delete(clave);
+  return { ahora: [...ahora.values()], despues: [...despues.values()].sort((a, b) => a.d - b.d) };
 }
 
 const EXT_IMAGEN = /\.(png|jpe?g|gif|webp)$/i;
