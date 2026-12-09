@@ -599,6 +599,14 @@
       "alto": 352,
       "capa": "normal",
       "solido": true
+    },
+    {
+      "id": "torre",
+      "imagen": "Insumos/Items/Torre.png",
+      "x": 6596,
+      "y": 1288,
+      "alto": 96,
+      "capa": "normal"
     }
   ],
   "musica": {

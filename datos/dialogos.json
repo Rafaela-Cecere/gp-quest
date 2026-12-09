@@ -2593,34 +2593,23 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Pablo Ríos, de Anteproyecto. ¡Felicitaciones por entrar!",
+        "texto": "¡Hola! ¿Vos sos el nuevo? Mi nombre es Pablo, pero me dicen Poli, y soy parte de Anteproyecto.",
         "opciones": [
           {
-            "texto": "¡Katia me regaló un bambú!",
-            "si": {
-              "flag": "tiene-bambu"
-            },
-            "ir": "bambuSi"
+            "texto": "Me gusta tu estilo.",
+            "ir": "estilo"
           },
           {
-            "texto": "¡Gracias!",
-            "si": {
-              "sinFlag": "tiene-bambu"
-            },
-            "ir": "bambuNo"
+            "texto": "¿Vos entraste hace mucho?",
+            "ir": "cuanto"
           }
         ]
       },
-      "bambuSi": {
-        "texto": "¡Ja! Ya empezó. Yo me siento al lado de Katia... ya tengo como 30 bambús en mi casa.",
-        "siguiente": "fin"
+      "estilo": {
+        "texto": "¡Muchas gracias! Vas a encajar bien en 3D. ¡Mucha suerte y bienvenido!"
       },
-      "bambuNo": {
-        "texto": "Yo me siento al lado de Katia. Si todavía no te ofreció bambú, ya te va a ofrecer... Yo ya tengo como 30 en mi casa.",
-        "siguiente": "fin"
-      },
-      "fin": {
-        "texto": "¡Mucha suerte en tu primer día!"
+      "cuanto": {
+        "texto": "Hace como un año y medio. ¡Mucha suerte aprendiendo tantos nombres!"
       }
     }
   },
@@ -2628,7 +2617,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va todo? Yo acá, contando bambús... ya van 31."
+        "texto": "¡Hola de nuevo! ¿Cómo va todo? Sin nervios eh, ¡vamo a pasarla tremendo en la fiesta!"
       }
     }
   },
@@ -3899,6 +3888,31 @@
             ]
           }
         ]
+      }
+    }
+  },
+  "sabrina-intro": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Buenas, gurí! ¿Sos el nuevo, no?",
+        "opciones": [
+          {
+            "texto": "Sí, ¡recién entré y la fiesta es hoy!",
+            "ir": "bienvenido"
+          }
+        ]
+      },
+      "bienvenido": {
+        "texto": "Bueno, bienvenido. Soy Sabrina, parte de AP. No te preocupes, que seguro encajás lo más bien. ¡Vamo arriba!"
+      }
+    }
+  },
+  "sabrina-otra-vez": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Buenas de nuevo! ¿Cómo va esa fiesta? ¡Vamo arriba!"
       }
     }
   }
