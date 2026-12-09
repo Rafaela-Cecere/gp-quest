@@ -36,8 +36,9 @@ export class Minimapa {
       <div class="minimapa-marco">
         <div class="minimapa-contenido">
           <img class="minimapa-imagen" alt="Mapa del estudio" draggable="false">
-          <div class="minimapa-punto"><span class="minimapa-aca">Estás acá</span></div>
         </div>
+        <!-- Fuera de lo que se agranda: con zoom, el puntito sigue al mapa pero no cambia de tamaño. -->
+        <div class="minimapa-punto"><span class="minimapa-aca">Estás acá</span></div>
       </div>
       <button class="minimapa-cerrar" type="button" aria-label="Cerrar">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
@@ -74,11 +75,16 @@ export class Minimapa {
       tx = Math.min(0, Math.max(w - w * s, tx));
       ty = Math.min(0, Math.max(h - h * s, ty));
       contenido.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+      // El puntito va donde quedó su lugar del mapa (misma cuenta que el transform de arriba).
+      this.punto.style.left = `${tx + this.fx * w * s}px`;
+      this.punto.style.top = `${ty + this.fy * h * s}px`;
     };
+    const suave = si => [contenido, this.punto].forEach(el => el.classList.toggle('volviendo', si));
     const volver = () => {
       gesto = null;
-      contenido.classList.add('volviendo');
+      suave(true);
       contenido.style.transform = '';
+      this.ubicarEnReposo();
     };
     const promedio = () => {
       const ps = [...dedos.values()];
@@ -92,10 +98,10 @@ export class Minimapa {
       const p = relativo(e);
       dedos.set(e.pointerId, p);
       try { this.marco.setPointerCapture(e.pointerId); } catch { /* algunos navegadores no lo permiten */ }
-      contenido.classList.remove('volviendo');
+      suave(false);
       if (e.pointerType === 'mouse') {
         gesto = { tipo: 'mouse' };
-        contenido.classList.add('volviendo'); // con el mouse, el acercamiento también es suave
+        suave(true); // con el mouse, el acercamiento también es suave
         aplicar(ZOOM_MOUSE, p.x * (1 - ZOOM_MOUSE), p.y * (1 - ZOOM_MOUSE), p.w, p.h);
       } else if (dedos.size === 2) {
         const m = promedio();
@@ -132,8 +138,15 @@ export class Minimapa {
 
   ubicarPunto() {
     const { x, y } = this.donde();
-    this.punto.style.left = `${Math.max(0, Math.min(100, (x / this.medidas.ancho) * 100))}%`;
-    this.punto.style.top = `${Math.max(0, Math.min(100, (y / this.medidas.alto) * 100))}%`;
+    this.fx = Math.max(0, Math.min(1, x / this.medidas.ancho));
+    this.fy = Math.max(0, Math.min(1, y / this.medidas.alto));
+    this.ubicarEnReposo();
+  }
+
+  // Sin zoom: en porcentaje del marco.
+  ubicarEnReposo() {
+    this.punto.style.left = `${this.fx * 100}%`;
+    this.punto.style.top = `${this.fy * 100}%`;
   }
 
   async abrir() {
