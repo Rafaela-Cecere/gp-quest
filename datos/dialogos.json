@@ -28,7 +28,6 @@
         "opciones": [
           {
             "texto": "¡No te voy a defraudar!",
-            "ir": "desafio",
             "efectos": [
               {
                 "tipo": "flag",
@@ -47,31 +46,12 @@
         "opciones": [
           {
             "texto": "Era un chiste...",
-            "ir": "desafio",
             "efectos": [
               {
                 "tipo": "flag",
                 "nombre": "arturo-saludo"
               }
             ]
-          }
-        ]
-      },
-      "desafio": {
-        "narrador": true,
-        "texto": "¿Quisieras desafiar a Arturo para ver qué tan bien lo conocés?",
-        "opciones": [
-          {
-            "texto": "Sí",
-            "efectos": [
-              {
-                "tipo": "desafio",
-                "id": "arturo"
-              }
-            ]
-          },
-          {
-            "texto": "No"
           }
         ]
       }
@@ -81,34 +61,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¿Cómo va ese primer día? Acordate: las tortafritas siempre son una opción. Pero mejor que no haga falta.",
-        "siguiente": "desafio"
-      },
-      "desafio": {
-        "narrador": true,
-        "texto": "¿Quisieras desafiar a Arturo para ver qué tan bien lo conocés?",
-        "opciones": [
-          {
-            "texto": "Sí",
-            "efectos": [
-              {
-                "tipo": "desafio",
-                "id": "arturo"
-              }
-            ]
-          },
-          {
-            "texto": "No"
-          }
-        ]
-      }
-    }
-  },
-  "arturo-ganado": {
-    "inicio": "hola",
-    "nodos": {
-      "hola": {
-        "texto": "Yo sabía que no me equivocaba contigo. ¡Así me gusta! Andá, que la fiesta sigue."
+        "texto": "¿Cómo va ese primer día? Acordate: las tortafritas siempre son una opción. Pero mejor que no haga falta."
       }
     }
   },
@@ -3869,11 +3822,15 @@
         "siguiente": "fin"
       },
       "fin": {
-        "texto": "Me alegro mucho. ¡Bienvenido a GP! Disfruta de la fiesta, ¡siempre hay alguna sorpresa!",
+        "texto": "¡Bienvenido a GP! Disfruta de la fiesta, ¡siempre hay alguna sorpresa!",
         "opciones": [
           {
             "texto": "¡Feliz fin de año!",
             "efectos": [
+              {
+                "tipo": "flag",
+                "nombre": "martin-charlado"
+              },
               {
                 "tipo": "final"
               }
@@ -4005,6 +3962,14 @@
       "pelota": {
         "narrador": true,
         "texto": "Lamentablemente, tu única opción es una pelota súper desinflada, así que por ahora solo podés jugar al ping pong..."
+      }
+    }
+  },
+  "martin-despues": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "Espero que termines bien tu primer día. ¡Nos vemos en la fiesta!"
       }
     }
   }

@@ -314,12 +314,6 @@
     "dialogos": [
       {
         "si": {
-          "flag": "desafio-arturo-ganado"
-        },
-        "id": "arturo-ganado"
-      },
-      {
-        "si": {
           "flag": "arturo-saludo"
         },
         "id": "arturo-otra-vez"
@@ -345,6 +339,12 @@
       "desafiosCompletos": true
     },
     "dialogos": [
+      {
+        "si": {
+          "flag": "martin-charlado"
+        },
+        "id": "martin-despues"
+      },
       {
         "si": {
           "desafiosCompletos": true
