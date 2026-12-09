@@ -34,8 +34,10 @@ export class Minimapa {
     this.el.className = 'minimapa oculto';
     this.el.innerHTML = `
       <div class="minimapa-marco">
-        <img class="minimapa-imagen" alt="Mapa del estudio">
-        <div class="minimapa-punto"><span class="minimapa-aca">Estás acá</span></div>
+        <div class="minimapa-contenido">
+          <img class="minimapa-imagen" alt="Mapa del estudio" draggable="false">
+          <div class="minimapa-punto"><span class="minimapa-aca">Estás acá</span></div>
+        </div>
       </div>
       <button class="minimapa-cerrar" type="button" aria-label="Cerrar">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
@@ -49,9 +51,77 @@ export class Minimapa {
     this.marco.style.aspectRatio = `${medidas.ancho} / ${medidas.alto}`;
     this.el.style.setProperty('--proporcion', medidas.ancho / medidas.alto);
 
+    this.prepararZoom();
     this.boton.addEventListener('click', () => this.abrir());
     this.el.querySelector('.minimapa-cerrar').addEventListener('click', () => this.cerrar());
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && this.abierto) this.cerrar(); });
+  }
+
+  // Zoom momentáneo: mientras se pellizca con dos dedos (celular) o se mantiene apretado el mouse
+  // (PC), el mapa se agranda; al soltar, vuelve solo a su tamaño.
+  prepararZoom() {
+    const contenido = this.el.querySelector('.minimapa-contenido');
+    const dedos = new Map(); // pointerId → { x, y } relativo al marco
+    let gesto = null;
+    const ZOOM_MAX = 4, ZOOM_MOUSE = 2.5;
+
+    const relativo = e => {
+      const r = this.marco.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height };
+    };
+    const aplicar = (s, tx, ty, w, h) => {
+      // Que el mapa siempre cubra el marco (no se ve el borde de afuera).
+      tx = Math.min(0, Math.max(w - w * s, tx));
+      ty = Math.min(0, Math.max(h - h * s, ty));
+      contenido.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+    };
+    const volver = () => {
+      gesto = null;
+      contenido.classList.add('volviendo');
+      contenido.style.transform = '';
+    };
+    const promedio = () => {
+      const ps = [...dedos.values()];
+      return {
+        x: (ps[0].x + ps[1].x) / 2, y: (ps[0].y + ps[1].y) / 2,
+        d: Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y) || 1,
+      };
+    };
+
+    this.marco.addEventListener('pointerdown', e => {
+      const p = relativo(e);
+      dedos.set(e.pointerId, p);
+      try { this.marco.setPointerCapture(e.pointerId); } catch { /* algunos navegadores no lo permiten */ }
+      contenido.classList.remove('volviendo');
+      if (e.pointerType === 'mouse') {
+        gesto = { tipo: 'mouse' };
+        contenido.classList.add('volviendo'); // con el mouse, el acercamiento también es suave
+        aplicar(ZOOM_MOUSE, p.x * (1 - ZOOM_MOUSE), p.y * (1 - ZOOM_MOUSE), p.w, p.h);
+      } else if (dedos.size === 2) {
+        const m = promedio();
+        gesto = { tipo: 'pellizco', x0: m.x, y0: m.y, d0: m.d };
+      }
+    });
+    this.marco.addEventListener('pointermove', e => {
+      if (!dedos.has(e.pointerId)) return;
+      const p = relativo(e);
+      dedos.set(e.pointerId, p);
+      if (gesto?.tipo === 'mouse') {
+        aplicar(ZOOM_MOUSE, p.x * (1 - ZOOM_MOUSE), p.y * (1 - ZOOM_MOUSE), p.w, p.h);
+      } else if (gesto?.tipo === 'pellizco' && dedos.size >= 2) {
+        const m = promedio();
+        const s = Math.min(ZOOM_MAX, Math.max(1, m.d / gesto.d0));
+        // El punto del mapa que estaba entre los dedos al empezar queda entre los dedos.
+        aplicar(s, m.x - gesto.x0 * s, m.y - gesto.y0 * s, p.w, p.h);
+      }
+    });
+    const soltar = e => {
+      if (!dedos.delete(e.pointerId)) return;
+      if (gesto && (gesto.tipo === 'mouse' || dedos.size < 2)) volver();
+    };
+    this.marco.addEventListener('pointerup', soltar);
+    this.marco.addEventListener('pointercancel', soltar);
+    this.marco.addEventListener('lostpointercapture', soltar);
   }
 
   // Baja la imagen por detrás (no hace falta para empezar a jugar).

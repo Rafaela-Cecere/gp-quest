@@ -2,21 +2,21 @@
 // Todas las posiciones están en píxeles de la imagen del mapa (assets exportados a escala x2).
 // La posición de personajes y objetos es la de su base (los pies).
 
-import { CELDA } from './colision.js?v=20261209013434';
-import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261209013434';
-import { Controles } from './controles.js?v=20261209013434';
-import { Dialogo } from './dialogo.js?v=20261209013434';
-import { Interfaz } from './interfaz.js?v=20261209013434';
-import { Estado } from './estado.js?v=20261209013434';
-import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261209013434';
-import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, crearAgua, profundidad } from './mundo-vista.js?v=20261209013434';
-import { claveTextura, registrarLienzos, prepararImagen } from './texturas.js?v=20261209013434';
-import { Trafico } from './trafico.js?v=20261209013434';
-import { Desafio, precargarDesafio } from './desafio.js?v=20261209013434';
-import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261209013434';
-import { PingPong, precargarPingPong } from './ping-pong.js?v=20261209013434';
-import { Poses } from './poses.js?v=20261209013434';
-import { Minimapa } from './minimapa.js?v=20261209013434';
+import { CELDA } from './colision.js?v=20261209015508';
+import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261209015508';
+import { Controles } from './controles.js?v=20261209015508';
+import { Dialogo } from './dialogo.js?v=20261209015508';
+import { Interfaz } from './interfaz.js?v=20261209015508';
+import { Estado } from './estado.js?v=20261209015508';
+import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261209015508';
+import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, crearAgua, profundidad } from './mundo-vista.js?v=20261209015508';
+import { claveTextura, registrarLienzos, prepararImagen } from './texturas.js?v=20261209015508';
+import { Trafico } from './trafico.js?v=20261209015508';
+import { Desafio, precargarDesafio } from './desafio.js?v=20261209015508';
+import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261209015508';
+import { PingPong, precargarPingPong } from './ping-pong.js?v=20261209015508';
+import { Poses } from './poses.js?v=20261209015508';
+import { Minimapa } from './minimapa.js?v=20261209015508';
 
 const PIES = { ancho: 56, alto: 24 }; // caja de colisión en los pies de cada personaje
 const ALTO_BASE_SOLIDA = 40;          // alto de la parte que choca en los objetos sólidos
@@ -112,7 +112,7 @@ export class EscenaMundo extends Phaser.Scene {
 
     // Indicador sobre lo que se puede hablar.
     this.etiqueta = this.add.text(0, 0, '', {
-      fontFamily: '"Pixelify Sans", monospace', fontSize: '24px', color: '#ffffff',
+      resolution: this.datos.densidad || 1, fontFamily: '"Pixelify Sans", monospace', fontSize: '24px', color: '#ffffff',
       backgroundColor: '#1b1b2fdd', padding: { x: 10, y: 4 },
     }).setOrigin(0.5, 1).setDepth(2e5).setVisible(false);
     this.burbuja = this.add.image(0, 0, 'burbuja').setOrigin(0.5, 1).setDepth(2e5).setVisible(false);
@@ -336,13 +336,15 @@ export class EscenaMundo extends Phaser.Scene {
   }
 
   // Zoom según la pantalla: en el lado corto y en el largo tienen que entrar al menos
-  // cierta cantidad de tiles (configurable en mundo.json → tilesVisibles). Nunca más que x1.
+  // cierta cantidad de tiles (configurable en mundo.json → tilesVisibles). Nunca más que x1
+  // (por punto de pantalla: el lienzo tiene "densidad" píxeles por punto, ver main.js).
   ajustarZoom() {
     const { width, height } = this.scale;
+    const densidad = this.datos.densidad || 1;
     const tile = this.mundo.tile * this.mundo.escala;
     const minimo = this.mundo.tilesVisibles ?? TILES_VISIBLES;
     const corto = Math.min(width, height), largo = Math.max(width, height);
-    let zoom = Math.min(1, corto / (minimo.corto * tile), largo / (minimo.largo * tile));
+    let zoom = Math.min(densidad, corto / (minimo.corto * tile), largo / (minimo.largo * tile));
     // Nunca mostrar fuera del mapa.
     zoom = Math.max(zoom, width / this.anchoMapa, height / this.altoMapa);
     this.cameras.main.setZoom(zoom);
@@ -558,7 +560,7 @@ export class EscenaMundo extends Phaser.Scene {
       return;
     }
     const tocado = this.interactuables.some(e => e.visible && e.sprite.getBounds().contains(punto.x, punto.y));
-    if (tocado) this.textoFlotante('Acercate para hablar');
+    if (tocado) this.textoFlotante('Acercate para interactuar');
   }
 
   // Zonas de evento marcadas "al tocar": se activan con un click o tap adentro (no caminando).
@@ -885,7 +887,7 @@ export class EscenaMundo extends Phaser.Scene {
 
   textoFlotante(texto) {
     const t = this.add.text(this.pos.x, this.pos.y - this.jugador.displayHeight - 10, texto, {
-      fontFamily: '"Pixelify Sans", monospace', fontSize: '24px', color: '#ffffff',
+      resolution: this.datos.densidad || 1, fontFamily: '"Pixelify Sans", monospace', fontSize: '24px', color: '#ffffff',
       stroke: '#1b1b2f', strokeThickness: 6,
     }).setOrigin(0.5, 1).setDepth(2e5);
     this.tweens.add({ targets: t, y: t.y - 40, alpha: 0, duration: 1200, delay: 400, onComplete: () => t.destroy() });
@@ -1055,7 +1057,7 @@ export class EscenaMundo extends Phaser.Scene {
     this.mirarHacia(entidad, this.pos.x, this.pos.y);
     const cabeza = entidad.datos.y - entidad.sprite.displayHeight - 12;
     const signo = this.add.text(entidad.datos.x, cabeza, '!', {
-      fontFamily: '"Pixelify Sans", monospace', fontSize: '72px', fontStyle: '600', color: '#ffd34d',
+      resolution: this.datos.densidad || 1, fontFamily: '"Pixelify Sans", monospace', fontSize: '72px', fontStyle: '600', color: '#ffd34d',
       stroke: '#1b1b2f', strokeThickness: 10,
     }).setOrigin(0.5, 1).setDepth(2e5).setScale(0);
     this.tweens.add({ targets: signo, scale: 1, duration: 260, ease: 'Back.easeOut' });

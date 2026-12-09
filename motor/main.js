@@ -1,17 +1,21 @@
 // Punto de entrada: carga los datos del juego y arranca Phaser.
 // Si es la primera vez, muestra la intro mientras el juego carga por detrás.
 
-import { EscenaMundo } from './escena-mundo.js?v=20261209013434';
-import { cargarDatos, texturasUsadas, repartirTexturas } from './datos.js?v=20261209013434';
-import { cargarColision } from './colision.js?v=20261209013434';
-import { prepararLienzos } from './texturas.js?v=20261209013434';
-import { Estado } from './estado.js?v=20261209013434';
-import { Intro } from './intro.js?v=20261209013434';
-import { AvisoGirar, hayQueAvisarGirar } from './aviso-girar.js?v=20261209013434';
-import { PantallaCarga } from './pantalla-carga.js?v=20261209013434';
+import { EscenaMundo } from './escena-mundo.js?v=20261209015508';
+import { cargarDatos, texturasUsadas, repartirTexturas } from './datos.js?v=20261209015508';
+import { cargarColision } from './colision.js?v=20261209015508';
+import { prepararLienzos } from './texturas.js?v=20261209015508';
+import { Estado } from './estado.js?v=20261209015508';
+import { Intro } from './intro.js?v=20261209015508';
+import { AvisoGirar, hayQueAvisarGirar } from './aviso-girar.js?v=20261209015508';
+import { PantallaCarga } from './pantalla-carga.js?v=20261209015508';
 
 // Los personajes a menos de esta distancia del inicio (en píxeles del mapa) se cargan antes de empezar.
 const RADIO_CARGA_INICIAL = 4000;
+// Píxeles reales por punto de pantalla con que se dibuja el juego (ver más abajo, en "Nitidez").
+// Con ?densidad=1 se ve como antes (para comparar).
+const DENSIDAD = Number(new URLSearchParams(location.search).get('densidad')) ||
+  Math.min(2, Math.max(1, window.devicePixelRatio || 1));
 
 function mostrarError(mensaje) {
   const el = document.createElement('div');
@@ -94,16 +98,32 @@ async function iniciar() {
       new Promise(r => setTimeout(r, 1500)),
     ]);
 
+    // Nitidez: en celulares (y pantallas retina) cada punto de la pantalla tiene 2 o 3 píxeles reales.
+    // Si el juego se dibuja al tamaño "en puntos", el navegador lo estira y se ve borroso y pixelado.
+    // Por eso se dibuja con DENSIDAD píxeles por punto y el lienzo se muestra achicado a su tamaño.
+    // (Máximo 2: más que eso casi no se nota y le exige mucho al celular.)
+    const contenedor = document.getElementById('juego');
+    datos.densidad = DENSIDAD;
+    const medida = () => [Math.max(1, contenedor.clientWidth), Math.max(1, contenedor.clientHeight)];
+    const [ancho, alto] = medida();
     const juego = new Phaser.Game({
       type: Phaser.AUTO,
       parent: 'juego',
       backgroundColor: '#14141f',
       pixelArt: true,
-      scale: { mode: Phaser.Scale.RESIZE, width: '100%', height: '100%', expandParent: false },
+      scale: { mode: Phaser.Scale.NONE, width: ancho * DENSIDAD, height: alto * DENSIDAD, zoom: 1 / DENSIDAD },
     });
+    const ajustarTamano = () => {
+      const [w, h] = medida();
+      if (juego.scale.width !== w * DENSIDAD || juego.scale.height !== h * DENSIDAD) juego.scale.resize(w * DENSIDAD, h * DENSIDAD);
+      juego.canvas.style.width = `${w}px`;
+      juego.canvas.style.height = `${h}px`;
+      juego.scale.refresh();
+    };
     // Al girar el celular, algunos navegadores avisan antes de tener el tamaño nuevo:
     // se vuelve a medir un rato después para no quedar con el tamaño viejo.
-    const remedir = () => [100, 400, 1000].forEach(ms => setTimeout(() => juego.scale.refresh(), ms));
+    const remedir = () => [0, 100, 400, 1000].forEach(ms => setTimeout(ajustarTamano, ms));
+    juego.events.once('ready', ajustarTamano);
     addEventListener('orientationchange', remedir);
     addEventListener('resize', remedir);
     screen.orientation?.addEventListener('change', remedir);

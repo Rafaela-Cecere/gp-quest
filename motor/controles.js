@@ -20,15 +20,19 @@ export class Controles {
     document.body.appendChild(this.joyBase);
 
     const input = escena.input;
+    // Phaser da las posiciones en píxeles del lienzo, que tiene "densidad" píxeles por punto
+    // (ver main.js). El joystick y los umbrales van en puntos de pantalla.
+    const densidad = escena.datos?.densidad || 1;
     input.on('pointerdown', p => {
       if (this.toque) return; // ignora un segundo dedo
-      this.toque = { id: p.id, x0: p.x, y0: p.y, x: p.x, y: p.y, tactil: p.wasTouch, deslizando: false };
+      const x = p.x / densidad, y = p.y / densidad;
+      this.toque = { id: p.id, x0: x, y0: y, x, y, tactil: p.wasTouch, deslizando: false };
     });
     input.on('pointermove', p => {
       const t = this.toque;
       if (!t || t.id !== p.id) return;
-      t.x = p.x;
-      t.y = p.y;
+      t.x = p.x / densidad;
+      t.y = p.y / densidad;
       const dx = t.x - t.x0, dy = t.y - t.y0;
       const largo = Math.hypot(dx, dy);
       if (!t.deslizando && t.tactil && largo > UMBRAL_DESLIZAR) t.deslizando = true;

@@ -1,6 +1,6 @@
 // Cómo se dibujan las cosas del mundo. Lo usan el juego y el editor, así se ven igual en los dos.
 
-import { claveTextura } from './texturas.js?v=20261209013434';
+import { claveTextura } from './texturas.js?v=20261209015508';
 
 export const CAPAS = {
   suelo: 'Suelo (debajo de los personajes)',
