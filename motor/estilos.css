@@ -1040,3 +1040,145 @@ button {
   font: 16px ui-monospace, monospace;
   z-index: 50;
 }
+
+/* ---------- Minimapa (ver minimapa.js) ---------- */
+
+.minimapa-boton {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  background: var(--caja);
+  color: var(--crema);
+  border: 3px solid var(--crema);
+  box-shadow: 0 0 0 3px var(--caja), 0 6px 16px rgba(0, 0, 0, 0.45);
+  border-radius: var(--radio-medio);
+}
+.minimapa-boton:hover { background: var(--caja-clara); }
+/* En el tutorial: queda por encima del cartel, late y tiene un anillo alrededor. */
+.minimapa-boton.resaltado {
+  z-index: 46;
+  animation: minimapa-latir 0.9s ease-in-out infinite alternate;
+}
+.minimapa-boton.resaltado::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 4px solid var(--acento-claro);
+  border-radius: 18px;
+  animation: minimapa-anillo 1.2s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes minimapa-latir { to { transform: scale(1.12); } }
+@keyframes minimapa-anillo { from { opacity: 1; transform: scale(0.9); } to { opacity: 0; transform: scale(1.35); } }
+
+/* El mapa a pantalla completa: crece desde el botón (abajo a la derecha). */
+.minimapa {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 10, 18, 0.92);
+  opacity: 0;
+  transform: scale(0.08);
+  transform-origin: calc(100% - 46px) calc(100% - 46px);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+.minimapa.visible { opacity: 1; transform: none; }
+
+.minimapa-marco {
+  position: relative;
+  /* Lo más grande que entre en la pantalla, sin deformarse. */
+  width: min(calc(100vw - 32px), calc((100vh - 32px) * var(--proporcion, 1)));
+  border: 4px solid var(--crema);
+  border-radius: var(--radio-medio);
+  box-shadow: 0 0 0 4px var(--caja), 0 10px 40px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  background: #2f4a22;
+}
+.minimapa-imagen { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Puntito donde estás, con una onda que late. */
+.minimapa-punto {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  background: #ff3b3b;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.5);
+}
+.minimapa-punto::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 3px solid #ff3b3b;
+  animation: minimapa-onda 1.4s ease-out infinite;
+}
+@keyframes minimapa-onda { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+.minimapa-aca {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  padding: 3px 9px;
+  background: var(--caja);
+  border: 2px solid var(--crema);
+  border-radius: var(--pildora);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.minimapa-cerrar {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  background: var(--caja);
+  color: var(--crema);
+  border: 3px solid var(--crema);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--caja);
+}
+.minimapa-cerrar:hover { background: var(--caja-clara); }
+
+/* ---------- Tutorial de la primera vez ---------- */
+
+.tutorial {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 10, 18, 0.55);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.tutorial.visible { opacity: 1; }
+.tutorial-caja {
+  max-width: min(560px, calc(100vw - 48px));
+  padding: 24px 28px 20px;
+  background: var(--caja);
+  border: 4px solid var(--crema);
+  border-radius: var(--radio-grande);
+  box-shadow: 0 0 0 4px var(--caja), 0 10px 30px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  transform: translateY(12px) scale(0.96);
+  transition: transform 0.3s ease;
+}
+.tutorial.visible .tutorial-caja { transform: none; }
+.tutorial-texto { margin: 0 0 16px; font-size: 22px; line-height: 1.4; }
+.tutorial-mapa .tutorial-texto { margin: 0; }
+.tutorial-boton { padding: 10px 26px; font-size: 19px; border-radius: var(--pildora); border: 3px solid var(--crema); }

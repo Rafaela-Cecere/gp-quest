@@ -285,8 +285,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Otros/Jeny-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Otros/Jeny-Side.png",
     "retrato": "Insumos/Splash-Personajes/Otros/Jeny.png",
-    "x": 7749,
-    "y": 4689,
+    "x": 7761,
+    "y": 4690,
     "frase": "¿Ya viste Guerreras K-Pop?",
     "dialogos": [
       {
@@ -987,7 +987,19 @@
     },
     "retrato": "Insumos/Splash-Personajes/Secretaria/Gustavo-Lagomarsino.png",
     "x": 7520,
-    "y": 2354
+    "y": 2354,
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "gustavo-lagomarsino"
+        },
+        "id": "gustavo-lagomarsino-otra-vez"
+      },
+      {
+        "id": "gustavo-lagomarsino-intro"
+      }
+    ],
+    "frase": "Cualquier cosa, a las órdenes."
   },
   {
     "id": "alejandro-perini",
@@ -1487,19 +1499,20 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Secretaria/Cecilia-Arraigada.png",
     "spriteLado": "Insumos/NPC/MUJERES/Secretaria/Cecilia-Arraigada-Side.png",
     "retrato": "Insumos/Splash-Personajes/Secretaria/Cecilia-Arraigada.png",
-    "x": 5018,
-    "y": 6324
-  },
-  {
-    "id": "isabel-gonzalez",
-    "nombre": "Isabel Gonzalez",
-    "puesto": "Secretaría",
-    "sprite": "Insumos/NPC/MUJERES/Secretaria/Isabel-Gonzalez-Front.png",
-    "spriteEspalda": "Insumos/NPC/MUJERES/Secretaria/Isabel-Gonzalez-Back.png",
-    "spriteLado": "Insumos/NPC/MUJERES/Secretaria/Isabel-Gonzalez-Side.png",
-    "retrato": "Insumos/Splash-Personajes/Secretaria/Isabel-Gonzalez.png",
-    "x": 5096,
-    "y": 5666
+    "x": 5085,
+    "y": 5726,
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "cecilia-arraigada"
+        },
+        "id": "cecilia-arraigada-otra-vez"
+      },
+      {
+        "id": "cecilia-arraigada-intro"
+      }
+    ],
+    "frase": "Si precisás algo, avisame."
   },
   {
     "id": "veronica-andrada",
@@ -1510,7 +1523,19 @@
     "spriteLado": "Insumos/NPC/MUJERES/Secretaria/Veronica-Andrada-Side.png",
     "retrato": "Insumos/Splash-Personajes/Secretaria/Verónica-Andrada.png",
     "x": 5084,
-    "y": 6025
+    "y": 6025,
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "veronica-andrada"
+        },
+        "id": "veronica-andrada-otra-vez"
+      },
+      {
+        "id": "veronica-andrada-intro"
+      }
+    ],
+    "frase": "3D es afuera, pasando Dirección de Obra."
   },
   {
     "id": "virginia-bariani",
@@ -1521,7 +1546,19 @@
     "spriteLado": "Insumos/NPC/MUJERES/Secretaria/Virginia-Bariani-Side.png",
     "retrato": "Insumos/Splash-Personajes/Secretaria/Virginia-Bariani.png",
     "x": 6231,
-    "y": 6340
+    "y": 6340,
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "virginia-bariani"
+        },
+        "id": "virginia-bariani-otra-vez"
+      },
+      {
+        "id": "virginia-bariani-intro"
+      }
+    ],
+    "frase": "La entrada es por acá."
   },
   {
     "id": "marianela-siqueira",

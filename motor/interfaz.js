@@ -20,7 +20,7 @@ export class Interfaz {
     this.elContador = this.hud.querySelector('.hud-agenda .hud-contador');
     this.elDesafios = this.hud.querySelector('.hud-desafios .hud-contador');
     this.hud.querySelector('.hud-agenda').addEventListener('click', () => this.abrirAgenda());
-    this.hud.querySelector('.hud-desafios').addEventListener('click', () => this.abrirAgenda());
+    this.hud.querySelector('.hud-desafios').addEventListener('click', () => this.abrirAgenda(true));
 
     // Pantalla completa. En iPhone el navegador no lo permite: ahí el botón no aparece
     // (se puede usar "Agregar a pantalla de inicio" desde Safari).
@@ -87,7 +87,8 @@ export class Interfaz {
 
   // Mientras haya una ventana abierta, el personaje no se mueve.
   bloqueaJuego() {
-    return !this.agenda.classList.contains('oculto') || !this.final.classList.contains('oculto');
+    return !this.agenda.classList.contains('oculto') || !this.final.classList.contains('oculto') ||
+      !!this.minimapa?.abierto || !!this.minimapa?.enTutorial;
   }
 
   // En la agenda solo están los personajes con los que se puede hablar (los que todavía no tienen
@@ -119,11 +120,18 @@ export class Interfaz {
     this.aviso.classList.add('visible');
   }
 
-  abrirAgenda() {
-    const lista = this.conocibles();
+  // soloDesafios: desde el botón "Desafíos", muestra solo a los del equipo de 3D que se pueden desafiar.
+  abrirAgenda(soloDesafios = false) {
+    const lista = soloDesafios
+      ? this.estado.equipo().map(id => this.personajes.find(p => p.id === id))
+      : this.conocibles();
     this.agenda.querySelector('.agenda-objetivo').innerHTML = '<span class="agenda-objetivo-titulo">Objetivo</span>';
     this.agenda.querySelector('.agenda-objetivo').append(this.textoObjetivo());
-    this.agenda.querySelector('.agenda-total').textContent = `${this.estado.contactos.length}/${lista.length}`;
+    const titulo = this.agenda.querySelector('.modal-titulo');
+    titulo.firstChild.textContent = soloDesafios ? 'Desafíos de 3D ' : 'Agenda de contactos ';
+    this.agenda.querySelector('.agenda-total').textContent = soloDesafios
+      ? `${this.estado.desafiosGanados().length}/${lista.length}`
+      : `${this.estado.contactos.length}/${lista.length}`;
     const grilla = this.agenda.querySelector('.agenda-grilla');
     grilla.innerHTML = '';
     for (const p of lista) {
@@ -145,6 +153,11 @@ export class Interfaz {
         sello.className = 'tarjeta-desafiado';
         sello.textContent = '✓ Desafío ganado';
         tarjeta.append(sello);
+      } else if (soloDesafios && conocido) {
+        const pendiente = document.createElement('div');
+        pendiente.className = 'tarjeta-puesto';
+        pendiente.textContent = 'Desafío pendiente';
+        tarjeta.append(pendiente);
       }
       if (conocido && p.frase) {
         const frase = document.createElement('div');

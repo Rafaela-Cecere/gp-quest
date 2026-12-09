@@ -200,7 +200,7 @@
   "intro": {
     "lineas": [
       "Hoy es tu primer día en Gómez Platero",
-      "No conocés a nadie. Tu nuevo equipo es 3D, pero ni sabés dónde está, y además hay un pequeño detalle...",
+      "No conocés a nadie, ni te ubicás en el estudio, y además hay un pequeño detalle...",
       "Hoy es el día de la fiesta de fin de año de la empresa.",
       "Tu misión: ¡Poner a prueba qué tan bien conocés a los integrantes de 3D antes de que empiece la fiesta!",
       "Respirá hondo... ¡Y bienvenido a GP!"
@@ -588,7 +588,7 @@
       "x": 7121,
       "y": 2737,
       "alto": 360,
-      "capa": "normal",
+      "capa": "suelo",
       "solido": true
     },
     {
@@ -598,7 +598,13 @@
       "y": 2143,
       "alto": 352,
       "capa": "normal",
-      "solido": true
+      "solido": true,
+      "nombre": "Aro de básquet",
+      "dialogos": [
+        {
+          "id": "aro-basquet"
+        }
+      ]
     },
     {
       "id": "torre",
@@ -1406,23 +1412,22 @@
   ],
   "sonidos": [],
   "particulas": [],
-  "eventos": [
+  "eventos": [],
+  "agua": [
     {
-      "id": "escalera-jeny",
-      "nombre": "Escalera de afuera (Jeny)",
-      "x": 7780,
-      "y": 4100,
-      "ancho": 110,
-      "alto": 490,
-      "alTocar": true,
-      "efectos": [
-        {
-          "tipo": "dialogo",
-          "id": "jeny",
-          "dialogo": "jeny-escalera",
-          "exclamacion": true
-        }
-      ]
+      "x": 3890,
+      "y": 2060,
+      "ancho": 1500,
+      "alto": 665,
+      "intensidad": 0.22,
+      "brillos": 6
     }
-  ]
+  ],
+  "minimapa": {
+    "imagen": "Insumos/Mapas/Minimapa/MiniMapa.jpg",
+    "tutorial": [
+      "El estudio es muy grande, así que si te perdés podés tocar el mapa abajo a la derecha para encontrar tu camino.",
+      "¡Bienvenido y a divertirse!"
+    ]
+  }
 }

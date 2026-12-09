@@ -1,6 +1,6 @@
 // Cómo se dibujan las cosas del mundo. Lo usan el juego y el editor, así se ven igual en los dos.
 
-import { claveTextura } from './texturas.js?v=20261209005746';
+import { claveTextura } from './texturas.js?v=20261209013434';
 
 export const CAPAS = {
   suelo: 'Suelo (debajo de los personajes)',
@@ -130,6 +130,62 @@ export const PRESETS_PARTICULAS = {
     }),
   },
 };
+
+// Textura de "cáusticas" (la red de luz que se ve en el fondo de una pileta), dibujada en pixel art
+// y que se repite sin cortes. Se arma una sola vez.
+function texturaCausticas(escena) {
+  if (escena.textures.exists('causticas')) return;
+  const N = 64, puntos = [];
+  let semilla = 7;
+  const azar = () => ((semilla = (semilla * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 14; i++) puntos.push([azar() * N, azar() * N]);
+  const lienzo = escena.textures.createCanvas('causticas', N, N);
+  const ctx = lienzo.getContext();
+  const img = ctx.createImageData(N, N);
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      let d1 = Infinity, d2 = Infinity;
+      for (const [px, py] of puntos) {
+        // distancia "envolviendo" los bordes, para que la textura empalme consigo misma
+        const dx = Math.min(Math.abs(x - px), N - Math.abs(x - px));
+        const dy = Math.min(Math.abs(y - py), N - Math.abs(y - py));
+        const d = Math.hypot(dx, dy);
+        if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d;
+      }
+      const borde = d2 - d1; // chico cerca de la línea entre dos celdas
+      const luz = borde < 1.2 ? 255 : borde < 2.6 ? 120 : 0;
+      const i = (y * N + x) * 4;
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = 255;
+      img.data[i + 3] = luz;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  lienzo.refresh();
+}
+
+// Efecto de agua sobre un rectángulo del mapa (la pileta): dos capas de reflejos de luz que se
+// mueven en direcciones distintas (al cruzarse parece que el agua ondula) y unos brillitos sueltos.
+// a: { x, y, ancho, alto, intensidad (0 a 1, por defecto 0.35), brillos (por segundo, 0 = sin) }
+// Devuelve una función para llamar en cada cuadro con el tiempo en ms.
+export function crearAgua(escena, a) {
+  texturaCausticas(escena);
+  const fuerza = a.intensidad ?? 0.35;
+  const profundidadAgua = profundidad('suelo', 0) - 0.01; // justo encima del mapa, debajo de todo lo demás
+  const capa = (escala, alpha) => escena.add.tileSprite(a.x, a.y, a.ancho, a.alto, 'causticas')
+    .setOrigin(0).setTileScale(escala).setAlpha(alpha).setTint(0xd8f6ff)
+    .setBlendMode(Phaser.BlendModes.ADD).setDepth(profundidadAgua);
+  const c1 = capa(5, fuerza), c2 = capa(7, fuerza * 0.7);
+  if (a.brillos !== 0) {
+    crearParticulas(escena, {
+      preset: 'brillos', x: a.x, y: a.y, ancho: a.ancho, alto: a.alto, cantidad: a.brillos ?? 6, capa: 'suelo',
+    }).setDepth(profundidadAgua + 0.001);
+  }
+  return t => {
+    const s = t / 1000;
+    c1.tilePositionX = s * 3.0; c1.tilePositionY = s * 1.6;
+    c2.tilePositionX = -s * 2.2; c2.tilePositionY = s * 2.6 + Math.sin(s * 0.7) * 3;
+  };
+}
 
 // p: { preset, x, y, ancho, alto, cantidad (por segundo), color, capa }
 export function crearParticulas(escena, p) {

@@ -2,20 +2,21 @@
 // Todas las posiciones están en píxeles de la imagen del mapa (assets exportados a escala x2).
 // La posición de personajes y objetos es la de su base (los pies).
 
-import { CELDA } from './colision.js?v=20261209005746';
-import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261209005746';
-import { Controles } from './controles.js?v=20261209005746';
-import { Dialogo } from './dialogo.js?v=20261209005746';
-import { Interfaz } from './interfaz.js?v=20261209005746';
-import { Estado } from './estado.js?v=20261209005746';
-import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261209005746';
-import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, profundidad } from './mundo-vista.js?v=20261209005746';
-import { claveTextura, registrarLienzos, prepararImagen } from './texturas.js?v=20261209005746';
-import { Trafico } from './trafico.js?v=20261209005746';
-import { Desafio, precargarDesafio } from './desafio.js?v=20261209005746';
-import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261209005746';
-import { PingPong, precargarPingPong } from './ping-pong.js?v=20261209005746';
-import { Poses } from './poses.js?v=20261209005746';
+import { CELDA } from './colision.js?v=20261209013434';
+import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261209013434';
+import { Controles } from './controles.js?v=20261209013434';
+import { Dialogo } from './dialogo.js?v=20261209013434';
+import { Interfaz } from './interfaz.js?v=20261209013434';
+import { Estado } from './estado.js?v=20261209013434';
+import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261209013434';
+import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, crearAgua, profundidad } from './mundo-vista.js?v=20261209013434';
+import { claveTextura, registrarLienzos, prepararImagen } from './texturas.js?v=20261209013434';
+import { Trafico } from './trafico.js?v=20261209013434';
+import { Desafio, precargarDesafio } from './desafio.js?v=20261209013434';
+import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261209013434';
+import { PingPong, precargarPingPong } from './ping-pong.js?v=20261209013434';
+import { Poses } from './poses.js?v=20261209013434';
+import { Minimapa } from './minimapa.js?v=20261209013434';
 
 const PIES = { ancho: 56, alto: 24 }; // caja de colisión en los pies de cada personaje
 const ALTO_BASE_SOLIDA = 40;          // alto de la parte que choca en los objetos sólidos
@@ -90,6 +91,8 @@ export class EscenaMundo extends Phaser.Scene {
     for (const e of this.entidades) if (e.tipo === 'objeto' && e.datos.temblequeo) this.temblequear(e);
     this.poses = new Poses(this, this.entidades);
     for (const p of this.mundo.particulas) crearParticulas(this, p);
+    // Agua con movimiento (la pileta): mundo.json → "agua".
+    this.aguas = (this.mundo.agua || []).map(a => crearAgua(this, a));
     this.trafico = new Trafico(this, this.mundo.trafico);
 
     const j = this.mundo.jugador;
@@ -122,6 +125,11 @@ export class EscenaMundo extends Phaser.Scene {
     this.scale.on('resize', () => this.ajustarZoom());
 
     this.interfaz = new Interfaz(this.mundo, this.personajes, this.estado);
+    // Botón del mapita (abajo a la derecha), si hay imagen en mundo.json → minimapa.
+    if (this.mundo.minimapa?.imagen) {
+      this.minimapa = new Minimapa(this.mundo.minimapa, { ancho: this.anchoMapa, alto: this.altoMapa }, () => this.pos);
+      this.interfaz.minimapa = this.minimapa;
+    }
     this.dialogo = new Dialogo(this.dialogos, this.personajes, this.estado, (e, p) => this.aplicarEfecto(e, p));
     this.controles = new Controles(this, p => this.alTocar(p));
     this.ultimoCierre = 0;
@@ -156,8 +164,15 @@ export class EscenaMundo extends Phaser.Scene {
     else if (probar) this.hablar(probar);
     else if (!this.estado.terminado) {
       // El aviso del objetivo sale cuando termina la intro (si la hay).
-      Promise.resolve(this.datos.intro?.terminada).then(() =>
-        this.time.delayedCall(700, () => this.interfaz.mostrarAviso(`Objetivo: ${this.mundo.objetivo.titulo}`, 4.6)));
+      // La primera vez, antes, el tutorial del mapa (ver minimapa.js).
+      Promise.resolve(this.datos.intro?.terminada).then(async () => {
+        if (this.minimapa && !this.estado.flags['tutorial-mapa']) {
+          await new Promise(r => setTimeout(r, 500));
+          await this.minimapa.tutorial();
+          this.estado.activarFlag('tutorial-mapa');
+        }
+        this.time.delayedCall(700, () => this.interfaz.mostrarAviso(`Objetivo: ${this.mundo.objetivo.titulo}`, 4.6));
+      });
     }
     // Ya está todo armado: se puede sacar la pantalla de carga.
     this.datos.alEscenaLista?.();
@@ -201,6 +216,7 @@ export class EscenaMundo extends Phaser.Scene {
       }
     };
     for (let i = 0; i < 3; i++) trabajar();
+    this.minimapa?.precargar();
     // En esta PC el servidor no deja guardar nada en el cache (para ver siempre los cambios), así que ahí no sirve.
     // Con ?bajarMapa se fuerza (para probarlo con Abrir-Juego en modo visitante).
     const enEstaPC = ['localhost', '127.0.0.1'].includes(location.hostname);
@@ -357,6 +373,7 @@ export class EscenaMundo extends Phaser.Scene {
     this.ubicarJugador();
     this.mapa.actualizar(this.cameras.main.worldView);
     this.trafico.update(dt);
+    for (const mover of this.aguas) mover(time);
     this.poses.actualizar(dt);
     for (const e of this.entidades) if (e.torso) this.sincronizarTorso(e);
     this.actualizarCercano(time);
@@ -507,7 +524,11 @@ export class EscenaMundo extends Phaser.Scene {
     this.burbuja.setVisible(visible);
     if (!visible) return;
     // Altura fija (la primera que se mide): así el nombre no sube y baja con la respiración ni con las poses.
-    mejor.altoEtiqueta ??= mejor.sprite.displayHeight;
+    // En los objetos altos (el aro de básquet) el nombre va a la altura de una cabeza, no arriba de todo:
+    // si no, quedaba afuera de la pantalla.
+    mejor.altoEtiqueta ??= mejor.tipo === 'objeto'
+      ? Math.min(mejor.sprite.displayHeight, this.mundo.altoPersonaje * 1.3)
+      : mejor.sprite.displayHeight;
     const cabeza = mejor.datos.y - mejor.altoEtiqueta;
     this.etiqueta.setText(mejor.datos.nombre || '').setPosition(mejor.datos.x, cabeza - 8);
     const alturaEtiqueta = mejor.datos.nombre ? 42 : 0;

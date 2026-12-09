@@ -3688,14 +3688,6 @@
       }
     }
   },
-  "jeny-escalera": {
-    "inicio": "picada",
-    "nodos": {
-      "picada": {
-        "texto": "¡Ay! Están organizando los bocaditos de la picada en el comedor. Mejor explorá el resto del estudio."
-      }
-    }
-  },
   "franco-intro": {
     "inicio": "hola",
     "nodos": {
@@ -3913,6 +3905,106 @@
     "nodos": {
       "hola": {
         "texto": "¡Buenas de nuevo! ¿Cómo va esa fiesta? ¡Vamo arriba!"
+      }
+    }
+  },
+  "gustavo-lagomarsino-intro": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "Soy Gustavo, de Secretaría. ¡Bienvenido a GP! Cualquier cosa, a las órdenes."
+      }
+    }
+  },
+  "gustavo-lagomarsino-otra-vez": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¿Todo bien? Cualquier cosa, a las órdenes."
+      }
+    }
+  },
+  "cecilia-arraigada-intro": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! Vos sos el nuevo, ¿no? Bienvenido. Soy Cecilia, de Secretaría.",
+        "opciones": [
+          {
+            "texto": "¡Mucho gusto!",
+            "ir": "laberinto"
+          }
+        ]
+      },
+      "laberinto": {
+        "texto": "Mucho gusto. Al principio parece todo un laberinto, pero uno se acostumbra. Si precisás algo, avisame."
+      }
+    }
+  },
+  "cecilia-arraigada-otra-vez": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¿Ya le vas agarrando la mano al laberinto? Si precisás algo, avisame."
+      }
+    }
+  },
+  "veronica-andrada-intro": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! Soy Verónica, de Secretaría. ¿Vos sos el nuevo?",
+        "opciones": [
+          {
+            "texto": "Sí, recién entré.",
+            "ir": "tresde"
+          }
+        ]
+      },
+      "tresde": {
+        "texto": "¡Bienvenido! Mucho gusto. Si estás buscando a los de 3D, es afuera, pasando Dirección de Obra."
+      }
+    }
+  },
+  "veronica-andrada-otra-vez": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "Acordate: 3D es afuera, pasando Dirección de Obra."
+      }
+    }
+  },
+  "virginia-bariani-intro": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! Soy Virginia, de Secretaría. Vos sos el nuevo, ¿no? ¡Bienvenido!",
+        "opciones": [
+          {
+            "texto": "¡Mucho gusto!",
+            "ir": "entrada"
+          }
+        ]
+      },
+      "entrada": {
+        "texto": "Mucho gusto. La entrada es por acá, así que me vas a ver todos los días. Si precisás algo, avisame."
+      }
+    }
+  },
+  "virginia-bariani-otra-vez": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola de nuevo! Acordate que la entrada es por acá."
+      }
+    }
+  },
+  "aro-basquet": {
+    "inicio": "pelota",
+    "nodos": {
+      "pelota": {
+        "narrador": true,
+        "texto": "Lamentablemente, tu única opción es una pelota súper desinflada, así que por ahora solo podés jugar al ping pong..."
       }
     }
   }
