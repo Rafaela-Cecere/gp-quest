@@ -387,8 +387,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Talento/Analia-Dibot-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Talento/Analia-Dibot-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Talento/Analía-Dibot.png",
-    "x": 7102,
-    "y": 5326,
+    "x": 7247,
+    "y": 5220,
     "frase": "El pescado no va al microondas.",
     "dialogos": [
       {
@@ -593,7 +593,7 @@
   },
   {
     "id": "francisco-nunez",
-    "nombre": "Francisco Nuñez",
+    "nombre": "Francisco Núñez",
     "puesto": "Jefe de Anteproyecto",
     "frase": "A donde voy yo, va Seba.",
     "dialogos": [
@@ -616,7 +616,7 @@
   },
   {
     "id": "gabriel-fernandez",
-    "nombre": "Gabriel \"El Rubio\" Fernandez",
+    "nombre": "Gabriel \"El Rubio\" Fernández",
     "puesto": "Jefe de Anteproyecto",
     "frase": "Ese matecito, ¿anda?",
     "dialogos": [
@@ -657,8 +657,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/Anteproyecto/Guido-Vázquez-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/Anteproyecto/Guido-Vázquez-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Guido-Vázquez.png",
-    "x": 5329,
-    "y": 1421
+    "x": 5934,
+    "y": 1449
   },
   {
     "id": "guillermo-larrea",
@@ -756,7 +756,7 @@
     "id": "pablo-rios",
     "nombre": "Pablo Ríos",
     "puesto": "Anteproyecto",
-    "frase": "Ya tengo como 30 bambús en casa.",
+    "frase": "¡Vamo a pasarla tremendo!",
     "dialogos": [
       {
         "si": {
@@ -818,8 +818,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/Anteproyecto/Sebastián-Ramírez-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/Anteproyecto/Sebastián-Ramírez-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Sebastián-Ramírez.png",
-    "x": 4327,
-    "y": 5776
+    "x": 4326,
+    "y": 5760
   },
   {
     "id": "francisco-tapia",
@@ -1115,8 +1115,8 @@
         "id": "agustina-intro"
       }
     ],
-    "x": 6012,
-    "y": 2129
+    "x": 5916,
+    "y": 2569
   },
   {
     "id": "angela-d-andrea",
@@ -1207,8 +1207,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Anteproyecto/Katia-Sei-Fong-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Anteproyecto/Katia-Sei-Fong-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Katia-Sei-Fong.png",
-    "x": 3890,
-    "y": 6354
+    "x": 3891,
+    "y": 6332
   },
   {
     "id": "paula-bueno",
@@ -1253,8 +1253,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Anteproyecto/Stephanie-Pereyra-Side-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Anteproyecto/Stephanie-Pereyra-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Stephanie-Pereyra.png",
-    "x": 4343,
-    "y": 6362
+    "x": 4344,
+    "y": 6342
   },
   {
     "id": "trilce-lado",
@@ -1276,8 +1276,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Anteproyecto/Trilce-Lado-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Anteproyecto/Trilce-Lado-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Trilce-Lado.png",
-    "x": 5191,
-    "y": 1422
+    "x": 6052,
+    "y": 1490
   },
   {
     "id": "vanessa-scarenzio",
@@ -1327,8 +1327,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Anteproyecto/Victoria-Silva-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Anteproyecto/Victoria-Silva-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Victoria-Silva.png",
-    "x": 6163,
-    "y": 2132
+    "x": 6059,
+    "y": 2568
   },
   {
     "id": "bruna-do-santos",
@@ -1535,7 +1535,7 @@
         "id": "veronica-andrada-intro"
       }
     ],
-    "frase": "3D es afuera, pasando Dirección de Obra."
+    "frase": "3D es afuera, pasando Dirección de obra."
   },
   {
     "id": "virginia-bariani",
@@ -1720,5 +1720,379 @@
     "retrato": "Insumos/Splash-Personajes/Costos y licitaciones/Sebastián-Barreiro.png",
     "x": 3587,
     "y": 3569
+  },
+  {
+    "id": "lucia-gilard",
+    "nombre": "Lucía Gilard",
+    "puesto": "Comunicación Visual",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "lucia-gilard"
+        },
+        "id": "lucia-gilard-otra-vez"
+      },
+      {
+        "id": "lucia-gilard-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Comunicación-Visual/Lucía-Gilard-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Comunicación-Visual/Lucía-Gilard-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Comunicación-Visual/Lucía-Gilard-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Comunicación Visual/Lucía-Gilard.png",
+    "x": 5134,
+    "y": 1378
+  },
+  {
+    "id": "sofia-cardozo",
+    "nombre": "Sofía Cardozo",
+    "puesto": "Comunicación Visual",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "sofia-cardozo"
+        },
+        "id": "sofia-cardozo-otra-vez"
+      },
+      {
+        "id": "sofia-cardozo-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Comunicación-Visual/Sofía-Cardozo-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Comunicación-Visual/Sofía-Cardozo-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Comunicación-Visual/Sofía-Cardozo-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Comunicación Visual/Sofía-Cardozo.png",
+    "x": 5283,
+    "y": 1376
+  },
+  {
+    "id": "maite-recalde",
+    "nombre": "Maite Recalde",
+    "puesto": "Comunicación Visual",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "maite-recalde"
+        },
+        "id": "maite-recalde-otra-vez"
+      },
+      {
+        "id": "maite-recalde-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Comunicación-Visual/Maite-Recalde-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Comunicación-Visual/Maite-Recalde-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Comunicación-Visual/Maite-Recalde-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Comunicación Visual/Maite-Recalde.png",
+    "x": 4191,
+    "y": 4079
+  },
+  {
+    "id": "milagros-gomez-platero",
+    "nombre": "Milagros Gómez Platero",
+    "puesto": "Comunicación Visual",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "milagros-gomez-platero"
+        },
+        "id": "milagros-gomez-platero-otra-vez"
+      },
+      {
+        "id": "milagros-gomez-platero-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Comunicación-Visual/Milagros-Gomez-Platero-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Comunicación-Visual/Milagros-Gomez-Platero-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Comunicación-Visual/Milagros-Gomez-Platero-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Comunicación Visual/Milagros-Gomez-Platero.png",
+    "x": 5365,
+    "y": 6664
+  },
+  {
+    "id": "jimena-abascal",
+    "nombre": "Jimena Abascal",
+    "puesto": "Comunicación Visual",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "jimena-abascal"
+        },
+        "id": "jimena-abascal-otra-vez"
+      },
+      {
+        "id": "jimena-abascal-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Comunicación-Visual/Jimea-Abascal-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Comunicación-Visual/Jimea-Abascal-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Comunicación-Visual/Jimea-Abascal-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Comunicación Visual/Jimea-Abascal.png",
+    "x": 6583,
+    "y": 2178
+  },
+  {
+    "id": "valentina-ordoqui",
+    "nombre": "Valentina Ordoqui",
+    "puesto": "Comunicación Visual",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "valentina-ordoqui"
+        },
+        "id": "valentina-ordoqui-otra-vez"
+      },
+      {
+        "id": "valentina-ordoqui-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Comunicación-Visual/Valentina-Ordoqui-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Comunicación-Visual/Valentina-Ordoqui-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Comunicación-Visual/Valentina-Ordoqui-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Comunicación Visual/Valentina-Ordoqui.png",
+    "x": 3279,
+    "y": 4488
+  },
+  {
+    "id": "maria-risso",
+    "nombre": "María Risso",
+    "puesto": "Gestión de Proyectos",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "maria-risso"
+        },
+        "id": "maria-risso-otra-vez"
+      },
+      {
+        "id": "maria-risso-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/María-Risso-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/María-Risso-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/María-Risso-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/María-Risso.png",
+    "x": 2992,
+    "y": 4353
+  },
+  {
+    "id": "lucia-tarigo",
+    "nombre": "Lucía Tarigo",
+    "puesto": "Gestión de Proyectos",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "lucia-tarigo"
+        },
+        "id": "lucia-tarigo-otra-vez"
+      },
+      {
+        "id": "lucia-tarigo-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Lucía-Tarigo-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Lucía-Tarigo-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Lucía-Tarigo-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Lucía-Tarigo.png",
+    "x": 4846,
+    "y": 6414
+  },
+  {
+    "id": "analia-sorondo",
+    "nombre": "Analía Sorondo",
+    "puesto": "Gestión de Proyectos",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "analia-sorondo"
+        },
+        "id": "analia-sorondo-otra-vez"
+      },
+      {
+        "id": "analia-sorondo-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Analía-Sorondo-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Analía-Sorondo-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Analía-Sorondo-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Analía-Sorondo.png",
+    "x": 3452,
+    "y": 4489
+  },
+  {
+    "id": "fabiana-montes-de-oca",
+    "nombre": "Fabiana Montes de Oca",
+    "puesto": "Gestión de Proyectos",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "fabiana-montes-de-oca"
+        },
+        "id": "fabiana-montes-de-oca-otra-vez"
+      },
+      {
+        "id": "fabiana-montes-de-oca-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Fabiana-Montes-de-Oca-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Fabiana-Montes-de-Oca-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Fabiana-Montes-de-Oca-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Fabiana-Montes-de-Oca.png",
+    "x": 6753,
+    "y": 5370
+  },
+  {
+    "id": "lucia-beceiro",
+    "nombre": "Lucía Beceiro",
+    "puesto": "Gestión de Proyectos",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "lucia-beceiro"
+        },
+        "id": "lucia-beceiro-otra-vez"
+      },
+      {
+        "id": "lucia-beceiro-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Lucía-Beceiro-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Lucía-Beceiro-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Lucía-Beceiro-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Lucía-Beceiro.png",
+    "x": 4211,
+    "y": 4490
+  },
+  {
+    "id": "fernanda-lopez",
+    "nombre": "Fernanda López",
+    "puesto": "Gestión de Proyectos",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "fernanda-lopez"
+        },
+        "id": "fernanda-lopez-otra-vez"
+      },
+      {
+        "id": "fernanda-lopez-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Fernanda-López-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Fernanda-López-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Fernanda-López-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Fernanda-López.png",
+    "x": 5418,
+    "y": 2838
+  },
+  {
+    "id": "micaela-de-poi",
+    "nombre": "Micaela de Poi",
+    "puesto": "Gestión de Proyectos",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "micaela-de-poi"
+        },
+        "id": "micaela-de-poi-otra-vez"
+      },
+      {
+        "id": "micaela-de-poi-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Micaela-de-Poi-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Micaela-de-Poi-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Micaela-de-Poi-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Micaela-de-Poi.png",
+    "x": 6450,
+    "y": 2143
+  },
+  {
+    "id": "stephanie-vinas",
+    "nombre": "Stephanie Viñas",
+    "puesto": "Gestión de Proyectos",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "stephanie-vinas"
+        },
+        "id": "stephanie-vinas-otra-vez"
+      },
+      {
+        "id": "stephanie-vinas-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Stephanie-Viñas-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Stephanie-Viñas-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Stephanie-Viñas-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Stephanie-Viñas.png",
+    "x": 6628,
+    "y": 6567
+  },
+  {
+    "id": "viviana-coronel",
+    "nombre": "Viviana Coronel",
+    "puesto": "Gestión de Proyectos",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "viviana-coronel"
+        },
+        "id": "viviana-coronel-otra-vez"
+      },
+      {
+        "id": "viviana-coronel-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Viviana-Coronel-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Viviana-Coronel-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Viviana-Coronel-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Viviana-Coronel.png",
+    "x": 6786,
+    "y": 6612
+  },
+  {
+    "id": "mercedes-rivero",
+    "nombre": "Mercedes Rivero",
+    "puesto": "Gestión de Proyectos",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "mercedes-rivero"
+        },
+        "id": "mercedes-rivero-otra-vez"
+      },
+      {
+        "id": "mercedes-rivero-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Mercedes-Rivero-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Mercedes-Rivero-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Mercedes-Rivero-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Mercedes-Rivero.png",
+    "x": 8444,
+    "y": 5073
+  },
+  {
+    "id": "marcela-waldeck",
+    "nombre": "Marcela Waldeck",
+    "puesto": "Gestión de Proyectos",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "marcela-waldeck"
+        },
+        "id": "marcela-waldeck-otra-vez"
+      },
+      {
+        "id": "marcela-waldeck-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Marcela-Waldeck-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Marcela-Waldeck-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Marcela-Waldeck-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Marcela-Waldeck.png",
+    "x": 5285,
+    "y": 2837
   }
 ]

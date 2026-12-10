@@ -9,12 +9,13 @@
 //   "animacion": { "cuadros": [...], "cada": [10, 20], "duracion": 4, "msPorCuadro": 170 }
 //       de vez en cuando (cada 10 a 20 segundos) repite esos cuadros un rato (Leonardo y la sopladora).
 
-import { recorteDe } from './texturas.js?v=20261209103747';
+import { recorteDe } from './texturas.js?v=20261210024251';
 
 const azar = (a, b) => a + Math.random() * (b - a);
 // Poses que eligen solos [pose, espejado, peso]: casi siempre de frente, a veces de costado, poco de espaldas.
 const POSES = [['frente', false, 5], ['lado', false, 2], ['lado', true, 2], ['espalda', false, 1]];
 const CADA_CUANTO = [4, 10]; // segundos entre cambios de pose
+const CADA_CUANTO_ESPALDA = [1.5, 3]; // de espaldas se quedan menos (se ve raro que no te den la cara)
 
 export class Poses {
   constructor(escena, entidades) {
@@ -110,8 +111,8 @@ export class Poses {
         continue;
       }
       if ((e.proximaPose -= dt) <= 0) {
-        e.proximaPose = azar(...CADA_CUANTO);
         this.cambiarPose(e);
+        e.proximaPose = azar(...(e.pose.nombre === 'espalda' ? CADA_CUANTO_ESPALDA : CADA_CUANTO));
       }
     }
   }

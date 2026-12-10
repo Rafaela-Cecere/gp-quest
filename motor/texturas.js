@@ -2,7 +2,7 @@
 // Los PNG originales son grandes (por ejemplo 400×850): se recortan los bordes transparentes
 // y se achican con buena calidad, así en pantalla quedan nítidos y ocupan poca memoria.
 
-import { cargarImagen } from './colision.js?v=20261209103747';
+import { cargarImagen } from './colision.js?v=20261210024251';
 
 // alto: alto final en píxeles del mundo (0 = tamaño original, sin recortar).
 export function claveTextura(ruta, alto) {
