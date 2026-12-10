@@ -8,8 +8,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/3D/Rafaela-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/3D/Rafaela-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Rafaela-Cecere.png",
-    "x": 6759,
-    "y": 5937,
+    "x": 7670,
+    "y": 4314,
     "frase": "Qué bárbaro...",
     "dialogos": [
       {
@@ -68,8 +68,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/3D/Pelado-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/3D/Pelado-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Pablo-Ivaldi.png",
-    "x": 7523,
-    "y": 3561,
+    "x": 6817,
+    "y": 5914,
     "frase": "Qué te iba a decir...",
     "dialogos": [
       {
@@ -100,8 +100,8 @@
     "alto": 100,
     "noCuenta": true,
     "retrato": "Insumos/Splash-Personajes/Animales/Polo.png",
-    "x": 6812,
-    "y": 3462,
+    "x": 6998,
+    "y": 3393,
     "frase": "¡Guau!",
     "dialogos": [
       {
@@ -124,8 +124,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/3D/Juan-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/3D/Juan-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Juan-Delgado.png",
-    "x": 7067,
-    "y": 3970,
+    "x": 7051,
+    "y": 3972,
     "frase": "¡Ora ora ora!",
     "dialogos": [
       {
@@ -208,8 +208,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/3D/Gabriel-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/3D/Gabriel-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Gabriel-Cabrera.png",
-    "x": 5781,
-    "y": 3341,
+    "x": 5641,
+    "y": 3420,
     "frase": "No, no crío ovejas...",
     "dialogos": [
       {
@@ -238,8 +238,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/3D/Pablo-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/3D/Pablo-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Pablo-Martinez.png",
-    "x": 6669,
-    "y": 3461,
+    "x": 6839,
+    "y": 3392,
     "frase": "Ay, la espalda...",
     "dialogos": [
       {
@@ -473,8 +473,8 @@
         "id": "christian-intro"
       }
     ],
-    "x": 6583,
-    "y": 2835
+    "x": 6606,
+    "y": 2635
   },
   {
     "id": "diego-miguez",
@@ -542,8 +542,8 @@
         "id": "pollo-intro"
       }
     ],
-    "x": 6444,
-    "y": 2907
+    "x": 6481,
+    "y": 2682
   },
   {
     "id": "federico-lapeyre",
@@ -887,8 +887,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/Direccion-de-obra/Octavio-Russi-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/Direccion-de-obra/Octavio-Russi-Side.png",
     "retrato": "Insumos/Splash-Personajes/Dirección de Obra/Octavio-Russi.png",
-    "x": 7303,
-    "y": 4313
+    "x": 7049,
+    "y": 4435
   },
   {
     "id": "rodrigo-melgar",
@@ -1115,8 +1115,8 @@
         "id": "agustina-intro"
       }
     ],
-    "x": 5916,
-    "y": 2569
+    "x": 5875,
+    "y": 2301
   },
   {
     "id": "angela-d-andrea",
@@ -1327,8 +1327,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Anteproyecto/Victoria-Silva-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Anteproyecto/Victoria-Silva-Side.png",
     "retrato": "Insumos/Splash-Personajes/Anteproyecto/Victoria-Silva.png",
-    "x": 6059,
-    "y": 2568
+    "x": 6020,
+    "y": 2302
   },
   {
     "id": "bruna-do-santos",
@@ -1442,8 +1442,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Direccion-de-obra/Rossana-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Direccion-de-obra/Rossana-Rivero-Side.png",
     "retrato": "Insumos/Splash-Personajes/Dirección de Obra/Rossana-Rivero.png",
-    "x": 7457,
-    "y": 4312
+    "x": 7210,
+    "y": 4400
   },
   {
     "id": "cecilia-pelegrinetti",
@@ -1828,8 +1828,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Comunicación-Visual/Jimea-Abascal-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Comunicación-Visual/Jimea-Abascal-Side.png",
     "retrato": "Insumos/Splash-Personajes/Comunicación Visual/Jimea-Abascal.png",
-    "x": 6583,
-    "y": 2178
+    "x": 6565,
+    "y": 1890
   },
   {
     "id": "valentina-ordoqui",
@@ -1982,8 +1982,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Fernanda-López-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Fernanda-López-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Fernanda-López.png",
-    "x": 5418,
-    "y": 2838
+    "x": 5217,
+    "y": 2905
   },
   {
     "id": "micaela-de-poi",
@@ -2004,8 +2004,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Micaela-de-Poi-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Micaela-de-Poi-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Micaela-de-Poi.png",
-    "x": 6450,
-    "y": 2143
+    "x": 6427,
+    "y": 1853
   },
   {
     "id": "stephanie-vinas",
@@ -2026,8 +2026,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Stephanie-Viñas-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Stephanie-Viñas-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Stephanie-Viñas.png",
-    "x": 6628,
-    "y": 6567
+    "x": 5876,
+    "y": 2859
   },
   {
     "id": "viviana-coronel",
@@ -2048,8 +2048,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Viviana-Coronel-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Viviana-Coronel-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Viviana-Coronel.png",
-    "x": 6786,
-    "y": 6612
+    "x": 6035,
+    "y": 2849
   },
   {
     "id": "mercedes-rivero",
@@ -2092,7 +2092,7 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Marcela-Waldeck-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Marcela-Waldeck-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Marcela-Waldeck.png",
-    "x": 5285,
-    "y": 2837
+    "x": 5397,
+    "y": 2903
   }
 ]
