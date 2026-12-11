@@ -82,7 +82,7 @@
         ]
       },
       "equipo": {
-        "texto": "A veces son un poco ruidosos, ¡pero creo que somos el equipo con más resiliencia y buena onda! Eso sí, a veces no somos los más puntuales...",
+        "texto": "A veces son un poco ruidosos, ¡pero creo que somos el equipo con más buena onda! Eso sí, a veces no somos los más puntuales...",
         "opciones": [
           {
             "texto": "¿Dónde es la oficina de 3D?",
@@ -430,7 +430,7 @@
         "siguiente": "desafio"
       },
       "tranquilo": {
-        "texto": "Tranquilo, cualquier duda, preguntame. O al Rodri, que sabe todo. O más bien le pregunta a Claudia...",
+        "texto": "Tranquilo, cualquier duda, preguntame. O al Rodri, que sabe todo. O más bien le pregunta a la IA...",
         "siguiente": "desafio"
       },
       "desafio": {
@@ -492,10 +492,10 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "Hola. Antes de que preguntes: sí, ya le pregunté a Claudia. Y sí, tenía razón. Como siempre.",
+        "texto": "Hola. Antes de que preguntes: sí, ya le pregunté a la IA. Y sí, tenía razón. Como siempre.",
         "opciones": [
           {
-            "texto": "¿Quién es Claudia?",
+            "texto": "¿A la IA?",
             "ir": "pregunta"
           },
           {
@@ -505,7 +505,7 @@
         ]
       },
       "pregunta": {
-        "texto": "La IA a la que le pregunto de todo. Soy Rodrigo, bienvenido.",
+        "texto": "Sí. Intento siempre estar al día con los avances tecnológicos. Y de paso me viene bien para preguntarle de todo. Soy Rodri, bienvenido.",
         "siguiente": "desafio"
       },
       "fundador": {
@@ -1075,15 +1075,10 @@
         ]
       },
       "polvo": {
-        "texto": "Les saco el polvo a las computadoras. Hace poco hubo que mover un montón de máquinas de lugar, y salieron con más tierra que una obra.",
-        "siguiente": "oferta"
+        "texto": "Les saco el polvo a las computadoras. Hace poco hubo que mover un montón de máquinas de lugar, y salieron con más tierra que una obra."
       },
       "ruido-fuerte": {
-        "texto": "¡Sí, perdón! Pero deja las compus como nuevas. Si la tuya hace mucho ruido de ventilador, es polvo: avisame y te la limpio.",
-        "siguiente": "oferta"
-      },
-      "oferta": {
-        "texto": "¿Querés que te sople algo a vos? ¡Es broma! ...Salvo que tengas una compu con polvo, eh."
+        "texto": "¡Sí, perdón! Pero deja las compus como nuevas. Si la tuya hace mucho ruido de ventilador, es polvo: avisame y te la limpio."
       }
     }
   },
@@ -1564,7 +1559,7 @@
         "siguiente": "fin"
       },
       "hermano": {
-        "texto": "¡Sí! Es mi hermano menor, también es jefe de proyecto. Él es el tranquilo de la familia, se porta mucho mejor que yo. ¡Pero el divertido soy yo, eh!",
+        "texto": "¡Sí! Es mi hermano menor, también es jefe de proyecto. Él es más tranqui, se porta mejor que yo. ¡Pero el divertido soy yo, eh!",
         "opciones": [
           {
             "texto": "¿Y cómo son los de 3D?",
@@ -1662,7 +1657,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Venís por un recreo? Yo siempre estoy dispuesta. ¿Viste alguna peli buena últimamente?"
+        "texto": "¡Hola de nuevo! ¿Venís por un recreo? ¡Tambien podes ir al patio a conocer más gente de AP!"
       }
     }
   },
@@ -2047,7 +2042,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "Hola de nuevo. Sí, sí... Pancho anda por acá cerca."
+        "texto": "Hola de nuevo. Algunos de anteproyecto están en el patio por si queres conocerlos."
       }
     }
   },
@@ -2142,7 +2137,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola, hola! Soy Trilce, de Anteproyecto. Entré hace poco, ¡así que me encanta conocer gente nueva!",
+        "texto": "¡Hola, hola! Soy Trilce, de Anteproyecto. Entré hace poco, ¡así que estamos en la misma!",
         "opciones": [
           {
             "texto": "¡Qué lindos lentes!",
@@ -2155,7 +2150,7 @@
         ]
       },
       "lentes": {
-        "texto": "¡Ay, muchas gracias! ¿Sos de 3D? ¡Qué bueno!",
+        "texto": "¡Ay, muchas gracias! ¿Sos de 3D? ¡Qué bueno! ",
         "siguiente": "fotos"
       },
       "fotos": {
@@ -2470,7 +2465,7 @@
         "siguiente": "arquitectura"
       },
       "diegoNo": {
-        "texto": "Sí, mi hermano mayor, Diego. También es jefe. Lo vas a reconocer enseguida: es el que se escucha desde lejos. Yo soy el que se porta bien.",
+        "texto": "Sí, mi hermano mayor, Diego. También es jefe de proyecto. Lo vas a reconocer enseguida: es el que se escucha desde lejos. Yo soy más tranqui.",
         "siguiente": "arquitectura"
       },
       "arquitectura": {
@@ -2621,7 +2616,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Ya conociste a todo el equipo de Master Plan? Todavía estás a tiempo antes de la fiesta."
+        "texto": "¡Hola de nuevo! ¿Ya conociste a todo el equipo de Master Plan? Todavía estás a tiempo antes de la fiesta, tal vez algunos están en el patio."
       }
     }
   },
@@ -3825,7 +3820,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Buenas de nuevo! ¿Cómo va esa fiesta? ¡Vamo arriba!"
+        "texto": "¡Buenas de nuevo! ¿Cómo va ese primer día? ¡Vamo arriba!"
       }
     }
   },
@@ -3941,7 +3936,28 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Lucía, de Comunicación Visual. ¡Bienvenido a GP!"
+        "texto": "¡Hola! Soy Lucía, de Comunicación Visual. ¿Ya conociste a alguna de las chicas?",
+        "opciones": [
+          {
+            "texto": "¡Sí, a algunas!",
+            "ir": "si"
+          },
+          {
+            "texto": "Todavía no...",
+            "ir": "no"
+          }
+        ]
+      },
+      "si": {
+        "texto": "¡Qué bueno! Es re divertido trabajar en nuestra área.",
+        "siguiente": "nervios"
+      },
+      "no": {
+        "texto": "¡Ya las vas a conocer! Es re divertido trabajar en nuestra área.",
+        "siguiente": "nervios"
+      },
+      "nervios": {
+        "texto": "Es normal tener nervios en tu primer día. Pero como dice Vale: \"acá nadie va a morir\". Así que... ¡vamo arriba!"
       }
     }
   },
@@ -3949,7 +3965,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hola de nuevo! ¿Cómo van esos nervios? Acordate: acá nadie va a morir. ¡Vamo arriba!"
       }
     }
   },
@@ -3957,7 +3973,27 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Sofía, de Comunicación Visual. ¡Bienvenido a GP!"
+        "texto": "¡Hola! Soy Sofía, de Comunicación Visual. Perdón por el ruido... las chicas están volviendo a gritar GAGAGA.",
+        "siguiente": "normal"
+      },
+      "normal": {
+        "texto": "No les hagas caso, es muy normal en esta área.",
+        "opciones": [
+          {
+            "texto": "¿Qué significa GAGAGA?",
+            "ir": "significa"
+          },
+          {
+            "texto": "¡GAGAGA!",
+            "ir": "contagio"
+          }
+        ]
+      },
+      "significa": {
+        "texto": "Chiste interno, ¡en la fiesta te cuento!"
+      },
+      "contagio": {
+        "texto": "¡Ay, no! Ya te contagiaron."
       }
     }
   },
@@ -3965,7 +4001,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hola! Si escuchás un GAGAGA, tranqui... acá es normal."
       }
     }
   },
@@ -3973,7 +4009,27 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Maite, de Comunicación Visual. ¡Bienvenido a GP!"
+        "texto": "¡Hola! Soy Maite, de Comunicación Visual. ¡Felicitaciones por entrar!",
+        "siguiente": "spoiler"
+      },
+      "spoiler": {
+        "texto": "Y spoiler alert: la fiesta de este año va a estar buenísima. Esperá con ansias los videos y las sorpresas, que se hacen casi todos los años... ¡y siempre están geniales!",
+        "opciones": [
+          {
+            "texto": "¿Qué sorpresas?",
+            "ir": "sorpresas"
+          },
+          {
+            "texto": "¡Qué ganas!",
+            "ir": "ganas"
+          }
+        ]
+      },
+      "sorpresas": {
+        "texto": "¡Spoiler! No te puedo decir nada... vas a tener que esperar a la fiesta."
+      },
+      "ganas": {
+        "texto": "¡Va a estar buenísima, ya vas a ver!"
       }
     }
   },
@@ -3981,7 +4037,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hola! Spoiler alert: ya falta poco para la fiesta... ¡y para los videos!"
       }
     }
   },
@@ -3989,7 +4045,50 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Milagros, de Comunicación Visual. ¡Bienvenido a GP!"
+        "texto": "¡Hola! Soy Milagros. Perdón el lío, estoy preparando la sala para una reunión. En GP hay un montón de reuniones, todo el tiempo.",
+        "opciones": [
+          {
+            "texto": "¿En qué área estás?",
+            "ir": "area"
+          },
+          {
+            "texto": "¿Tantas reuniones hay?",
+            "ir": "reuniones"
+          },
+          {
+            "texto": "¡Un gusto, Milagros!",
+            "ir": "fin"
+          }
+        ]
+      },
+      "area": {
+        "texto": "Estoy en Comunicación Visual, con las chicas. Si escuchás gritos de GAGAGA, somos nosotras.",
+        "opciones": [
+          {
+            "texto": "¿Tantas reuniones hay?",
+            "ir": "reuniones"
+          },
+          {
+            "texto": "¡Un gusto, Milagros!",
+            "ir": "fin"
+          }
+        ]
+      },
+      "reuniones": {
+        "texto": "¡Muchísimas! Apenas termina una, ya hay que preparar la sala para la siguiente. Ya te vas a acostumbrar.",
+        "opciones": [
+          {
+            "texto": "¿En qué área estás?",
+            "ir": "area"
+          },
+          {
+            "texto": "¡Un gusto, Milagros!",
+            "ir": "fin"
+          }
+        ]
+      },
+      "fin": {
+        "texto": "¡El gusto es mío! Te dejo, que en cualquier momento empieza la reunión. ¡Nos vemos en la fiesta!"
       }
     }
   },
@@ -3997,7 +4096,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hola de nuevo! Sigo con la sala... ya terminó una reunión y empieza otra."
       }
     }
   },
@@ -4005,7 +4104,36 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Jimena, de Comunicación Visual. ¡Bienvenido a GP!"
+        "texto": "¡Hola! Soy Jimena, de Comunicación Visual. ¡Somos re divertidos! En Halloween nos disfrazamos, y a veces la fiesta de fin de año tiene temática.",
+        "opciones": [
+          {
+            "texto": "¿Y este año hay temática?",
+            "ir": "disfraz"
+          },
+          {
+            "texto": "¡Qué divertido!",
+            "ir": "disfraz"
+          }
+        ]
+      },
+      "disfraz": {
+        "texto": "Este año no hay temática, pero si precisás ideas para disfraces, pasate por Comunica. ¡Un año me disfracé de pastel!",
+        "opciones": [
+          {
+            "texto": "¿De pastel? ¡Quiero ver fotos!",
+            "ir": "fotos"
+          },
+          {
+            "texto": "¡Me paso seguro!",
+            "ir": "paso"
+          }
+        ]
+      },
+      "fotos": {
+        "texto": "¡Algún día te las muestro! Ese año hasta hubo competencia, pero estuvo arreglada porque no gané, obviamente..."
+      },
+      "paso": {
+        "texto": "¡Te espero! En Comunica siempre hay ideas."
       }
     }
   },
@@ -4013,7 +4141,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hola! ¿Ya pensaste un disfraz para el próximo Halloween? Pasate por Comunica."
       }
     }
   },
@@ -4021,7 +4149,23 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Valentina, de Comunicación Visual. ¡Bienvenido a GP!"
+        "texto": "¡Hola! Soy Valentina, jefa del equipo de Comunicación Visual. ¿Cómo va tu primer día?",
+        "opciones": [
+          {
+            "texto": "¡Con muchos nervios!",
+            "ir": "nervios"
+          },
+          {
+            "texto": "¡Todo bien, por ahora!",
+            "ir": "bien"
+          }
+        ]
+      },
+      "nervios": {
+        "texto": "No te preocupes, que acá nadie va a morir. ¡Bienvenido!"
+      },
+      "bien": {
+        "texto": "¡Bien ahí, esa es la actitud! Total, acá nadie se va a morir. ¡Bienvenido!"
       }
     }
   },
@@ -4029,7 +4173,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hola de nuevo! ¿Todo bien? Acordate: acá nadie va a morir."
       }
     }
   },
@@ -4098,7 +4242,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Analía, pero me dicen Ani. Estoy viendo si hay algo para merendar... ¿Hay harinas?",
+        "texto": "¡Hola! Soy Analía, pero me dicen Ani. Estoy viendo si hay algo para merendar... ¿Habrá harinas?",
         "opciones": [
           {
             "texto": "¡Sí, hay!",
@@ -4122,7 +4266,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! ¿Y? ¿Hay harinas? Si no, coquita común y listo."
+        "texto": "¡Hola! Nada como una coquita común para levantar la tarde."
       }
     }
   },
@@ -4130,7 +4274,20 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Fabiana, de Gestión de Proyectos. ¡Bienvenido a GP!"
+        "texto": "¡Hola! Soy Fabiana, de Gestión de Proyectos. Ay... te veo medio sin energía. ¡Te falta gym!",
+        "opciones": [
+          {
+            "texto": "¿Tanto se nota?",
+            "ir": "gym"
+          },
+          {
+            "texto": "¡Pero si recién empieza el día!",
+            "ir": "gym"
+          }
+        ]
+      },
+      "gym": {
+        "texto": "Mirá, justo estaba viendo unas mancuernas que venden en Zara Home... ¡preciosas! Ojalá ese fuera el regalo de fin de año..."
       }
     }
   },
@@ -4138,7 +4295,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hola! ¿Ya fuiste al gym? Yo sigo pensando en esas mancuernas de Zara Home..."
       }
     }
   },
@@ -4146,23 +4303,23 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Lucía, pero decime Lu. Hace poco asumí como PMO de Anteproyecto, así que nos vamos a ver seguido.",
+        "texto": "¡Hola! Soy Lucía, pero decime Lu. Soy parte del equipo de PMO, un gusto.",
         "opciones": [
           {
             "texto": "¿Los PMO andan mucho por todos lados?",
             "ir": "andan"
           },
           {
-            "texto": "¿Y no se quedan más en su oficina?",
+            "texto": "¿Y que haces por anteproyecto?",
             "ir": "oficina"
           }
         ]
       },
       "andan": {
-        "texto": "¡100%! Todo el día de acá para allá: reuniones, planillas, obras... Ya me vas a ver pasar."
+        "texto": "¡Si, y siempre al 100%! Todo el día de acá para allá: reuniones, planillas, obras... Ya me vas a ver pasar."
       },
       "oficina": {
-        "texto": "¿En la oficina? ¡Para nada! Estamos 100% en todos lados, todo el día con mil cosas."
+        "texto": "Ah si, hace poco asumí como PMO de Anteproyecto, así que nos vamos a ver seguido. Estamos en todos lados, todo el día con mil cosas. ¡Al 100%!"
       }
     }
   },
@@ -4205,10 +4362,27 @@
     "nodos": {
       "hola": {
         "texto": "¡Hola! Soy Micaela, pero decime Mica. Perdón, estoy ocupada explicándole a una compañera cómo son las cosas en Yankilandia...",
-        "siguiente": "fiesta"
+        "opciones": [
+          {
+            "texto": "¿Yankilandia?",
+            "ir": "yanki"
+          },
+          {
+            "texto": "¡Contame a mí también!",
+            "ir": "contame"
+          }
+        ]
       },
       "fiesta": {
         "texto": "En la fiesta seguimos charlando, ¿dale? ¡Bienvenido!"
+      },
+      "yanki": {
+        "texto": "¡Sí, Estados Unidos! Allá las cosas son tooodo distintas... pero es una charla larga.",
+        "siguiente": "fiesta"
+      },
+      "contame": {
+        "texto": "¡Dale! Pero es largo, eh...",
+        "siguiente": "fiesta"
       }
     }
   },
@@ -4309,7 +4483,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! ¿Seguro que no querés fruta? Y acordate: siempre triunfando."
+        "texto": "¡Hola! ¿Seguro que no querés fruta? "
       }
     }
   },
@@ -4342,6 +4516,150 @@
     "nodos": {
       "hola": {
         "texto": "¡Hola de nuevo! ¿Cómo va? Yo bien: un día menos para la jubilación."
+      }
+    }
+  },
+  "macarena-vidal-intro": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! Soy Macarena, de Desarrollo de Negocios. Cualquier cosa que precises, avisame a mí: yo lo soluciono. ¡No me ven venir!",
+        "opciones": [
+          {
+            "texto": "Que increible, una muy útil y buena habilidad.",
+            "ir": "venir"
+          },
+          {
+            "texto": "¡Gracias, Macarena!",
+            "ir": "gracias"
+          }
+        ]
+      },
+      "venir": {
+        "texto": "Tal cual, es que soy prócer."
+      },
+      "gracias": {
+        "texto": "¡De nada! Ya sabés dónde encontrarme."
+      }
+    }
+  },
+  "macarena-vidal-otra-vez": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! ¿Precisás algo? Avisame, que yo lo soluciono. No me ven venir."
+      }
+    }
+  },
+  "santiago-perez-intro": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! Soy Santiago, de Desarrollo de Negocios. ¡Felicidades por entrar al equipo!",
+        "siguiente": "romper"
+      },
+      "romper": {
+        "texto": "Acá la vas a romper: te vas a rodear de gente que ya la vivió y vas a ganar tremenda experiencia. ¡Nos vemos en la fiesta!",
+        "opciones": [
+          {
+            "texto": "¡Gracias, Santiago!",
+            "ir": "gracias"
+          },
+          {
+            "texto": "¡Ojalá!",
+            "ir": "ojala"
+          }
+        ]
+      },
+      "gracias": {
+        "texto": "¡De nada! Aprovechá y preguntá todo."
+      },
+      "ojala": {
+        "texto": "¡Seguro que sí! Vas a aprender un montón."
+      }
+    }
+  },
+  "santiago-perez-otra-vez": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! Ya sabés: rodeate de los que ya la vivieron y la vas a romper."
+      }
+    }
+  },
+  "victoria-posada-intro": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! Soy Victoria, de Desarrollo de Negocios. Si tenés alguna duda sobre cualquier cosa, preguntame.",
+        "opciones": [
+          {
+            "texto": "¡Me encanta tu ropa!",
+            "ir": "ropa"
+          },
+          {
+            "texto": "¡Gracias, Victoria!"
+          }
+        ]
+      },
+      "ropa": {
+        "texto": "¡Gracias! La compré en Dinamarca. Me encanta viajar... Cuando quieras, te tiro unos tips bien top para viajar."
+      }
+    }
+  },
+  "victoria-posada-otra-vez": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! ¿Ya planeaste tu próximo viaje? Pedime unos tips bien top."
+      }
+    }
+  },
+  "daihana-sosa-intro": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola! Soy Daihana, pero decime Dai. Trabajo con Jeny en el equipo de limpieza. ...Ay, ¿sabías que tenés una araña en el hombro?",
+        "opciones": [
+          {
+            "texto": "¡¡¡AAAAH!!! ¡¿DÓNDE?!",
+            "ir": "panico"
+          },
+          {
+            "texto": "¡Sacámela, por favor!",
+            "ir": "sacar"
+          }
+        ]
+      },
+      "panico": {
+        "texto": "Tranqui, tranqui... *la agarra con la mano* Mirá qué linda. Siempre quise tener una de mascota."
+      },
+      "sacar": {
+        "texto": "Ya está, ya está. *la agarra con la mano* ¡Qué linda! Siempre quise tener una de mascota."
+      }
+    }
+  },
+  "daihana-sosa-otra-vez": {
+    "inicio": "hola",
+    "nodos": {
+      "hola": {
+        "texto": "¡Hola de nuevo! Che, ¿vos sos de Peñarol? Yo soy re fanática.",
+        "opciones": [
+          {
+            "texto": "¡Sí, obvio!",
+            "ir": "si"
+          },
+          {
+            "texto": "No...",
+            "ir": "no"
+          }
+        ]
+      },
+      "si": {
+        "texto": "¡Esa! Ya me caíste bien."
+      },
+      "no": {
+        "texto": "Bueno... igual te perdono. Por ahora."
       }
     }
   }

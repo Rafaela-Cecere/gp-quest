@@ -3,10 +3,10 @@
 // Tocar la pantalla (o una tecla) adelanta al siguiente texto. "Saltar" la termina.
 // Se configura en datos/mundo.json → "intro".
 
-import { esVideo } from './datos.js?v=20261211003538';
+import { esVideo } from './datos.js?v=20261211014432';
 
-const MS_POR_LETRA = 47;   // cuánto tiempo queda cada texto según su largo
-const MS_MINIMO = 2310;
+const MS_POR_LETRA = 62;   // cuánto tiempo queda cada texto según su largo (tocar adelanta)
+const MS_MINIMO = 3000;
 const FUNDIDO = 700;       // tiene que coincidir con la transición de .intro-* en estilos.css
 
 const pausa = ms => new Promise(r => setTimeout(r, ms));

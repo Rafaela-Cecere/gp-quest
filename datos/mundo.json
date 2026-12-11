@@ -183,8 +183,8 @@
       "Insumos/Personaje-Principal/MC-Back.png"
     ],
     "inicio": {
-      "x": 6684,
-      "y": 8011
+      "x": 6723,
+      "y": 7077
     },
     "mirandoAlInicio": "espalda",
     "sonidoPasos": "Insumos/Sonidos/Step.wav",

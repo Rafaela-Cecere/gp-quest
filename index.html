@@ -10,11 +10,11 @@
   <link rel="manifest" href="manifest.json">
   <title>Pixel GP</title>
   <!-- Lo que muestran WhatsApp, Slack, etc. al pegar el link (la imagen la arma herramientas/portada-link.ps1). -->
-  <meta name="description" content="Tu primer día en Gómez Platero es justo el día de la fiesta. ¿Te encontrás en el juego?">
+  <meta name="description" content="Hoy es tu primer día en Gómez Platero. La fiesta es esta noche. ¿Llegás a conocer a todos antes de que empiece? ¡La previa empieza ahora!">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rafaela-cecere.github.io/pixel-gp/">
   <meta property="og:title" content="Pixel GP">
-  <meta property="og:description" content="Tu primer día en Gómez Platero es justo el día de la fiesta. ¿Te encontrás en el juego?">
+  <meta property="og:description" content="Hoy es tu primer día en Gómez Platero. La fiesta es esta noche. ¿Llegás a conocer a todos antes de que empiece? ¡La previa empieza ahora!">
   <meta property="og:image" content="https://rafaela-cecere.github.io/pixel-gp/portada-link.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,14 +24,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
   <!-- Solo los números, de otra fuente pixel: en Pixelify el 2 y el 5 parecen una S. -->
   <link href="https://fonts.googleapis.com/css2?family=Tiny5&display=swap&text=0123456789" rel="stylesheet">
-  <link rel="stylesheet" href="motor/estilos.css?v=20261211003538">
+  <link rel="stylesheet" href="motor/estilos.css?v=20261211014432">
 </head>
 <body>
   <div id="juego"></div>
   <script>
     // Si este index.html quedo viejo en el cache del celular, se recarga con la version nueva.
     (function () {
-      var esta = '20261211003538';
+      var esta = '20261211014432';
       fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.text() : esta; })
         .then(function (nueva) {
@@ -45,7 +45,7 @@
         .catch(function () {});
     })();
   </script>
-  <script src="motor/lib/phaser.min.js?v=20261211003538"></script>
-  <script type="module" src="motor/main.js?v=20261211003538"></script>
+  <script src="motor/lib/phaser.min.js?v=20261211014432"></script>
+  <script type="module" src="motor/main.js?v=20261211014432"></script>
 </body>
 </html>

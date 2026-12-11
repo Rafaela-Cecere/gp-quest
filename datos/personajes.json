@@ -8,8 +8,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/3D/Rafaela-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/3D/Rafaela-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Rafaela-Cecere.png",
-    "x": 7670,
-    "y": 4314,
+    "x": 7682,
+    "y": 4160,
     "frase": "Qué bárbaro...",
     "dialogos": [
       {
@@ -68,8 +68,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/3D/Pelado-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/3D/Pelado-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Pablo-Ivaldi.png",
-    "x": 6817,
-    "y": 5914,
+    "x": 7135,
+    "y": 6228,
     "frase": "Qué te iba a decir...",
     "dialogos": [
       {
@@ -154,8 +154,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/3D/Rodrigo-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/3D/Rodrigo-Side.png",
     "retrato": "Insumos/Splash-Personajes/3D/Rodrigo-Figueredo.png",
-    "x": 6881,
-    "y": 3969,
+    "x": 6926,
+    "y": 3975,
     "frase": "Recomendado.",
     "dialogos": [
       {
@@ -285,8 +285,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Otros/Jeny-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Otros/Jeny-Side.png",
     "retrato": "Insumos/Splash-Personajes/Otros/Jeny.png",
-    "x": 7761,
-    "y": 4690,
+    "x": 6315,
+    "y": 3253,
     "frase": "¿Ya viste Guerreras K-Pop?",
     "dialogos": [
       {
@@ -364,8 +364,8 @@
     "spriteEspalda": "Insumos/NPC/HOMBRES/Gestion-de-Talento/Franco-Paladino-Back.png",
     "spriteLado": "Insumos/NPC/HOMBRES/Gestion-de-Talento/Franco-Paladino-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Talento/Franco-Paladino.png",
-    "x": 6548,
-    "y": 6883,
+    "x": 6600,
+    "y": 6565,
     "frase": "Hoy no llueve. Seguro.",
     "dialogos": [
       {
@@ -519,8 +519,8 @@
         "id": "facundo-calvo-intro"
       }
     ],
-    "x": 2660,
-    "y": 3293
+    "x": 2744,
+    "y": 2978
   },
   {
     "id": "facundo-irazusta",
@@ -588,8 +588,8 @@
         "id": "felipe-intro"
       }
     ],
-    "x": 2475,
-    "y": 3293
+    "x": 2568,
+    "y": 2970
   },
   {
     "id": "francisco-nunez",
@@ -888,7 +888,7 @@
     "spriteLado": "Insumos/NPC/HOMBRES/Direccion-de-obra/Octavio-Russi-Side.png",
     "retrato": "Insumos/Splash-Personajes/Dirección de Obra/Octavio-Russi.png",
     "x": 7049,
-    "y": 4435
+    "y": 4494
   },
   {
     "id": "rodrigo-melgar",
@@ -1161,8 +1161,8 @@
         "id": "daniela-intro"
       }
     ],
-    "x": 3083,
-    "y": 2850
+    "x": 3048,
+    "y": 2601
   },
   {
     "id": "ema-nunez",
@@ -1184,8 +1184,8 @@
         "id": "ema-intro"
       }
     ],
-    "x": 3242,
-    "y": 2854
+    "x": 3213,
+    "y": 2598
   },
   {
     "id": "katia-sei-fong",
@@ -1419,8 +1419,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Direccion-de-obra/Rosalía-López-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Direccion-de-obra/Rosalía-López-Side.png",
     "retrato": "Insumos/Splash-Personajes/Dirección de Obra/Rosalía-López.png",
-    "x": 8073,
-    "y": 5189
+    "x": 7885,
+    "y": 5238
   },
   {
     "id": "rossana-rivero",
@@ -1442,8 +1442,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Direccion-de-obra/Rossana-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Direccion-de-obra/Rossana-Rivero-Side.png",
     "retrato": "Insumos/Splash-Personajes/Dirección de Obra/Rossana-Rivero.png",
-    "x": 7210,
-    "y": 4400
+    "x": 7193,
+    "y": 4457
   },
   {
     "id": "cecilia-pelegrinetti",
@@ -1465,8 +1465,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Direccion-de-obra/Cecilia-Pelegrinetti-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Direccion-de-obra/Cecilia-Pelegrinetti-Side.png",
     "retrato": "Insumos/Splash-Personajes/Dirección de Obra/Cecilia-Pelegrinetti.png",
-    "x": 8242,
-    "y": 5190
+    "x": 8007,
+    "y": 5261
   },
   {
     "id": "cecilia-igorra",
@@ -1488,8 +1488,8 @@
         "id": "cecilia-igorra-intro"
       }
     ],
-    "x": 6886,
-    "y": 7630
+    "x": 6936,
+    "y": 6816
   },
   {
     "id": "cecilia-arraigada",
@@ -1545,8 +1545,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Secretaria/Virginia-Bariani-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Secretaria/Virginia-Bariani-Side.png",
     "retrato": "Insumos/Splash-Personajes/Secretaria/Virginia-Bariani.png",
-    "x": 6231,
-    "y": 6340,
+    "x": 6226,
+    "y": 6406,
     "dialogos": [
       {
         "si": {
@@ -1741,7 +1741,8 @@
     "spriteLado": "Insumos/NPC/MUJERES/Comunicación-Visual/Lucía-Gilard-Side.png",
     "retrato": "Insumos/Splash-Personajes/Comunicación Visual/Lucía-Gilard.png",
     "x": 5134,
-    "y": 1378
+    "y": 1378,
+    "frase": "¡Vamo arriba!"
   },
   {
     "id": "sofia-cardozo",
@@ -1763,7 +1764,8 @@
     "spriteLado": "Insumos/NPC/MUJERES/Comunicación-Visual/Sofía-Cardozo-Side.png",
     "retrato": "Insumos/Splash-Personajes/Comunicación Visual/Sofía-Cardozo.png",
     "x": 5283,
-    "y": 1376
+    "y": 1376,
+    "frase": "¡GAGAGA!"
   },
   {
     "id": "maite-recalde",
@@ -1785,7 +1787,8 @@
     "spriteLado": "Insumos/NPC/MUJERES/Comunicación-Visual/Maite-Recalde-Side.png",
     "retrato": "Insumos/Splash-Personajes/Comunicación Visual/Maite-Recalde.png",
     "x": 4191,
-    "y": 4079
+    "y": 4079,
+    "frase": "Spoiler alert..."
   },
   {
     "id": "milagros-gomez-platero",
@@ -1807,7 +1810,8 @@
     "spriteLado": "Insumos/NPC/MUJERES/Comunicación-Visual/Milagros-Gomez-Platero-Side.png",
     "retrato": "Insumos/Splash-Personajes/Comunicación Visual/Milagros-Gomez-Platero.png",
     "x": 5365,
-    "y": 6664
+    "y": 6664,
+    "frase": "En GP hay reuniones todo el tiempo."
   },
   {
     "id": "jimena-abascal",
@@ -1829,7 +1833,8 @@
     "spriteLado": "Insumos/NPC/MUJERES/Comunicación-Visual/Jimea-Abascal-Side.png",
     "retrato": "Insumos/Splash-Personajes/Comunicación Visual/Jimea-Abascal.png",
     "x": 6565,
-    "y": 1890
+    "y": 1890,
+    "frase": "¡Un año me disfracé de pastel!"
   },
   {
     "id": "valentina-ordoqui",
@@ -1850,8 +1855,9 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Comunicación-Visual/Valentina-Ordoqui-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Comunicación-Visual/Valentina-Ordoqui-Side.png",
     "retrato": "Insumos/Splash-Personajes/Comunicación Visual/Valentina-Ordoqui.png",
-    "x": 3279,
-    "y": 4488
+    "x": 6694,
+    "y": 5911,
+    "frase": "Acá nadie va a morir."
   },
   {
     "id": "maria-risso",
@@ -1872,8 +1878,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/María-Risso-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/María-Risso-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/María-Risso.png",
-    "x": 2992,
-    "y": 4353,
+    "x": 6459,
+    "y": 2242,
     "frase": "Caramba, qué contrariedad."
   },
   {
@@ -1918,8 +1924,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Analía-Sorondo-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Analía-Sorondo-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Analía-Sorondo.png",
-    "x": 3452,
-    "y": 4489,
+    "x": 6827,
+    "y": 5940,
     "frase": "¿Hay harinas?"
   },
   {
@@ -1942,7 +1948,8 @@
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Fabiana-Montes-de-Oca-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Fabiana-Montes-de-Oca.png",
     "x": 6753,
-    "y": 5370
+    "y": 5370,
+    "frase": "¡Te falta gym!"
   },
   {
     "id": "lucia-beceiro",
@@ -2078,8 +2085,8 @@
     "spriteEspalda": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Mercedes-Rivero-Back.png",
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Mercedes-Rivero-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Mercedes-Rivero.png",
-    "x": 8444,
-    "y": 5073,
+    "x": 8147,
+    "y": 5207,
     "frase": "¡Siempre triunfando!"
   },
   {
@@ -2104,5 +2111,97 @@
     "x": 5397,
     "y": 2903,
     "frase": "Un día menos para la jubilación."
+  },
+  {
+    "id": "macarena-vidal",
+    "nombre": "Macarena Vidal",
+    "puesto": "Desarrollo de Negocios",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "macarena-vidal"
+        },
+        "id": "macarena-vidal-otra-vez"
+      },
+      {
+        "id": "macarena-vidal-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Desarrollo-de-Negocios/Macarena-Vidal-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Desarrollo-de-Negocios/Macarena-Vidal-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Desarrollo-de-Negocios/Macarena-Vidal-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Desarrollo de Negocios/Macarena-Vidal.png",
+    "x": 6700,
+    "y": 1826,
+    "frase": "No me ven venir."
+  },
+  {
+    "id": "santiago-perez",
+    "nombre": "Santiago Pérez",
+    "puesto": "Desarrollo de Negocios",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "santiago-perez"
+        },
+        "id": "santiago-perez-otra-vez"
+      },
+      {
+        "id": "santiago-perez-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/HOMBRES/Desarrollo-de-Negocios/Santiago-Pérez-Front.png",
+    "spriteEspalda": "Insumos/NPC/HOMBRES/Desarrollo-de-Negocios/Santiago-Pérez-Back.png",
+    "spriteLado": "Insumos/NPC/HOMBRES/Desarrollo-de-Negocios/Santiago-Pérez-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Desarrollo de Negocios/Santiago-Pérez.png",
+    "x": 4967,
+    "y": 5047,
+    "frase": "¡Acá la vas a romper!"
+  },
+  {
+    "id": "victoria-posada",
+    "nombre": "Victoria Posada",
+    "puesto": "Desarrollo de Negocios",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "victoria-posada"
+        },
+        "id": "victoria-posada-otra-vez"
+      },
+      {
+        "id": "victoria-posada-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Desarrollo-de-Negocios/Victoria-Posada-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Desarrollo-de-Negocios/Victoria-Posada-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Desarrollo-de-Negocios/Victoria-Posada-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Desarrollo de Negocios/Victoria-Posada.png",
+    "x": 6434,
+    "y": 5697,
+    "frase": "Tips bien top para viajar."
+  },
+  {
+    "id": "daihana-sosa",
+    "nombre": "Daihana Sosa",
+    "puesto": "Equipo de limpieza",
+    "frase": "Tenés una araña en el hombro.",
+    "dialogos": [
+      {
+        "si": {
+          "conoce": "daihana-sosa"
+        },
+        "id": "daihana-sosa-otra-vez"
+      },
+      {
+        "id": "daihana-sosa-intro"
+      }
+    ],
+    "sprite": "Insumos/NPC/MUJERES/Otros/Daihana-Front.png",
+    "spriteEspalda": "Insumos/NPC/MUJERES/Otros/Daihana-Back.png",
+    "spriteLado": "Insumos/NPC/MUJERES/Otros/Daihana-Side.png",
+    "retrato": "Insumos/Splash-Personajes/Otros/Dihana-Sosa.png",
+    "x": 6467,
+    "y": 3286
   }
 ]
