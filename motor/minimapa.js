@@ -56,7 +56,14 @@ export class Minimapa {
     this.boton.addEventListener('click', () => this.abrir());
     this.el.querySelector('.minimapa-cerrar').addEventListener('click', () => this.cerrar());
     // Tocar afuera del mapa (en lo oscuro) también lo cierra.
-    this.el.addEventListener('click', e => { if (e.target === this.el && this.abierto) this.cerrar(); });
+    // Con pointerdown/pointerup y no "click": en algunos celulares (iPhone) el click no llega a un
+    // fondo que no es un botón. Tiene que empezar y terminar en lo oscuro (no al soltar un pellizco).
+    let tocoAfuera = false;
+    this.el.addEventListener('pointerdown', e => { tocoAfuera = e.target === this.el; });
+    this.el.addEventListener('pointerup', e => {
+      if (tocoAfuera && e.target === this.el && this.abierto) this.cerrar();
+      tocoAfuera = false;
+    });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && this.abierto) this.cerrar(); });
   }
 

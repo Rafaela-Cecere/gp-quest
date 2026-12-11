@@ -1215,3 +1215,34 @@ button {
   transition: opacity 0.6s ease;
 }
 .festejo.se-puede-cerrar .festejo-ayuda { opacity: 0.85; }
+
+/* ---- Diálogos y desafíos: nunca hay scroll. El cuadro crece lo que haga falta (el alto del texto
+   se reserva entero antes de escribirlo) y, si igual no entra en la pantalla, pasa a "compacto". ---- */
+.dialogo-texto,
+.desafio .dialogo-texto { height: auto; min-height: calc(var(--dialogo-lineas) * 1.35em); max-height: none; overflow: visible; }
+.desafio .dialogo-texto { min-height: calc(2 * 1.35em); }
+.dialogo-opciones,
+.desafio .dialogo-opciones { height: auto; min-height: calc(2 * var(--opcion-alto) + 8px); overflow: visible; }
+.dialogo-opcion { padding-top: 6px; padding-bottom: 6px; line-height: 1.2; }
+.dialogo.compacto,
+.desafio.compacto { --dialogo-letra: 14px; --opcion-letra: 13.5px; --opcion-alto: 32px; --dialogo-lineas: 2; }
+.compacto .dialogo-caja { padding-top: 16px; padding-bottom: 8px; }
+.compacto .dialogo-opciones { gap: 5px; margin-top: 8px; }
+.compacto .dialogo-opcion { padding-top: 4px; padding-bottom: 4px; }
+
+/* Celular en vertical: los avisos (como el objetivo del principio) más anchos y bajitos, en vez de
+   una columna angosta de muchos renglones. */
+@media (orientation: portrait) and (max-width: 640px) {
+  .aviso {
+    top: 64px;
+    width: calc(100vw - 16px);
+    max-width: none;
+    padding: 6px 12px;
+    font-size: 15px;
+    line-height: 1.25;
+    border-radius: 14px;
+  }
+}
+
+/* Lo oscuro alrededor del mapa se toca para cerrarlo (en iPhone también ayuda a que reciba el toque). */
+.minimapa { cursor: pointer; }

@@ -2,21 +2,21 @@
 // Todas las posiciones están en píxeles de la imagen del mapa (assets exportados a escala x2).
 // La posición de personajes y objetos es la de su base (los pies).
 
-import { CELDA } from './colision.js?v=20261211030310';
-import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261211030310';
-import { Controles } from './controles.js?v=20261211030310';
-import { Dialogo } from './dialogo.js?v=20261211030310';
-import { Interfaz } from './interfaz.js?v=20261211030310';
-import { Estado } from './estado.js?v=20261211030310';
-import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261211030310';
-import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, crearAgua, profundidad } from './mundo-vista.js?v=20261211030310';
-import { claveTextura, registrarLienzos, prepararImagen } from './texturas.js?v=20261211030310';
-import { Trafico } from './trafico.js?v=20261211030310';
-import { Desafio, precargarDesafio } from './desafio.js?v=20261211030310';
-import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261211030310';
-import { PingPong, precargarPingPong } from './ping-pong.js?v=20261211030310';
-import { Poses } from './poses.js?v=20261211030310';
-import { Minimapa } from './minimapa.js?v=20261211030310';
+import { CELDA } from './colision.js?v=20261211032228';
+import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261211032228';
+import { Controles } from './controles.js?v=20261211032228';
+import { Dialogo } from './dialogo.js?v=20261211032228';
+import { Interfaz } from './interfaz.js?v=20261211032228';
+import { Estado } from './estado.js?v=20261211032228';
+import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261211032228';
+import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, crearAgua, profundidad } from './mundo-vista.js?v=20261211032228';
+import { claveTextura, registrarLienzos, prepararImagen } from './texturas.js?v=20261211032228';
+import { Trafico } from './trafico.js?v=20261211032228';
+import { Desafio, precargarDesafio } from './desafio.js?v=20261211032228';
+import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261211032228';
+import { PingPong, precargarPingPong } from './ping-pong.js?v=20261211032228';
+import { Poses } from './poses.js?v=20261211032228';
+import { Minimapa } from './minimapa.js?v=20261211032228';
 
 const PIES = { ancho: 56, alto: 24 }; // caja de colisión en los pies de cada personaje
 const ALTO_BASE_SOLIDA = 40;          // alto de la parte que choca en los objetos sólidos
@@ -183,7 +183,7 @@ export class EscenaMundo extends Phaser.Scene {
           await this.minimapa.tutorial();
           this.estado.activarFlag('tutorial-mapa');
         }
-        this.time.delayedCall(700, () => this.interfaz.mostrarAviso(`Objetivo: ${this.mundo.objetivo.titulo}`, 4.6));
+        this.time.delayedCall(700, () => this.interfaz.mostrarAviso(`Objetivo: ${this.mundo.objetivo.titulo}`, 8));
       });
     }
     // Ya está todo armado: se puede sacar la pantalla de carga.

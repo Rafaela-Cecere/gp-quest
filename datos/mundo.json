@@ -699,7 +699,7 @@
           ]
         }
       ],
-      "textoPerder": "Lamento decirte que esta es la segunda respuesta incorrecta. Andá buscando otro trabajo... y de paso buscame uno a mí, porque me van a despedir por contratarte.",
+      "textoPerder": "Lamento decirte que tuviste demasiadas respuestas incorrectas. Andá buscando otro trabajo... y de paso buscame uno a mí, porque me van a despedir por contratarte.",
       "textoGanar": "Yo sabía que no me equivocaba con vos. ¡Si tan solo me hubieras dicho que en vez de un capitel hacías una pérgola, te presentaba a Martín GP yo mismo!",
       "alGanar": [
         {
@@ -740,16 +740,16 @@
       },
       "preguntas": [
         {
-          "texto": "Primera pregunta... ¿Qué estudia principalmente la física cuántica?",
+          "texto": "Primera pregunta... ¿Sobre qué tema suelo dar cátedra y los chicos se burlan?",
           "respuestas": [
             {
-              "texto": "Claramente el comportamiento de las partículas muy pequeñas, como los átomos y electrones.",
+              "texto": "Física cuántica",
               "correcta": true,
-              "reaccion": "Veo que sabés lo necesario... Muy bien."
+              "reaccion": "¡Muy bien! El estudio del comportamiento de las partículas pequeñas, como átomos y electrones, es muy interesante."
             },
             {
-              "texto": "Sin dudas el comportamiento de la materia y la energía a gran escala, como los cuerpos celestes.",
-              "reaccion": "Emm... No... Este... Otro día yo te explico."
+              "texto": "Forest ITO",
+              "reaccion": "No, la verdad es que se me da un poco mal el tema del Forest..."
             }
           ]
         },
@@ -782,7 +782,7 @@
           ]
         }
       ],
-      "textoPerder": "Eh... ¿Qué te iba a decir? Ah, esta es la segunda respuesta incorrecta... Eh... ¿Ya te conté sobre un accidente que tuvo mi tío?",
+      "textoPerder": "Eh... ¿Qué te iba a decir? Ah, sí: tuviste más de una respuesta incorrecta... Eh... ¿Ya te conté sobre un accidente que tuvo mi tío?",
       "textoGanar": "¡Excelente! Con vos en el equipo de 3D nunca se nos llenaría la canasta. Ehh... ¿Qué te iba a decir?...",
       "alGanar": [
         {

@@ -3,6 +3,22 @@
 
 const MS_POR_LETRA = 22;
 
+// El cuadro de texto toma desde el principio el alto del texto entero (así no crece mientras se
+// escribe letra por letra). Nunca hay scroll: el cuadro crece lo que haga falta.
+export function reservarAlto(el, texto) {
+  el.style.minHeight = '';
+  el.textContent = texto;
+  el.style.minHeight = `${el.offsetHeight}px`;
+  el.textContent = '';
+}
+
+// Si el cuadro (con el texto y las respuestas) no entra en la pantalla, pasa a letra más chica
+// ("compacto") hasta que se cierre. Para celulares chicos y textos o respuestas muy largos.
+export function achicarSiNoEntra(contenedor, caja) {
+  if (contenedor.classList.contains('compacto')) return;
+  if (caja.getBoundingClientRect().top < 26) contenedor.classList.add('compacto');
+}
+
 export class Dialogo {
   constructor(dialogos, personajes, estado, aplicarEfecto) {
     this.dialogos = dialogos;
@@ -53,7 +69,7 @@ export class Dialogo {
     // Cómo estaba la partida al empezar: si se sale con la cruz sin terminar, se vuelve a esto.
     this.foto = JSON.stringify({ contactos: this.estado.contactos, flags: this.estado.flags });
 
-    this.el.classList.remove('oculto');
+    this.el.classList.remove('oculto', 'compacto');
     this.mostrarNodo(dialogo.inicio);
     return true;
   }
@@ -92,8 +108,8 @@ export class Dialogo {
     clearInterval(this.intervalo);
     this.textoCompleto = texto;
     this.alTerminarTexto = alTerminar;
+    reservarAlto(this.elTexto, texto);
     let n = 0;
-    this.elTexto.textContent = '';
     this.intervalo = setInterval(() => {
       n++;
       this.elTexto.textContent = texto.slice(0, n);
@@ -129,6 +145,7 @@ export class Dialogo {
       b.addEventListener('click', () => this.elegir(op));
       this.elOpciones.appendChild(b);
     });
+    achicarSiNoEntra(this.el, this.el.querySelector('.dialogo-caja'));
   }
 
   elegir(op) {

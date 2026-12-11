@@ -1,8 +1,11 @@
 // Desafío: una "batalla" de preguntas contra un personaje (por ejemplo, Arturo).
 // El jugador aparece de espaldas a la izquierda, el rival arriba a la derecha y el cuadro de
 // diálogo abajo a la derecha. Empieza con una entrada de unos segundos al ritmo de la música;
-// después el rival pregunta y el jugador elige. Con cierta cantidad de errores se pierde.
+// después el rival pregunta y el jugador elige. Siempre se contestan todas las preguntas; al final,
+// con cierta cantidad de errores (erroresParaPerder, 2 si no se dice) se pierde.
 // Se configura en datos/mundo.json → "desafios".
+
+import { reservarAlto, achicarSiNoEntra } from './dialogo.js?v=20261211032228';
 
 const MS_POR_LETRA = 22;
 const pausa = ms => new Promise(r => setTimeout(r, ms));
@@ -129,8 +132,8 @@ export class Desafio {
       this.textoCompleto = texto;
       this.alTerminarTexto = resolver;
       this.elOpciones.innerHTML = '';
+      reservarAlto(this.elTexto, texto);
       let n = 0;
-      this.elTexto.textContent = '';
       this.intervalo = setInterval(() => {
         this.elTexto.textContent = texto.slice(0, ++n);
         if (n >= texto.length) this.completarTexto();
@@ -159,6 +162,7 @@ export class Desafio {
         b.addEventListener('click', () => { this.elOpciones.innerHTML = ''; resolver(op); }, { once: true });
         this.elOpciones.appendChild(b);
       });
+      achicarSiNoEntra(this.el, this.el.querySelector('.desafio-caja'));
     });
   }
 
@@ -238,8 +242,6 @@ export class Desafio {
       this.splash(bien ? 'festejo' : 'derrotado', bien ? 'correcta' : 'incorrecta');
       await this.escribir(elegida.reaccion || '');
       await this.continuar();
-      // Con el último error, después del comentario de la respuesta viene el texto de perder.
-      if (errores >= maxErrores) break;
     }
 
     const gano = errores < maxErrores;
