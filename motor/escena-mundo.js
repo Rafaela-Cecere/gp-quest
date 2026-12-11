@@ -2,21 +2,21 @@
 // Todas las posiciones están en píxeles de la imagen del mapa (assets exportados a escala x2).
 // La posición de personajes y objetos es la de su base (los pies).
 
-import { CELDA } from './colision.js?v=20261211035125';
-import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261211035125';
-import { Controles } from './controles.js?v=20261211035125';
-import { Dialogo } from './dialogo.js?v=20261211035125';
-import { Interfaz } from './interfaz.js?v=20261211035125';
-import { Estado } from './estado.js?v=20261211035125';
-import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261211035125';
-import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, crearAgua, profundidad } from './mundo-vista.js?v=20261211035125';
-import { claveTextura, registrarLienzos, prepararImagen } from './texturas.js?v=20261211035125';
-import { Trafico } from './trafico.js?v=20261211035125';
-import { Desafio, precargarDesafio } from './desafio.js?v=20261211035125';
-import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261211035125';
-import { PingPong, precargarPingPong } from './ping-pong.js?v=20261211035125';
-import { Poses } from './poses.js?v=20261211035125';
-import { Minimapa } from './minimapa.js?v=20261211035125';
+import { CELDA } from './colision.js?v=20261211035839';
+import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261211035839';
+import { Controles } from './controles.js?v=20261211035839';
+import { Dialogo } from './dialogo.js?v=20261211035839';
+import { Interfaz } from './interfaz.js?v=20261211035839';
+import { Estado } from './estado.js?v=20261211035839';
+import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261211035839';
+import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, crearAgua, profundidad } from './mundo-vista.js?v=20261211035839';
+import { claveTextura, registrarLienzos, prepararImagen } from './texturas.js?v=20261211035839';
+import { Trafico } from './trafico.js?v=20261211035839';
+import { Desafio, precargarDesafio } from './desafio.js?v=20261211035839';
+import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261211035839';
+import { PingPong, precargarPingPong } from './ping-pong.js?v=20261211035839';
+import { Poses } from './poses.js?v=20261211035839';
+import { Minimapa } from './minimapa.js?v=20261211035839';
 
 const PIES = { ancho: 56, alto: 24 }; // caja de colisión en los pies de cada personaje
 const ALTO_BASE_SOLIDA = 40;          // alto de la parte que choca en los objetos sólidos
@@ -616,24 +616,33 @@ export class EscenaMundo extends Phaser.Scene {
     this.mirarHacia(entidad, this.pos.x, this.pos.y);
     const datos = idDialogo ? { ...entidad.datos, dialogos: [{ id: idDialogo }] } : entidad.datos;
     this.dialogo.abrir(datos, (p, abandonado) => {
-      if (abandonado) this.alAbandonarDialogo(entidad);
+      if (abandonado) this.alAbandonarDialogo(entidad, !idDialogo);
       else this.alTerminarDialogo(entidad, !idDialogo);
     });
   }
 
-  // Se salió con la cruz sin terminar: no suma el contacto ni sigue con lo que venía después
-  // (un desafío, alguien que se va corriendo…). La próxima vez la charla empieza de nuevo.
-  alAbandonarDialogo(entidad) {
+  // Se salió con la cruz sin terminar: no sigue con lo que venía después (un desafío, alguien que
+  // se va corriendo…), pero la persona igual queda en la agenda: ya la conociste.
+  alAbandonarDialogo(entidad, sumaContacto = true) {
     this.ultimoCierre = performance.now();
     this.desafioPendiente = null;
     this.dialogoPendiente = null;
     this.finalPendiente = false;
     this.huidasPendientes = [];
+    if (sumaContacto) this.sumarContacto(entidad);
     if (entidad.texturas) this.time.delayedCall(1200, () => {
       if (!(this.dialogo.abierto && this.dialogo.personaje?.id === entidad.datos.id)) this.mirarAlFrente(entidad);
     });
     this.actualizarVisibilidad();
     this.interfaz.actualizar();
+  }
+
+  // Suma a la persona a la agenda (con el aviso), si es alguien que va en la agenda.
+  sumarContacto(entidad) {
+    const p = entidad.datos;
+    if (entidad.tipo === 'personaje' && (!p.agendaAlFinal || this.estado.terminado)) {
+      if (this.estado.agregarContacto(p.id)) this.interfaz.mostrarAviso(`Nuevo contacto: ${p.nombre}`);
+    }
   }
 
   alTerminarDialogo(entidad, sumaContacto = true) {
@@ -642,10 +651,7 @@ export class EscenaMundo extends Phaser.Scene {
     if (entidad.texturas) this.time.delayedCall(2500, () => {
       if (!(this.dialogo.abierto && this.dialogo.personaje?.id === entidad.datos.id)) this.mirarAlFrente(entidad);
     });
-    const p = entidad.datos;
-    if (sumaContacto && entidad.tipo === 'personaje' && (!p.agendaAlFinal || this.estado.terminado)) {
-      if (this.estado.agregarContacto(p.id)) this.interfaz.mostrarAviso(`Nuevo contacto: ${p.nombre}`);
-    }
+    if (sumaContacto) this.sumarContacto(entidad);
     this.interfaz.actualizar();
 
     if (this.finalPendiente) {
