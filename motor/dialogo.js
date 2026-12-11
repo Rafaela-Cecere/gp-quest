@@ -100,8 +100,27 @@ export class Dialogo {
     const retrato = delNodo || p.retrato;
     const imagen = retrato || p.sprite || p.imagen;
     this.elRetrato.classList.toggle('oculto', !imagen);
-    if (imagen && this.elRetrato.getAttribute('src') !== imagen) this.elRetrato.src = imagen;
+    if (imagen && this.elRetrato.getAttribute('src') !== imagen) {
+      // Mientras baja la imagen nueva no se ve nada (antes asomaba un momento la de la persona anterior).
+      const el = this.elRetrato;
+      el.classList.add('retrato-bajando');
+      el.src = imagen;
+      const mostrar = () => { if (el.getAttribute('src') === imagen) el.classList.remove('retrato-bajando'); };
+      if (el.complete) mostrar();
+      else {
+        el.addEventListener('load', mostrar, { once: true });
+        el.addEventListener('error', mostrar, { once: true });
+        setTimeout(mostrar, 2000); // por las dudas: nunca queda sin retrato
+      }
+    }
     this.elRetrato.classList.toggle('retrato-sprite', !retrato);
+  }
+
+  // Baja de antemano el retrato de alguien (se llama al acercarse). Una sola vez por imagen.
+  precargarRetrato(p) {
+    const imagen = p.retrato || p.sprite || p.imagen;
+    if (!imagen || this.precargados?.has(imagen)) return;
+    (this.precargados ??= new Map()).set(imagen, Object.assign(new Image(), { src: imagen }));
   }
 
   escribir(texto, alTerminar) {

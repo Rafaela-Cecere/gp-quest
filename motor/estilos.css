@@ -1246,3 +1246,6 @@ button {
 
 /* Lo oscuro alrededor del mapa se toca para cerrarlo (en iPhone también ayuda a que reciba el toque). */
 .minimapa { cursor: pointer; }
+
+/* Retrato mientras baja la imagen nueva: invisible (sin ver la de la persona anterior). */
+.dialogo-retrato.retrato-bajando { visibility: hidden; }

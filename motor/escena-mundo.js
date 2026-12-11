@@ -2,21 +2,21 @@
 // Todas las posiciones están en píxeles de la imagen del mapa (assets exportados a escala x2).
 // La posición de personajes y objetos es la de su base (los pies).
 
-import { CELDA } from './colision.js?v=20261211032228';
-import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261211032228';
-import { Controles } from './controles.js?v=20261211032228';
-import { Dialogo } from './dialogo.js?v=20261211032228';
-import { Interfaz } from './interfaz.js?v=20261211032228';
-import { Estado } from './estado.js?v=20261211032228';
-import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261211032228';
-import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, crearAgua, profundidad } from './mundo-vista.js?v=20261211032228';
-import { claveTextura, registrarLienzos, prepararImagen } from './texturas.js?v=20261211032228';
-import { Trafico } from './trafico.js?v=20261211032228';
-import { Desafio, precargarDesafio } from './desafio.js?v=20261211032228';
-import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261211032228';
-import { PingPong, precargarPingPong } from './ping-pong.js?v=20261211032228';
-import { Poses } from './poses.js?v=20261211032228';
-import { Minimapa } from './minimapa.js?v=20261211032228';
+import { CELDA } from './colision.js?v=20261211035125';
+import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261211035125';
+import { Controles } from './controles.js?v=20261211035125';
+import { Dialogo } from './dialogo.js?v=20261211035125';
+import { Interfaz } from './interfaz.js?v=20261211035125';
+import { Estado } from './estado.js?v=20261211035125';
+import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261211035125';
+import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, crearAgua, profundidad } from './mundo-vista.js?v=20261211035125';
+import { claveTextura, registrarLienzos, prepararImagen } from './texturas.js?v=20261211035125';
+import { Trafico } from './trafico.js?v=20261211035125';
+import { Desafio, precargarDesafio } from './desafio.js?v=20261211035125';
+import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261211035125';
+import { PingPong, precargarPingPong } from './ping-pong.js?v=20261211035125';
+import { Poses } from './poses.js?v=20261211035125';
+import { Minimapa } from './minimapa.js?v=20261211035125';
 
 const PIES = { ancho: 56, alto: 24 }; // caja de colisión en los pies de cada personaje
 const ALTO_BASE_SOLIDA = 40;          // alto de la parte que choca en los objetos sólidos
@@ -537,6 +537,8 @@ export class EscenaMundo extends Phaser.Scene {
       if (d <= rango && d < mejorDist) { mejor = e; mejorDist = d; }
     }
     this.cercano = mejor;
+    // Al acercarse a alguien, su retrato se va bajando: cuando se abre la charla ya está listo.
+    if (mejor) this.dialogo.precargarRetrato(mejor.datos);
     const visible = !!mejor && !this.dialogo.abierto && !this.ocupado;
     this.etiqueta.setVisible(visible && !!mejor.datos.nombre);
     this.burbuja.setVisible(visible);
