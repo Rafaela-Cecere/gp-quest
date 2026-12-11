@@ -105,7 +105,7 @@
         "siguiente": "desafio"
       },
       "consejo": {
-        "texto": "¡Ah, sí! Estamos en ese sucuchito, pasando dirección de obra... pero te juro que no estamos apartados por nada en especial...",
+        "texto": "¡Claro que sí! Ah, estamos en ese sucuchito, pasando dirección de obra... pero te juro que no estamos apartados por nada en especial...",
         "opciones": [
           {
             "texto": "Ah... sí... claro...",
@@ -553,7 +553,7 @@
         "siguiente": "desafio"
       },
       "bajo": {
-        "texto": "Soy el más alto de 3D, y probablemente del estudio. Pero Rulo nos gana a todos en largo. En fin, bienvenido, disfrutá la fiesta.",
+        "texto": "¡Probablemente soy el más alto del estudio! Pero Rulo nos gana a todos en larga.... trayectoria. En fin, bienvenido, disfrutá la fiesta.",
         "siguiente": "desafio"
       },
       "desafio": {

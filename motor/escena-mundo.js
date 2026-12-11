@@ -2,21 +2,21 @@
 // Todas las posiciones están en píxeles de la imagen del mapa (assets exportados a escala x2).
 // La posición de personajes y objetos es la de su base (los pies).
 
-import { CELDA } from './colision.js?v=20261211035839';
-import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261211035839';
-import { Controles } from './controles.js?v=20261211035839';
-import { Dialogo } from './dialogo.js?v=20261211035839';
-import { Interfaz } from './interfaz.js?v=20261211035839';
-import { Estado } from './estado.js?v=20261211035839';
-import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261211035839';
-import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, crearAgua, profundidad } from './mundo-vista.js?v=20261211035839';
-import { claveTextura, registrarLienzos, prepararImagen } from './texturas.js?v=20261211035839';
-import { Trafico } from './trafico.js?v=20261211035839';
-import { Desafio, precargarDesafio } from './desafio.js?v=20261211035839';
-import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261211035839';
-import { PingPong, precargarPingPong } from './ping-pong.js?v=20261211035839';
-import { Poses } from './poses.js?v=20261211035839';
-import { Minimapa } from './minimapa.js?v=20261211035839';
+import { CELDA } from './colision.js?v=20261211093623';
+import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261211093623';
+import { Controles } from './controles.js?v=20261211093623';
+import { Dialogo } from './dialogo.js?v=20261211093623';
+import { Interfaz } from './interfaz.js?v=20261211093623';
+import { Estado } from './estado.js?v=20261211093623';
+import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261211093623';
+import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, crearAgua, profundidad } from './mundo-vista.js?v=20261211093623';
+import { claveTextura, registrarLienzos, prepararImagen } from './texturas.js?v=20261211093623';
+import { Trafico } from './trafico.js?v=20261211093623';
+import { Desafio, precargarDesafio } from './desafio.js?v=20261211093623';
+import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261211093623';
+import { PingPong, precargarPingPong } from './ping-pong.js?v=20261211093623';
+import { Poses } from './poses.js?v=20261211093623';
+import { Minimapa } from './minimapa.js?v=20261211093623';
 
 const PIES = { ancho: 56, alto: 24 }; // caja de colisión en los pies de cada personaje
 const ALTO_BASE_SOLIDA = 40;          // alto de la parte que choca en los objetos sólidos
