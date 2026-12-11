@@ -3,7 +3,7 @@
 // Tocar la pantalla (o una tecla) adelanta al siguiente texto. "Saltar" la termina.
 // Se configura en datos/mundo.json → "intro".
 
-import { esVideo } from './datos.js?v=20261211093623';
+import { esVideo } from './datos.js?v=20261211095115';
 
 const MS_POR_LETRA = 62;   // cuánto tiempo queda cada texto según su largo (tocar adelanta)
 const MS_MINIMO = 3000;

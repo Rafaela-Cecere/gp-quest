@@ -5,7 +5,7 @@
 // con cierta cantidad de errores (erroresParaPerder, 2 si no se dice) se pierde.
 // Se configura en datos/mundo.json → "desafios".
 
-import { reservarAlto, achicarSiNoEntra } from './dialogo.js?v=20261211093623';
+import { reservarAlto, achicarSiNoEntra } from './dialogo.js?v=20261211095115';
 
 const MS_POR_LETRA = 22;
 const pausa = ms => new Promise(r => setTimeout(r, ms));

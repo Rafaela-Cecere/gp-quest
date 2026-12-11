@@ -534,7 +534,8 @@
           "id": "comadreja",
           "hablar": true
         }
-      ]
+      ],
+      "llamarAtencion": true
     },
     {
       "id": "arbusto-vanessa",

@@ -2733,11 +2733,11 @@
         "siguiente": "lentes"
       },
       "lentes": {
-        "texto": "Tenía que venir a buscar mis lentes, que me los olvidé... Y bueno, ya que estoy, capaz me quedo de colada en la fiesta.",
+        "texto": "Tenía que venir a buscar mis lentes, que me los olvidé... Y bueno, me descubriste...",
         "siguiente": "felicita"
       },
       "felicita": {
-        "texto": "¿Así que entraste a 3D? ¡Felicitaciones! Es el mejor equipo, posta.",
+        "texto": "¿Así que entraste a 3D? ¡Felicitaciones! Son re capos, posta.",
         "opciones": [
           {
             "texto": "¿Y por qué te escondés?",
@@ -3151,7 +3151,7 @@
         ]
       },
       "area": {
-        "texto": "Ahora estoy en Dirección de obra. Antes estaba en Anteproyecto, pero decidí pasarme. Así que mucho no nos vamos a ver...",
+        "texto": "Soy parte de Dirección de obra, pero antes estaba en Anteproyecto. Así que mucho no nos vamos a ver porque ya no ando por la oficina...",
         "siguiente": "ante"
       },
       "ante": {
