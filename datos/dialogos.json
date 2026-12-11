@@ -4037,7 +4037,23 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy María, de Gestión de Proyectos. ¡Bienvenido a GP!"
+        "texto": "¡Hola! Soy María, gerenta de Gestión de Proyectos. ¿Cómo te estás sintiendo en tu primer día?",
+        "opciones": [
+          {
+            "texto": "Bien, pero con un poco de nervios por la fiesta.",
+            "ir": "bien"
+          },
+          {
+            "texto": "¡Con muchos nervios, pero feliz de ser parte de GP!",
+            "ir": "feliz"
+          }
+        ]
+      },
+      "bien": {
+        "texto": "¡Caramba, qué contrariedad! Primer día y encima fiesta... Tranqui, que acá te vamos a recibir re bien."
+      },
+      "feliz": {
+        "texto": "¡Caramba, qué contrariedad! Pero qué lindo escuchar eso. ¡Bienvenido a GP!"
       }
     }
   },
@@ -4045,7 +4061,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hola de nuevo! ¿Cómo van esos nervios? Si siguen... caramba, qué contrariedad."
       }
     }
   },
@@ -4053,7 +4069,20 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Lucía, de Gestión de Proyectos. ¡Bienvenido a GP!"
+        "texto": "¡Hola! Soy Lucía, de Gestión de Proyectos, pero decime Lu. Che... ¿sabés si hay chicles?",
+        "opciones": [
+          {
+            "texto": "No, no vi.",
+            "ir": "apurada"
+          },
+          {
+            "texto": "¡Sí, creo que hay!",
+            "ir": "apurada"
+          }
+        ]
+      },
+      "apurada": {
+        "texto": "Ay, no importa, igual estoy apurada que tengo una reunión... ¿Me da para hacerme un mate...?"
       }
     }
   },
@@ -4061,7 +4090,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hola! ¿Al final hay chicles? ...No, no importa, tengo otra reunión. ¿Me da para hacerme un mate...?"
       }
     }
   },
@@ -4069,7 +4098,23 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Analía, de Gestión de Proyectos. ¡Bienvenido a GP!"
+        "texto": "¡Hola! Soy Analía, pero me dicen Ani. Estoy viendo si hay algo para merendar... ¿Hay harinas?",
+        "opciones": [
+          {
+            "texto": "¡Sí, hay!",
+            "ir": "si"
+          },
+          {
+            "texto": "No, no vi nada...",
+            "ir": "no"
+          }
+        ]
+      },
+      "si": {
+        "texto": "¡Qué bueno! Igual capaz que me compro una coquita común."
+      },
+      "no": {
+        "texto": "¡Qué pena! Pero al menos tengo una coquita común para el almuerzo."
       }
     }
   },
@@ -4077,7 +4122,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hola! ¿Y? ¿Hay harinas? Si no, coquita común y listo."
       }
     }
   },
@@ -4101,7 +4146,23 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Lucía, de Gestión de Proyectos. ¡Bienvenido a GP!"
+        "texto": "¡Hola! Soy Lucía, pero decime Lu. Hace poco asumí como PMO de Anteproyecto, así que nos vamos a ver seguido.",
+        "opciones": [
+          {
+            "texto": "¿Los PMO andan mucho por todos lados?",
+            "ir": "andan"
+          },
+          {
+            "texto": "¿Y no se quedan más en su oficina?",
+            "ir": "oficina"
+          }
+        ]
+      },
+      "andan": {
+        "texto": "¡100%! Todo el día de acá para allá: reuniones, planillas, obras... Ya me vas a ver pasar."
+      },
+      "oficina": {
+        "texto": "¿En la oficina? ¡Para nada! Estamos 100% en todos lados, todo el día con mil cosas."
       }
     }
   },
@@ -4109,7 +4170,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hola de nuevo! ¿Viste que te dije? 100% en todos lados."
       }
     }
   },
@@ -4117,7 +4178,12 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Fernanda, de Gestión de Proyectos. ¡Bienvenido a GP!"
+        "texto": "¡Hola! Soy Fernanda, pero me dicen Ferchu. Perdón, estoy re apurada... Después charlamos tranqui y te cuento de mi amigo Pozzi.",
+        "opciones": [
+          {
+            "texto": "¿...Qué?"
+          }
+        ]
       }
     }
   },
@@ -4125,7 +4191,12 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hola! Sigo apurada... ¡Pero no me olvido de contarte de mi amigo Pozzi!",
+        "opciones": [
+          {
+            "texto": "¿Pero quién es Pozzi?"
+          }
+        ]
       }
     }
   },
@@ -4133,7 +4204,11 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Micaela, de Gestión de Proyectos. ¡Bienvenido a GP!"
+        "texto": "¡Hola! Soy Micaela, pero decime Mica. Perdón, estoy ocupada explicándole a una compañera cómo son las cosas en Yankilandia...",
+        "siguiente": "fiesta"
+      },
+      "fiesta": {
+        "texto": "En la fiesta seguimos charlando, ¿dale? ¡Bienvenido!"
       }
     }
   },
@@ -4141,7 +4216,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hola! ¿Te conté cómo son las cosas en Yankilandia? ...En la fiesta te cuento."
       }
     }
   },
@@ -4149,7 +4224,20 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Stephanie, de Gestión de Proyectos. ¡Bienvenido a GP!"
+        "texto": "¡Hoooola, chicos! ...Ay, no te vi. ¿Vos sos el nuevo, no?",
+        "opciones": [
+          {
+            "texto": "¡Sí, soy yo!",
+            "ir": "terror"
+          },
+          {
+            "texto": "¡Sí, el nuevo de 3D!",
+            "ir": "terror"
+          }
+        ]
+      },
+      "terror": {
+        "texto": "¡Bienvenido! Soy Stephanie, pero me dicen Tefa. Perdón, tuve una mañana del terror... Dicho esto, me voy a una reunión. ¡Mucha suerte!"
       }
     }
   },
@@ -4157,7 +4245,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hoooola! ¿Cómo va tu primer día? El mío, una mañana del terror. Dicho esto... ¡a otra reunión!"
       }
     }
   },
@@ -4165,7 +4253,23 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Viviana, de Gestión de Proyectos. ¡Bienvenido a GP!"
+        "texto": "¡Hola! Soy Viviana, pero me dicen Vivi. Entrar a trabajar justo el día de la fiesta es tremendo... ¿Te parece bien? ¿Estás de acuerdo?",
+        "opciones": [
+          {
+            "texto": "¡Sí! Es un desafío divertido.",
+            "ir": "si"
+          },
+          {
+            "texto": "No... ¡tengo muchos nervios!",
+            "ir": "no"
+          }
+        ]
+      },
+      "si": {
+        "texto": "¡Bien ahí! Me gusta tu actitud."
+      },
+      "no": {
+        "texto": "Vas a estar bien, ya vas a ver. ¡Nos vemos en la fiesta!"
       }
     }
   },
@@ -4173,7 +4277,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hola de nuevo! Hoy va a ser una gran fiesta... ¿Te parece bien? ¿Estás de acuerdo?"
       }
     }
   },
@@ -4181,7 +4285,23 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Mercedes, de Gestión de Proyectos. ¡Bienvenido a GP!"
+        "texto": "¡Hola! Soy Mercedes, de Gestión de Proyectos, pero decime Mer. ¡Traje fruta para todos! ¿Querés?",
+        "opciones": [
+          {
+            "texto": "¡Sí, gracias!",
+            "ir": "si"
+          },
+          {
+            "texto": "No, gracias...",
+            "ir": "no"
+          }
+        ]
+      },
+      "si": {
+        "texto": "¡Tomá, servite! Y nada de nervios, eh: acá tenés que estar siempre triunfando."
+      },
+      "no": {
+        "texto": "Bueno, queda para después. Y nada de nervios, eh: acá tenés que estar siempre triunfando."
       }
     }
   },
@@ -4189,7 +4309,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hola! ¿Seguro que no querés fruta? Y acordate: siempre triunfando."
       }
     }
   },
@@ -4197,7 +4317,23 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Marcela, de Gestión de Proyectos. ¡Bienvenido a GP!"
+        "texto": "¡Hola! Soy Marcela, pero me dicen Marce. ¿Y vos quién sos?",
+        "opciones": [
+          {
+            "texto": "Soy del equipo de 3D.",
+            "ir": "tresde"
+          },
+          {
+            "texto": "¡Hoy es mi primer día!",
+            "ir": "primero"
+          }
+        ]
+      },
+      "tresde": {
+        "texto": "¡Ah, los de 3D! Bienvenido a GP. Y mirá el lado bueno: un día menos para la jubilación."
+      },
+      "primero": {
+        "texto": "¡Bienvenido a GP! Y mirá el lado bueno: un día menos para la jubilación."
       }
     }
   },
@@ -4205,7 +4341,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola de nuevo! ¿Cómo va ese primer día?"
+        "texto": "¡Hola de nuevo! ¿Cómo va? Yo bien: un día menos para la jubilación."
       }
     }
   }

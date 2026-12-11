@@ -1873,7 +1873,8 @@
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/María-Risso-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/María-Risso.png",
     "x": 2992,
-    "y": 4353
+    "y": 4353,
+    "frase": "Caramba, qué contrariedad."
   },
   {
     "id": "lucia-tarigo",
@@ -1895,7 +1896,8 @@
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Lucía-Tarigo-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Lucía-Tarigo.png",
     "x": 4846,
-    "y": 6414
+    "y": 6414,
+    "frase": "¿Sabés si hay chicles?"
   },
   {
     "id": "analia-sorondo",
@@ -1917,7 +1919,8 @@
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Analía-Sorondo-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Analía-Sorondo.png",
     "x": 3452,
-    "y": 4489
+    "y": 4489,
+    "frase": "¿Hay harinas?"
   },
   {
     "id": "fabiana-montes-de-oca",
@@ -1961,7 +1964,8 @@
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Lucía-Beceiro-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Lucía-Beceiro.png",
     "x": 4211,
-    "y": 4490
+    "y": 4490,
+    "frase": "¡100%!"
   },
   {
     "id": "fernanda-lopez",
@@ -1983,7 +1987,8 @@
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Fernanda-López-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Fernanda-López.png",
     "x": 5217,
-    "y": 2905
+    "y": 2905,
+    "frase": "Te cuento de mi amigo Pozzi..."
   },
   {
     "id": "micaela-de-poi",
@@ -2005,7 +2010,8 @@
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Micaela-de-Poi-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Micaela-de-Poi.png",
     "x": 6427,
-    "y": 1853
+    "y": 1853,
+    "frase": "En Yankilandia..."
   },
   {
     "id": "stephanie-vinas",
@@ -2027,7 +2033,8 @@
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Stephanie-Viñas-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Stephanie-Viñas.png",
     "x": 5876,
-    "y": 2859
+    "y": 2859,
+    "frase": "¡Hoooola, chicos!"
   },
   {
     "id": "viviana-coronel",
@@ -2049,7 +2056,8 @@
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Viviana-Coronel-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Viviana-Coronel.png",
     "x": 6035,
-    "y": 2849
+    "y": 2849,
+    "frase": "¿Te parece bien? ¿Estás de acuerdo?"
   },
   {
     "id": "mercedes-rivero",
@@ -2071,7 +2079,8 @@
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Mercedes-Rivero-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Mercedes-Rivero.png",
     "x": 8444,
-    "y": 5073
+    "y": 5073,
+    "frase": "¡Siempre triunfando!"
   },
   {
     "id": "marcela-waldeck",
@@ -2093,6 +2102,7 @@
     "spriteLado": "Insumos/NPC/MUJERES/Gestion-de-Proyectos/Marcela-Waldeck-Side.png",
     "retrato": "Insumos/Splash-Personajes/Gestion de Proyectos/Marcela-Waldeck.png",
     "x": 5397,
-    "y": 2903
+    "y": 2903,
+    "frase": "Un día menos para la jubilación."
   }
 ]
