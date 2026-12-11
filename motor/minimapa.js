@@ -55,6 +55,8 @@ export class Minimapa {
     this.prepararZoom();
     this.boton.addEventListener('click', () => this.abrir());
     this.el.querySelector('.minimapa-cerrar').addEventListener('click', () => this.cerrar());
+    // Tocar afuera del mapa (en lo oscuro) también lo cierra.
+    this.el.addEventListener('click', e => { if (e.target === this.el && this.abierto) this.cerrar(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && this.abierto) this.cerrar(); });
   }
 
@@ -203,16 +205,22 @@ export class Minimapa {
       await c.sacar();
     }
 
-    // El cartel del mapa: el botón resaltado, y hay que tocarlo para seguir.
+    // El cartel del mapa: el botón resaltado. Se sigue abriendo el mapa (y cerrándolo después)
+    // o tocando en cualquier otro lado de la pantalla, para quien no se da cuenta del botón.
     c = this.cartel(textoMapa);
     c.el.classList.add('tutorial-mapa');
     this.boton.classList.add('resaltado');
-    await new Promise(r => { this.alAbrir = r; });
+    const abrio = await new Promise(r => {
+      this.alAbrir = () => r(true);
+      c.el.addEventListener('pointerup', () => r(false), { once: true });
+    });
     this.alAbrir = null;
     this.boton.classList.remove('resaltado');
     c.sacar();
-    await new Promise(r => { this.alCerrar = r; });
-    this.alCerrar = null;
+    if (abrio) {
+      await new Promise(r => { this.alCerrar = r; });
+      this.alCerrar = null;
+    }
 
     c = this.cartel(textoFinal, '¡Vamos!');
     await c.listo;

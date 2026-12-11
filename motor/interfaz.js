@@ -88,7 +88,7 @@ export class Interfaz {
   // Mientras haya una ventana abierta, el personaje no se mueve.
   bloqueaJuego() {
     return !this.agenda.classList.contains('oculto') || !this.final.classList.contains('oculto') ||
-      !!this.minimapa?.abierto || !!this.minimapa?.enTutorial;
+      !!this.minimapa?.abierto || !!this.minimapa?.enTutorial || this.festejando;
   }
 
   // En la agenda solo están los personajes con los que se puede hablar (los que todavía no tienen
@@ -101,14 +101,14 @@ export class Interfaz {
     const obj = this.mundo.objetivo;
     if (this.estado.terminado) return '¡Objetivo cumplido! Seguí conociendo gente.';
     if (!this.estado.desafiosCompletos()) {
-      return `${obj.titulo} Desafiaste a ${this.estado.desafiosGanados().length} de ${this.estado.equipo().length}.`;
+      return `${obj.titulo} Desafiaste a ${this.estado.desafiosJugados().length} de ${this.estado.equipo().length}.`;
     }
     return `${obj.titulo} ¡Ya podés conocer al invitado especial, buscalo!`;
   }
 
   actualizar() {
     this.elContador.textContent = `${this.estado.contactos.length}/${this.conocibles().length}`;
-    this.elDesafios.textContent = `${this.estado.desafiosGanados().length}/${this.estado.equipo().length}`;
+    this.elDesafios.textContent = `${this.estado.desafiosJugados().length}/${this.estado.equipo().length}`;
   }
 
   // Por defecto dura 2,6 s (ver .aviso en estilos.css); se puede pedir más.
@@ -130,7 +130,7 @@ export class Interfaz {
     const titulo = this.agenda.querySelector('.modal-titulo');
     titulo.firstChild.textContent = soloDesafios ? 'Desafíos de 3D ' : 'Agenda de contactos ';
     this.agenda.querySelector('.agenda-total').textContent = soloDesafios
-      ? `${this.estado.desafiosGanados().length}/${lista.length}`
+      ? `${this.estado.desafiosJugados().length}/${lista.length}`
       : `${this.estado.contactos.length}/${lista.length}`;
     const grilla = this.agenda.querySelector('.agenda-grilla');
     grilla.innerHTML = '';
@@ -156,7 +156,7 @@ export class Interfaz {
       } else if (soloDesafios && conocido) {
         const pendiente = document.createElement('div');
         pendiente.className = 'tarjeta-puesto';
-        pendiente.textContent = 'Desafío pendiente';
+        pendiente.textContent = this.estado.jugoDesafio(p.id) ? 'Desafío perdido · podés reintentar' : 'Desafío pendiente';
         tarjeta.append(pendiente);
       }
       if (conocido && p.frase) {
@@ -172,6 +172,31 @@ export class Interfaz {
 
   cerrarAgenda() {
     this.agenda.classList.add('oculto');
+  }
+
+  // Festejo final: la imagen (el GIF de todos bailando) en pantalla completa sobre negro.
+  // Termina cuando la persona toca la pantalla (o aprieta una tecla).
+  mostrarFestejo(imagen) {
+    return new Promise(resolver => {
+      const el = document.createElement('div');
+      el.className = 'festejo';
+      el.innerHTML = '<img alt="¡Todos a bailar!"><div class="festejo-ayuda">Tocá para seguir</div>';
+      el.querySelector('img').src = imagen;
+      document.body.appendChild(el);
+      this.festejando = true;
+      requestAnimationFrame(() => el.classList.add('visible'));
+      const cerrar = () => {
+        document.removeEventListener('keydown', cerrar);
+        el.classList.remove('visible');
+        setTimeout(() => { el.remove(); this.festejando = false; resolver(); }, 400);
+      };
+      // Un momento antes de dejar cerrarlo, para que un toque de más no lo saltee sin verlo.
+      setTimeout(() => {
+        el.addEventListener('pointerup', cerrar, { once: true });
+        document.addEventListener('keydown', cerrar, { once: true });
+        el.classList.add('se-puede-cerrar');
+      }, 1200);
+    });
   }
 
   mostrarFinal() {

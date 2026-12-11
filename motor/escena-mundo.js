@@ -2,24 +2,35 @@
 // Todas las posiciones están en píxeles de la imagen del mapa (assets exportados a escala x2).
 // La posición de personajes y objetos es la de su base (los pies).
 
-import { CELDA } from './colision.js?v=20261211014432';
-import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261211014432';
-import { Controles } from './controles.js?v=20261211014432';
-import { Dialogo } from './dialogo.js?v=20261211014432';
-import { Interfaz } from './interfaz.js?v=20261211014432';
-import { Estado } from './estado.js?v=20261211014432';
-import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261211014432';
-import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, crearAgua, profundidad } from './mundo-vista.js?v=20261211014432';
-import { claveTextura, registrarLienzos, prepararImagen } from './texturas.js?v=20261211014432';
-import { Trafico } from './trafico.js?v=20261211014432';
-import { Desafio, precargarDesafio } from './desafio.js?v=20261211014432';
-import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261211014432';
-import { PingPong, precargarPingPong } from './ping-pong.js?v=20261211014432';
-import { Poses } from './poses.js?v=20261211014432';
-import { Minimapa } from './minimapa.js?v=20261211014432';
+import { CELDA } from './colision.js?v=20261211030310';
+import { MapaEnPiezas, medidasMapa } from './mapa.js?v=20261211030310';
+import { Controles } from './controles.js?v=20261211030310';
+import { Dialogo } from './dialogo.js?v=20261211030310';
+import { Interfaz } from './interfaz.js?v=20261211030310';
+import { Estado } from './estado.js?v=20261211030310';
+import { audiosUsados, altoDe, spritesDe } from './datos.js?v=20261211030310';
+import { crearTexturasBase, crearObjeto, crearCopa, crearSpritePersonaje, crearParticulas, crearAgua, profundidad } from './mundo-vista.js?v=20261211030310';
+import { claveTextura, registrarLienzos, prepararImagen } from './texturas.js?v=20261211030310';
+import { Trafico } from './trafico.js?v=20261211030310';
+import { Desafio, precargarDesafio } from './desafio.js?v=20261211030310';
+import { FruitNinja, precargarFruitNinja } from './fruit-ninja.js?v=20261211030310';
+import { PingPong, precargarPingPong } from './ping-pong.js?v=20261211030310';
+import { Poses } from './poses.js?v=20261211030310';
+import { Minimapa } from './minimapa.js?v=20261211030310';
 
 const PIES = { ancho: 56, alto: 24 }; // caja de colisión en los pies de cada personaje
 const ALTO_BASE_SOLIDA = 40;          // alto de la parte que choca en los objetos sólidos
+// Tronco y ramas de los árboles que quedan a la vista debajo de la copa (medido en Arbol.png, de
+// 709x804): para cada franja de 16 px (desde x), hasta qué altura sobre la base se ve madera.
+// Parado ahí detrás, al personaje le asomarían los pies sobre el tronco o las ramas, así que se
+// bloquea. Desde abajo hasta TRONCO.desde ya lo bloquea la colisión del mapa.
+const TRONCO = {
+  ancho: 709, alto: 804, desde: 100, margen: 10, franja: 16,
+  perfil: [[112, 128], [128, 141], [144, 148], [160, 153], [176, 157], [192, 160], [208, 163], [224, 167],
+    [240, 245], [256, 246], [272, 234], [288, 231], [304, 274], [320, 272], [336, 295], [352, 295], [368, 302],
+    [384, 304], [400, 304], [416, 270], [432, 270], [448, 226], [464, 244], [480, 244], [496, 155], [512, 152],
+    [528, 149], [544, 145], [560, 141], [576, 133]],
+};
 const TILES_VISIBLES = { corto: 8, largo: 13 }; // tiles que entran como mínimo en cada lado de la pantalla
 const ESPERA_TRAS_DIALOGO = 300;      // ms, evita reabrir el diálogo con la misma tecla que lo cerró
 const MARGEN_EJE = 1.2;               // cerca de la diagonal, el otro eje tiene que ganar por este factor
@@ -89,6 +100,7 @@ export class EscenaMundo extends Phaser.Scene {
     this.tocables = this.entidades.filter(e => e.tipo === 'objeto' && e.datos.alTocar?.length);
     for (const e of this.interactuables) e.sprite.setInteractive({ useHandCursor: true });
     for (const e of this.entidades) if (e.tipo === 'objeto' && e.datos.temblequeo) this.temblequear(e);
+    for (const e of this.entidades) if (e.tipo === 'objeto' && e.datos.llamarAtencion) this.llamarAtencion(e);
     this.poses = new Poses(this, this.entidades);
     for (const p of this.mundo.particulas) crearParticulas(this, p);
     // Agua con movimiento (la pileta): mundo.json → "agua".
@@ -357,7 +369,7 @@ export class EscenaMundo extends Phaser.Scene {
   }
 
   update(time, delta) {
-    const bloqueado = this.dialogo.abierto || this.interfaz.bloqueaJuego() || this.datos.intro?.activa || this.desafioActivo;
+    const bloqueado = this.dialogo.abierto || this.interfaz.bloqueaJuego() || this.datos.intro?.activa || this.desafioActivo || this.viajando;
     if (bloqueado) this.controles.cancelar();
     const v = bloqueado ? { x: 0, y: 0 } : this.controles.vector();
     const dt = Math.min(delta, 50) / 1000;
@@ -414,6 +426,10 @@ export class EscenaMundo extends Phaser.Scene {
       if (e.tipo === 'personaje') {
         return Math.abs(e.datos.x - x) < PIES.ancho && Math.abs(e.datos.y - y) < PIES.alto;
       }
+      // Árboles (objetos con copa): además de la colisión del mapa en la base del tronco, se bloquea
+      // la franja de tronco que queda entre esa base y donde empieza la copa. Si no, caminando por
+      // detrás se veían los pies del personaje asomando sobre el tronco, justo debajo de la copa.
+      if (e.copa && this.chocaTronco(e, rx, ry)) return true;
       if (!e.datos.solido) return false;
       const ancho = e.sprite.displayWidth * 0.8;
       return rx < e.datos.x + ancho / 2 && rx + PIES.ancho > e.datos.x - ancho / 2 &&
@@ -594,6 +610,7 @@ export class EscenaMundo extends Phaser.Scene {
   // en ese caso la charla no suma el contacto a la agenda.
   hablar(entidad, idDialogo) {
     this.controles.cancelar();
+    if (entidad.datos.id === this.mundo.objetivo?.fundador) this.precargarFestejo();
     this.mirarHacia(entidad, this.pos.x, this.pos.y);
     const datos = idDialogo ? { ...entidad.datos, dialogos: [{ id: idDialogo }] } : entidad.datos;
     this.dialogo.abrir(datos, (p, abandonado) => {
@@ -632,7 +649,10 @@ export class EscenaMundo extends Phaser.Scene {
     if (this.finalPendiente) {
       this.finalPendiente = false;
       this.celebrar();
-      this.time.delayedCall(1500, () => this.interfaz.mostrarFinal());
+      this.time.delayedCall(1500, async () => {
+        await this.festejar();
+        this.interfaz.mostrarFinal();
+      });
     } else if (this.desafioPendiente) {
       const id = this.desafioPendiente;
       this.desafioPendiente = null;
@@ -681,7 +701,8 @@ export class EscenaMundo extends Phaser.Scene {
     // null: salió con la cruz antes de terminar (no gana ni pierde; la próxima vez se repite).
     const gano = await desafio.correr();
     const completosAntes = this.estado.desafiosCompletos();
-    // Ganar siempre deja "desafio-<id>-ganado" (es lo que cuenta el objetivo).
+    // Terminarlo deja "desafio-<id>-jugado" (es lo que cuenta el objetivo) y ganarlo, además, "-ganado".
+    if (gano !== null) this.estado.activarFlag(`desafio-${id}-jugado`);
     if (gano) this.estado.activarFlag(`desafio-${id}-ganado`);
     const efectos = gano === null ? [] : (gano ? config.alGanar : config.alPerder) || [];
     for (const efecto of efectos) this.aplicarEfecto(efecto, { id });
@@ -693,8 +714,9 @@ export class EscenaMundo extends Phaser.Scene {
     this.desafioActivo = false;
     this.ultimoCierre = performance.now();
     this.interfaz.actualizar();
-    // Con el último desafío del equipo de 3D: confeti, felicitaciones y aparece Martín.
-    if (gano && this.estado.equipo().includes(id) && !completosAntes && this.estado.desafiosCompletos() && !this.estado.terminado) {
+    // Con el último desafío del equipo de 3D (ganado o perdido): confeti, felicitaciones, aparece
+    // Martín y te lleva hasta él.
+    if (gano !== null && this.estado.equipo().includes(id) && !completosAntes && this.estado.desafiosCompletos() && !this.estado.terminado) {
       this.time.delayedCall(800, () => this.felicitar());
     }
   }
@@ -947,6 +969,18 @@ export class EscenaMundo extends Phaser.Scene {
     }
   }
 
+  // ¿La caja de los pies (rx, ry) cae sobre madera visible del árbol e, por detrás de la base?
+  chocaTronco(e, rx, ry) {
+    const sx = e.sprite.displayWidth / TRONCO.ancho, sy = e.sprite.displayHeight / TRONCO.alto;
+    const pies = ry + PIES.alto, base = e.datos.y;
+    if (ry >= base - TRONCO.desde * sy) return false; // delante del árbol o en la colisión del mapa
+    for (const [x, alto] of TRONCO.perfil) {
+      const x0 = e.datos.x + (x - TRONCO.ancho / 2) * sx, x1 = x0 + TRONCO.franja * sx;
+      if (rx < x1 && rx + PIES.ancho > x0 && pies > base - (alto + TRONCO.margen) * sy) return true;
+    }
+    return false;
+  }
+
   // Hojitas que salen de la parte de arriba del objeto (árboles al sacudirlos, el arbusto de Vanessa).
   particulasHojas(e, config) {
     const d = e.datos, ancho = e.sprite.displayWidth, alto = e.sprite.displayHeight;
@@ -958,6 +992,25 @@ export class EscenaMundo extends Phaser.Scene {
       tint: [0x6fae3a, 0x9bd14a, 0xc6e06a, 0x7fbf45, 0xd9c45a],
       ...config,
     }).setDepth(profundidad('arriba', d.y) + 1);
+  }
+
+  // Objeto "llamarAtencion" (el cajón de fruta): cada pocos segundos se sacude levemente, para que
+  // se note que se puede tocar. Sin hojas ni efectos.
+  llamarAtencion(e) {
+    const partes = [e.sprite, e.copa].filter(Boolean);
+    this.time.addEvent({
+      delay: 3000, loop: true,
+      callback: () => {
+        if (!e.visible || this.tweens.isTweening(e.sprite)) return;
+        this.tweens.chain({
+          targets: partes,
+          tweens: [
+            { angle: 3, duration: 90 }, { angle: -3, duration: 140 }, { angle: 2, duration: 120 },
+            { angle: -1, duration: 110 }, { angle: 0, duration: 130, ease: 'Sine.easeOut' },
+          ],
+        });
+      },
+    });
   }
 
   // Objeto "temblequeo": cada tanto se sacude un poquito, como si alguien se moviera adentro,
@@ -1137,7 +1190,85 @@ export class EscenaMundo extends Phaser.Scene {
     }
     this.controles.cancelar();
     this.celebrar();
-    this.dialogo.abrir({ id: 'objetivo', dialogos: [{ id }] }, () => { this.ultimoCierre = performance.now(); });
+    this.dialogo.abrir({ id: 'objetivo', dialogos: [{ id }] }, () => {
+      this.ultimoCierre = performance.now();
+      this.llevarAlFundador();
+    });
+  }
+
+  // Con un fundido a negro, deja al jugador parado frente al fundador (mundo.objetivo.fundador),
+  // mirándolo, para que no tenga que buscarlo por el estudio.
+  llevarAlFundador() {
+    this.precargarFestejo();
+    const f = this.entidades.find(e => e.datos.id === this.mundo.objetivo?.fundador);
+    if (!f) return;
+    const { x, y } = f.datos;
+    // El primer lugar libre alrededor, a distancia para hablar: primero adelante (abajo) y después
+    // girando hacia los costados y atrás.
+    const lejos = Math.min(140, (this.mundo.distanciaParaHablar || 170) * 0.85);
+    const lugares = [];
+    for (const r of [lejos, lejos * 0.75]) {
+      for (let g = 0; g <= 180; g += 20) {
+        for (const signo of g === 0 || g === 180 ? [1] : [1, -1]) {
+          const a = (90 + signo * g) * Math.PI / 180;
+          lugares.push({ x: x + Math.cos(a) * r, y: y + Math.sin(a) * r });
+        }
+      }
+    }
+    const lugar = lugares.find(p => !this.choca(p.x, p.y));
+    if (!lugar) return;
+    const cam = this.cameras.main;
+    this.ocupado = this.viajando = true;
+    this.controles.cancelar();
+    // Fundido con una capa negra encima de todo (no depende de la cámara de Phaser).
+    const negro = document.createElement('div');
+    negro.style.cssText = 'position:fixed;inset:0;background:#000;opacity:0;transition:opacity 450ms ease;z-index:60;pointer-events:none';
+    document.body.appendChild(negro);
+    requestAnimationFrame(() => { negro.style.opacity = '1'; });
+    setTimeout(() => {
+      this.pos.x = lugar.x;
+      this.pos.y = lugar.y;
+      const dx = x - lugar.x, dy = y - lugar.y;
+      this.direccion = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'izquierda' : 'derecha') : (dy < 0 ? 'espalda' : 'frente');
+      this.animarJugador({ x: 0, y: 0 }, false);
+      this.ubicarJugador();
+      cam.centerOn(this.jugador.x, this.jugador.y);
+      negro.style.transition = 'opacity 600ms ease';
+      negro.style.opacity = '0';
+      setTimeout(() => { negro.remove(); this.ocupado = this.viajando = false; }, 650);
+    }, 500);
+  }
+
+  // Después de la charla final con el fundador (una sola vez): el GIF de todos bailando con el
+  // sonido de victoria (mundo.json → objetivo.festejo: { imagen, sonido }).
+  async festejar() {
+    const cfg = this.mundo.objetivo?.festejo;
+    if (!cfg?.imagen) return;
+    this.controles.cancelar();
+    const volumen = this.mundo.musica?.volumen ?? 0.15;
+    if (this.musica) this.fundirMusica(volumen, 0, 400, () => this.musica.pause());
+    let sonido = null;
+    if (cfg.sonido) {
+      sonido = new Audio(cfg.sonido);
+      sonido.volume = cfg.volumen ?? 0.7;
+      sonido.play().catch(() => {});
+    }
+    await this.interfaz.mostrarFestejo(cfg.imagen);
+    sonido?.pause();
+    if (this.musica) {
+      this.musica.resume();
+      this.fundirMusica(0, volumen, 2000);
+    }
+  }
+
+  // Baja el GIF del festejo con tiempo, así aparece al instante cuando llega el momento.
+  precargarFestejo() {
+    const cfg = this.mundo.objetivo?.festejo;
+    if (cfg?.imagen && !this.festejoPrecargado) {
+      this.festejoPrecargado = new Image();
+      this.festejoPrecargado.src = cfg.imagen;
+      if (cfg.sonido) new Audio(cfg.sonido).preload = 'auto';
+    }
   }
 
   celebrar() {

@@ -86,11 +86,20 @@ export class Estado {
     return this.equipo().filter(id => this.ganoDesafio(id));
   }
 
-  // Ganados todos los del equipo que ya tienen un desafío armado (en mundo.desafios).
-  // Así, mientras se van agregando desafíos, alcanza con ganar los que existen.
+  // Desafiado = jugó el desafío hasta el final, haya ganado o perdido ("desafio-<id>-jugado").
+  jugoDesafio(id) {
+    return this.ganoDesafio(id) || !!this.flags[`desafio-${id}-jugado`];
+  }
+
+  desafiosJugados() {
+    return this.equipo().filter(id => this.jugoDesafio(id));
+  }
+
+  // Desafiados todos los del equipo que ya tienen un desafío armado (en mundo.desafios), aunque
+  // haya perdido alguno: con eso aparece el fundador. Perdidos se pueden volver a intentar.
   desafiosCompletos() {
     const disponibles = this.equipo().filter(id => this.mundo?.desafios?.[id]);
-    return disponibles.length > 0 && disponibles.every(id => this.ganoDesafio(id));
+    return disponibles.length > 0 && disponibles.every(id => this.jugoDesafio(id));
   }
 
   // Contactos que cuentan para el objetivo: no cuentan los que se agregan recién al final

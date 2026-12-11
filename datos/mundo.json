@@ -195,7 +195,11 @@
   "objetivo": {
     "titulo": "¡Desafiá a todos los del equipo de 3D para conocer a un invitado especial!",
     "fundador": "martin-gomez-platero",
-    "dialogoAlCompletar": "objetivo-cumplido"
+    "dialogoAlCompletar": "objetivo-cumplido",
+    "festejo": {
+      "imagen": "Insumos/Portada/Final.gif",
+      "sonido": "Insumos/Sonidos/Victory.mp3"
+    }
   },
   "intro": {
     "lineas": [
@@ -575,7 +579,8 @@
       "x": 6386,
       "y": 4841,
       "alto": 96,
-      "capa": "normal"
+      "capa": "normal",
+      "llamarAtencion": true
     },
     {
       "id": "tennis-mapa",

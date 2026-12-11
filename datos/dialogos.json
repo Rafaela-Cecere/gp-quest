@@ -668,12 +668,12 @@
     "nodos": {
       "felicitaciones": {
         "narrador": true,
-        "texto": "¡Felicitaciones! Te ganaste tu lugar en la fiesta.",
+        "texto": "¡Felicitaciones! Te animaste a desafiar a todo el equipo de 3D.",
         "siguiente": "falta-uno"
       },
       "falta-uno": {
         "narrador": true,
-        "texto": "¡Desafiaste a todo el equipo de 3D! Falta uno muy importante que te espera en la sala grande de reuniones..."
+        "texto": "Pero falta uno muy importante que te está esperando... ¡Vamos para allá!"
       }
     }
   },
@@ -898,7 +898,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Hola! Soy Alejandro, el jefe de TI. Si algo de la compu no anda, es culpa nuestra... y también lo arreglamos nosotros.",
+        "texto": "¡Hola! Soy Alejandro, el jefe de TI. Si algo de la compu no anda, avisame y te lo arreglamos nosotros.",
         "opciones": [
           {
             "texto": "¿Qué hacen en TI?",
@@ -911,7 +911,7 @@
         ]
       },
       "ti": {
-        "texto": "Mantenemos todo andando: las computadoras, la red, los mails... y que nadie haga clic donde no tiene que hacerlo.",
+        "texto": "Mantenemos todo andando: las computadoras, la red, los mails... y que nadie haga clic donde no tiene que hacerlo, en lo posible...",
         "siguiente": "consejo"
       },
       "consejo": {
@@ -2430,7 +2430,7 @@
     "inicio": "hola",
     "nodos": {
       "hola": {
-        "texto": "¡Buenas buenas! *cof, cof* Ya me paso por la oficina de 3D a charlar un rato."
+        "texto": "¡Buenas buenas! *cof, cof* ¿Sabías que yo hacía texturas para 3D? Hay un deck que usan todavía al día de hoy..."
       }
     }
   },

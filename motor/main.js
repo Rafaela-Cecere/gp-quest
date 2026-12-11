@@ -1,14 +1,14 @@
 // Punto de entrada: carga los datos del juego y arranca Phaser.
 // Si es la primera vez, muestra la intro mientras el juego carga por detrás.
 
-import { EscenaMundo } from './escena-mundo.js?v=20261211014432';
-import { cargarDatos, texturasUsadas, repartirTexturas } from './datos.js?v=20261211014432';
-import { cargarColision } from './colision.js?v=20261211014432';
-import { prepararLienzos } from './texturas.js?v=20261211014432';
-import { Estado } from './estado.js?v=20261211014432';
-import { Intro } from './intro.js?v=20261211014432';
-import { AvisoGirar, hayQueAvisarGirar } from './aviso-girar.js?v=20261211014432';
-import { PantallaCarga } from './pantalla-carga.js?v=20261211014432';
+import { EscenaMundo } from './escena-mundo.js?v=20261211030310';
+import { cargarDatos, texturasUsadas, repartirTexturas } from './datos.js?v=20261211030310';
+import { cargarColision } from './colision.js?v=20261211030310';
+import { prepararLienzos } from './texturas.js?v=20261211030310';
+import { Estado } from './estado.js?v=20261211030310';
+import { Intro } from './intro.js?v=20261211030310';
+import { AvisoGirar, hayQueAvisarGirar } from './aviso-girar.js?v=20261211030310';
+import { PantallaCarga } from './pantalla-carga.js?v=20261211030310';
 
 // Los personajes a menos de esta distancia del inicio (en píxeles del mapa) se cargan antes de empezar.
 const RADIO_CARGA_INICIAL = 4000;
@@ -34,7 +34,7 @@ function empezarIntro(datos, estado) {
   const total = datos.personajes.filter(p => p.dialogos?.length && !p.agendaAlFinal && !p.noCuenta).length;
   return new Intro(config, {
     conocidas: estado.contactos.length, total,
-    desafiados: estado.desafiosGanados().length, equipo: estado.equipo().length,
+    desafiados: estado.desafiosJugados().length, equipo: estado.equipo().length,
   });
 }
 
